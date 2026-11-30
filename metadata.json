@@ -1,0 +1,6 @@
+{
+  "name": "Copeiro — Simulador de Carreira de Futebol",
+  "description": "Simulador interativo de carreira de jogador de futebol com foco em jogos decisivos, copas, evolução de atributos e mercado da bola.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
