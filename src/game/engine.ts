@@ -1,3 +1,4 @@
+import { getManagerSelectionScore } from './managerSelection';
 import {
   CLUBS,
   CONTINENTAL_RIVALS,
@@ -6,6 +7,7 @@ import {
   getLeagueMeta,
   getDivisionName,
 } from './clubs';
+import { normalizePlayerAttributes } from './playerAttributes';
 import {
   Archetype,
   AttackingMetrics,
@@ -25,12 +27,15 @@ import {
   LeagueRow,
   LiveMatchState,
   MatchEvent,
+  MatchSpatialAction,
+  MatchSubstitution,
   MatchRatingEntry,
   MatchRatingFactors,
   PlayerStats,
   Position,
   PreferredFoot,
   RatingContribution,
+  RatingImpactBreakdown,
   SeasonRecord,
   TransferOffer,
   Trophy,
@@ -54,7 +59,7 @@ import {
   recoverTeamChemistryForNewSeason,
   resetTeamChemistryForTransfer,
 } from './classicFootball';
-import { estimateWeeklySalaryBRL, getCurrentSquadPlayers, getSquadPositionBenchmark, getSquadRoleProjection, simulateWorldPlayerOffseason, simulateWorldTransferWindow } from './worldFootball';
+import { estimateWeeklySalaryBRL, getCurrentSquadPlayers, getSquadPositionBenchmark, getSquadRoleProjection, simulateWorldPlayerOffseason, simulateWorldTransferWindow, type WorldPlayer } from './worldFootball';
 
 export const STORAGE_KEY = 'copeiro_career_save_v1';
 export const COMPACT_SEASON_MANUAL_MATCH_TARGET = 5;
@@ -64,11 +69,11 @@ export const COMPACT_SEASON_MANUAL_MATCH_TARGET = 5;
 // 80% of positional player level. Technical and Tactical remain supporting
 // attributes rather than competing equally with the three deeply measured pillars.
 const POSITION_WEIGHTS: Record<Position, Record<keyof PlayerStats, number>> = {
-  ATA: { attacking: 0.44, creativity: 0.23, defending: 0.13, technical: 0.12, tactical: 0.08 },
-  MEI: { attacking: 0.22, creativity: 0.40, defending: 0.18, technical: 0.12, tactical: 0.08 },
-  VOL: { attacking: 0.16, creativity: 0.26, defending: 0.38, technical: 0.12, tactical: 0.08 },
-  ZAG: { attacking: 0.08, creativity: 0.17, defending: 0.55, technical: 0.12, tactical: 0.08 },
-  GOL: { attacking: 0.04, creativity: 0.10, defending: 0.66, technical: 0.12, tactical: 0.08 },
+  ATA: { attacking: 0.44, creativity: 0.23, defending: 0.13, technical: 0.12, tactical: 0.08, stamina: 0 },
+  MEI: { attacking: 0.22, creativity: 0.40, defending: 0.18, technical: 0.12, tactical: 0.08, stamina: 0 },
+  VOL: { attacking: 0.16, creativity: 0.26, defending: 0.38, technical: 0.12, tactical: 0.08, stamina: 0 },
+  ZAG: { attacking: 0.08, creativity: 0.17, defending: 0.55, technical: 0.12, tactical: 0.08, stamina: 0 },
+  GOL: { attacking: 0.04, creativity: 0.10, defending: 0.66, technical: 0.12, tactical: 0.08, stamina: 0 },
 };
 
 export function clamp(val: number, min: number, max: number): number {
@@ -871,7 +876,7 @@ export function computeMatchRating(params: {
   minutesPlayed?: number;
   goalkeeping?: GoalkeepingMetrics;
   goalsConceded?: number;
-}): { rating: number; ready: boolean } {
+}): { rating: number; ready: boolean; breakdown?: RatingImpactBreakdown } {
   const { minute, finished, position, playerWon, cleanSheet, attacking, creativity, defending, factors } = params;
   const minutesPlayed = clamp(params.minutesPlayed ?? (finished ? 90 : minute), 0, 90);
   if (minutesPlayed < 10 && !finished) return { rating: 6.5, ready: false };
@@ -913,6 +918,9 @@ export function computeMatchRating(params: {
   let creativityImpact = 0;
   let defendingImpact = 0;
   let goalkeeperImpact = 0;
+  // Part of attackingImpact that comes from carries/dribbles. Only used to split
+  // the breakdown; the rating itself keeps using attackingImpact unchanged.
+  let dribblingImpact = 0;
 
   if (position !== 'GOL') {
     const goalsVsXg = shotsTotal > 0
@@ -926,6 +934,10 @@ export function computeMatchRating(params: {
       aboveExpected(attacking.dribblesCompleted, expected.dribbles, 5) * 0.08 +
       aboveExpected(attacking.touchesInBox, expected.boxTouches, 10) * 0.015 +
       goalsVsXg -
+      Math.min(6, failedDribbles) * 0.045
+    ) * roleWeight.attacking[position];
+    dribblingImpact = (
+      aboveExpected(attacking.dribblesCompleted, expected.dribbles, 5) * 0.08 -
       Math.min(6, failedDribbles) * 0.045
     ) * roleWeight.attacking[position];
 
@@ -1001,9 +1013,11 @@ export function computeMatchRating(params: {
     : attackingImpact + creativityImpact + defendingImpact;
 
   let netImpact = (positiveImpact - negativeImpact) * exposure + factors.penaltiesWon * 0.18;
+  const uncompressedNetImpact = netImpact;
   // Compress only exceptional positive totals. Poor performances and explicit
   // mistakes retain their full negative impact on the final mark.
   if (netImpact > 2.2) netImpact -= 0.1 * Math.pow(netImpact - 2.2, 2);
+  const impactScale = uncompressedNetImpact !== 0 ? netImpact / uncompressedNetImpact : 1;
   let score = 6.84 + netImpact;
   if (finished) {
     if (playerWon) score += 0.03;
@@ -1012,7 +1026,30 @@ export function computeMatchRating(params: {
     }
   }
 
-  return { rating: Number(clamp(score, 3, 10).toFixed(1)), ready: true };
+  // Sofascore-style breakdown. Missed chances count against shooting; every other
+  // negative factor (cards, errors, fouls, lost duels, own goals) counts against
+  // defending, or against goalkeeping for keepers. The categories add up to the
+  // same net impact that produced the rating, before the small win/clean-sheet bonus.
+  const shootingNegative = factors.bigChancesMissed * 0.14 + factors.penaltiesMissed * 0.78;
+  const scaled = (value: number) => Number((value * impactScale).toFixed(3));
+  const penaltyAwardImpact = factors.penaltiesWon * 0.18;
+  const breakdown: RatingImpactBreakdown = position === 'GOL'
+    ? {
+      shooting: 0,
+      passing: 0,
+      dribbling: 0,
+      defending: 0,
+      goalkeeping: scaled((goalkeeperImpact - negativeImpact) * exposure + penaltyAwardImpact),
+    }
+    : {
+      shooting: scaled(((attackingImpact - dribblingImpact) - shootingNegative) * exposure + penaltyAwardImpact),
+      passing: scaled(creativityImpact * exposure),
+      dribbling: scaled(dribblingImpact * exposure),
+      defending: scaled((defendingImpact - (negativeImpact - shootingNegative)) * exposure),
+      goalkeeping: 0,
+    };
+
+  return { rating: Number(clamp(score, 3, 10).toFixed(1)), ready: true, breakdown };
 }
 
 export function getMatchRatingBreakdown(
@@ -1272,11 +1309,11 @@ export function getArchetypeLabel(archetype: Archetype): string {
 
 function getBaseStats(position: Position, archetype: Archetype): PlayerStats {
   const base: Record<Position, PlayerStats> = {
-    ATA: { attacking: 68, creativity: 58, defending: 38, technical: 64, tactical: 61 },
-    MEI: { attacking: 61, creativity: 68, defending: 45, technical: 66, tactical: 62 },
-    VOL: { attacking: 52, creativity: 63, defending: 66, technical: 59, tactical: 65 },
-    ZAG: { attacking: 43, creativity: 54, defending: 68, technical: 52, tactical: 65 },
-    GOL: { attacking: 35, creativity: 52, defending: 70, technical: 54, tactical: 66 },
+    ATA: { attacking: 68, creativity: 58, defending: 38, technical: 64, tactical: 61, stamina: 60 },
+    MEI: { attacking: 61, creativity: 68, defending: 45, technical: 66, tactical: 62, stamina: 60 },
+    VOL: { attacking: 52, creativity: 63, defending: 66, technical: 59, tactical: 65, stamina: 60 },
+    ZAG: { attacking: 43, creativity: 54, defending: 68, technical: 52, tactical: 65, stamina: 60 },
+    GOL: { attacking: 35, creativity: 52, defending: 70, technical: 54, tactical: 66, stamina: 60 },
   };
   const s = { ...base[position] };
   if (archetype === 'COPEIRO') {
@@ -1487,7 +1524,8 @@ export function generateSeasonSchedule(
   playerClubId: string,
   season: number,
   qualifiedContinental: boolean,
-  rng: () => number = cryptoRandom
+  rng: () => number = cryptoRandom,
+  continentalCompetitionName?: string,
 ): { fixtures: Fixture[]; standings: LeagueRow[] } {
   const leagueMeta = getLeagueMeta(leagueId);
   const playerDivision = getClubById(playerClubId).division;
@@ -1555,7 +1593,7 @@ export function generateSeasonSchedule(
           id: `s${season}-cont-slot${continentalAfterMatchdays[0] * 2}`,
           round: continentalAfterMatchdays[0] * 2,
           competition: 'CONTINENTAL',
-          competitionName: leagueMeta.continentalName,
+          competitionName: continentalCompetitionName || leagueMeta.continentalName,
           stageLabel: leagueMeta.continentalStageLabel,
           homeClubId: CONTINENTAL_RIVALS[0].id,
           awayClubId: playerClubId,
@@ -1569,7 +1607,7 @@ export function generateSeasonSchedule(
           id: `s${season}-cont-slot${continentalAfterMatchdays[1] * 2}`,
           round: continentalAfterMatchdays[1] * 2,
           competition: 'CONTINENTAL',
-          competitionName: leagueMeta.continentalName,
+          competitionName: continentalCompetitionName || leagueMeta.continentalName,
           stageLabel: 'Final Única',
           homeClubId: playerClubId,
           awayClubId: CONTINENTAL_RIVALS[1].id,
@@ -1596,7 +1634,7 @@ export function generateSeasonSchedule(
           id: `s${season}-cont-slot${continentalAfterMatchdays[0] * 2}`,
           round: continentalAfterMatchdays[0] * 2,
           competition: 'CONTINENTAL',
-          competitionName: leagueMeta.continentalName,
+          competitionName: continentalCompetitionName || leagueMeta.continentalName,
           stageLabel: leagueMeta.continentalStageLabel,
           homeClubId: semiOpp.id,
           awayClubId: playerClubId,
@@ -1610,7 +1648,7 @@ export function generateSeasonSchedule(
           id: `s${season}-cont-slot${continentalAfterMatchdays[1] * 2}`,
           round: continentalAfterMatchdays[1] * 2,
           competition: 'CONTINENTAL',
-          competitionName: leagueMeta.continentalName,
+          competitionName: continentalCompetitionName || leagueMeta.continentalName,
           stageLabel: 'Final Única',
           homeClubId: playerClubId,
           awayClubId: finalOpp.id,
@@ -1629,6 +1667,30 @@ export function generateSeasonSchedule(
   );
 
   return { fixtures: allFixtures, standings };
+}
+
+/**
+ * Assigns a realistic continental tier from the final league position. These
+ * tiers are used to generate actual seasonal fixtures and are saved by name,
+ * so the season history can report Champions/Europa/Conference/Libertadores
+ * separately instead of treating every European qualifier as a Champions run.
+ */
+export function getContinentalCompetitionForPosition(
+  leagueId: LeagueId,
+  division: number,
+  leaguePosition: number,
+  wonDomesticCup = false,
+): string | undefined {
+  if (division !== 1 || leaguePosition < 1) return undefined;
+  if (leagueId === 'BRASILEIRAO_A') {
+    if (leaguePosition <= 4 || wonDomesticCup) return 'Copa Libertadores';
+    if (leaguePosition <= 8) return 'Copa Sul-Americana';
+    return undefined;
+  }
+  if (leaguePosition <= 4) return 'UEFA Champions League';
+  if (leaguePosition === 5 || wonDomesticCup) return 'UEFA Europa League';
+  if (leaguePosition === 6) return 'UEFA Conference League';
+  return undefined;
 }
 
 export function createInitialCareer(
@@ -1805,6 +1867,7 @@ export function createRandomCareer(
     defending: randomStat(baseStats.defending),
     technical: randomStat(baseStats.technical),
     tactical: randomStat(baseStats.tactical),
+    stamina: randomStat(baseStats.stamina),
   };
 
   const heightRanges: Record<Position, [number, number]> = {
@@ -1961,6 +2024,301 @@ export function calculateDecisionSuccessRate(
   return Math.round(clamp(rate, 18, 94));
 }
 
+const MATCH_STARTING_SHAPE: Array<{ position: Position; count: number }> = [
+  { position: 'GOL', count: 1 }, { position: 'ZAG', count: 4 },
+  { position: 'VOL', count: 2 }, { position: 'MEI', count: 1 }, { position: 'ATA', count: 3 },
+];
+
+function selectMatchStartingXI(roster: WorldPlayer[]): WorldPlayer[] {
+  return MATCH_STARTING_SHAPE.flatMap(({ position, count }) => roster
+    .filter((player) => player.position === position)
+    .sort((a, b) => getManagerSelectionScore(b) - getManagerSelectionScore(a) || a.name.localeCompare(b.name))
+    .slice(0, count));
+}
+
+function buildTeamSubstitutionPlan(
+  clubId: string,
+  side: 'HOME' | 'AWAY',
+  state: CareerState,
+  rng: () => number,
+  careerTeam: boolean,
+  careerSubMinute: number,
+): { plan: MatchSubstitution[]; starters: WorldPlayer[] } {
+  const roster = getCurrentSquadPlayers(clubId, state.worldTransfers ?? [], state.worldPlayerDevelopment ?? {});
+  const starters = selectMatchStartingXI(roster);
+  const plan: MatchSubstitution[] = [];
+  let bench = roster.filter((player) => !starters.some((starter) => starter.id === player.id));
+  const usedOutgoing = new Set<string>();
+  const usedIncoming = new Set<string>();
+
+  if (careerTeam) {
+    const displaced = starters
+      .filter((player) => player.position === state.position)
+      .sort((a, b) => a.overall - b.overall || a.name.localeCompare(b.name))[0];
+    if (displaced) {
+      starters.splice(starters.findIndex((player) => player.id === displaced.id), 1);
+      bench.push(displaced);
+      const incoming = bench
+        .filter((player) => player.position === state.position)
+        .sort((a, b) => b.overall - a.overall || a.name.localeCompare(b.name))[0];
+      if (incoming && careerSubMinute < 90) {
+        usedIncoming.add(incoming.id);
+        plan.push({
+          id: `sub-${side}-career`, minute: Math.max(55, Math.min(89, Math.round(careerSubMinute))), team: side,
+          outgoingPlayerId: `career:${state.id}`, outgoingPlayerName: state.playerName,
+          incomingPlayerId: incoming.id, incomingPlayerName: incoming.name, position: state.position, careerPlayer: true,
+        });
+      }
+    }
+  }
+
+  const candidatePositions: Position[] = ['ATA', 'MEI', 'VOL', 'ZAG', 'GOL'];
+  const minuteSlots = [58, 64, 70, 76, 82];
+  // Keep a five-change team limit. When the career player already has a
+  // scheduled change, reserve one slot for it; otherwise the AI may use all five.
+  const careerChangeScheduled = plan.some((entry) => entry.careerPlayer);
+  const substitutionCount = Math.min(careerChangeScheduled ? 4 : 5, minuteSlots.length);
+  for (let index = 0; index < substitutionCount; index += 1) {
+    const availablePairs = candidatePositions.flatMap((position) => {
+      const outgoing = starters
+        .filter((player) => player.position === position && !usedOutgoing.has(player.id))
+        .sort((a, b) => a.overall - b.overall)[0];
+      const incoming = bench
+        .filter((player) => player.position === position && !usedIncoming.has(player.id))
+        .sort((a, b) => b.overall - a.overall)[0];
+      return outgoing && incoming ? [{ position, outgoing, incoming }] : [];
+    });
+    if (!availablePairs.length) break;
+    const choice = availablePairs[Math.floor(rng() * availablePairs.length)];
+    usedOutgoing.add(choice.outgoing.id);
+    usedIncoming.add(choice.incoming.id);
+    const minute = minuteSlots[index] + Math.floor(rng() * 3);
+    plan.push({
+      id: `sub-${side}-${index + 1}`, minute, team: side,
+      outgoingPlayerId: choice.outgoing.id, outgoingPlayerName: choice.outgoing.name,
+      incomingPlayerId: choice.incoming.id, incomingPlayerName: choice.incoming.name,
+      position: choice.position,
+    });
+  }
+
+  return { plan: plan.sort((a, b) => a.minute - b.minute), starters };
+}
+
+function pitchPositionForActor(
+  position: Position,
+  random: () => number,
+  side: 'HOME' | 'AWAY',
+  minute: number,
+  ballX: number,
+  ballY: number,
+  previous?: { x: number; y: number },
+) {
+  const bands: Record<Position, [number, number]> = {
+    GOL: [5, 18], ZAG: [18, 40], VOL: [30, 58], MEI: [42, 76], ATA: [62, 94],
+  };
+  const [minX, maxX] = bands[position];
+  const localX = minX + random() * (maxX - minX);
+  const attackDirection = getTeamAttackingDirection(side === 'HOME', minute);
+  const tacticalX = attackDirection > 0 ? localX : 100 - localX;
+  const targetX = clamp(ballX * 0.58 + tacticalX * 0.42, 3, 97);
+  const targetY = clamp(ballY * 0.60 + (8 + random() * 84) * 0.40, 4, 96);
+  // Keep the same three RNG draws per action as the previous engine so adding
+  // spatial coordinates does not change match outcomes or player ratings.
+  const noise = (random() - 0.5) * 5;
+  // Every minute advances a persistent on-pitch coordinate. The point follows
+  // the live ball while retaining player movement and positional discipline.
+  const x = previous ? previous.x * 0.56 + targetX * 0.44 : targetX;
+  const y = previous ? previous.y * 0.52 + targetY * 0.48 : targetY;
+  return {
+    x: Math.round(clamp(x + noise, 2, 98) * 10) / 10,
+    y: Math.round(clamp(y + noise, 2, 98) * 10) / 10,
+  };
+}
+
+function trackActorPosition(
+  actor: { id: string; position: Position },
+  side: 'HOME' | 'AWAY',
+  minute: number,
+  ballX: number,
+  ballY: number,
+  previous?: { x: number; y: number },
+): { x: number; y: number } {
+  const bands: Record<Position, [number, number]> = {
+    GOL: [5, 18], ZAG: [18, 40], VOL: [30, 58], MEI: [42, 76], ATA: [62, 94],
+  };
+  const [minX, maxX] = bands[actor.position];
+  const identityPhase = [...actor.id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 6283, 7) / 1000;
+  const lanePhase = identityPhase + minute * 0.105;
+  const localX = minX + (maxX - minX) * (0.5 + Math.sin(minute * 0.075 + identityPhase) * 0.22);
+  const attackingDirection = getTeamAttackingDirection(side === 'HOME', minute);
+  const tacticalX = attackingDirection > 0 ? localX : 100 - localX;
+  const targetX = clamp(ballX * 0.46 + tacticalX * 0.54, 3, 97);
+  const roleLane = actor.position === 'GOL' ? 50 : 50 + Math.sin(lanePhase) * (actor.position === 'ZAG' ? 20 : 31);
+  const targetY = clamp(ballY * 0.54 + roleLane * 0.46, 4, 96);
+  const x = previous ? previous.x * 0.58 + targetX * 0.42 : targetX;
+  const y = previous ? previous.y * 0.58 + targetY * 0.42 : targetY;
+  return { x: Math.round(clamp(x, 2, 98) * 10) / 10, y: Math.round(clamp(y, 2, 98) * 10) / 10 };
+}
+
+/**
+ * Places a shot at the player's simulated position in the attacking half.
+ * Scenario ball coordinates can still be near the centre circle even after a
+ * shot decision is selected; the shot origin therefore follows the shooter's
+ * own tracking sample and is constrained to a plausible shooting zone.
+ */
+function getShotOriginFromTracking(
+  position: Position,
+  playerIsHome: boolean,
+  minute: number,
+  trackedPoint: { x: number; y: number } | undefined,
+  fallbackPoint: { x: number; y: number },
+): { x: number; y: number } {
+  const source = trackedPoint ?? fallbackPoint;
+  const direction = getTeamAttackingDirection(playerIsHome, minute);
+  const territory = direction === 1 ? source.x : 100 - source.x;
+  const minimumTerritory: Record<Position, number> = {
+    GOL: 50,
+    ZAG: 64,
+    VOL: 66,
+    MEI: 68,
+    ATA: 72,
+  };
+  const shootingTerritory = clamp(Math.max(territory, minimumTerritory[position]), 4, 96);
+  return {
+    x: Math.round((direction === 1 ? shootingTerritory : 100 - shootingTerritory) * 10) / 10,
+    y: Math.round(clamp(source.y, 12, 88) * 10) / 10,
+  };
+}
+
+function getCareerPlayerShotOrigin(
+  match: LiveMatchState,
+  state: CareerState,
+  minute: number,
+): { x: number; y: number } {
+  const playerId = `career:${state.id}`;
+  const latestTracking = [...(match.spatialActions ?? [])]
+    .reverse()
+    .find((action) => action.playerId === playerId && action.type === 'TOUCH' && action.minute <= minute);
+  const trackedPoint = latestTracking ? { x: latestTracking.x, y: latestTracking.y } : match.playerPositions?.[playerId];
+  return getShotOriginFromTracking(
+    state.position,
+    match.playerIsHome,
+    minute,
+    trackedPoint,
+    { x: match.ballX, y: match.ballY },
+  );
+}
+
+function getActiveMatchActors(
+  match: LiveMatchState,
+  state: CareerState,
+  side: 'HOME' | 'AWAY',
+  minute: number,
+): Array<{ id: string; name: string; position: Position; overall: number }> {
+  const clubId = side === 'HOME' ? match.homeClubId : match.awayClubId;
+  const roster = getCurrentSquadPlayers(clubId, state.worldTransfers ?? [], state.worldPlayerDevelopment ?? {});
+  const starters = selectMatchStartingXI(roster);
+  const isCareerSide = (side === 'HOME') === match.playerIsHome;
+  const actors = new Map(starters.map((player) => [player.id, {
+    id: player.id, name: player.name, position: player.position, overall: player.overall,
+  }]));
+  if (isCareerSide) {
+    const displaced = starters.filter((player) => player.position === state.position)
+      .sort((a, b) => a.overall - b.overall)[0];
+    if (displaced) actors.delete(displaced.id);
+    actors.set(`career:${state.id}`, {
+      id: `career:${state.id}`, name: state.playerName, position: state.position,
+      overall: getPlayerLevel(state.stats, state.position),
+    });
+  }
+  for (const substitution of (match.substitutions ?? []).filter((entry) => entry.team === side && entry.minute <= minute)) {
+    actors.delete(substitution.outgoingPlayerId);
+    const incoming = roster.find((player) => player.id === substitution.incomingPlayerId);
+    if (incoming) actors.set(incoming.id, { id: incoming.id, name: incoming.name, position: incoming.position, overall: incoming.overall });
+  }
+  return [...actors.values()];
+}
+
+function generateMinuteSpatialActions(
+  match: LiveMatchState,
+  state: CareerState,
+  minute: number,
+  elapsedMinutes: number,
+  rng: () => number,
+): { actions: MatchSpatialAction[]; positions: Record<string, { x: number; y: number }> } {
+  const actions: MatchSpatialAction[] = [];
+  const positions = { ...(match.playerPositions ?? {}) };
+  for (const side of ['HOME', 'AWAY'] as const) {
+    const actors = getActiveMatchActors(match, state, side, minute);
+    if (!actors.length) continue;
+    // Record a position sample for every player currently on the pitch, not
+    // only the small subset selected for an event in this simulation step.
+    // Coordinates follow ball location, attacking direction, role lane and the
+    // player's previous position; this is the engine's simulated tracking data.
+    for (const actor of actors) {
+      const point = trackActorPosition(actor, side, minute, match.ballX, match.ballY, positions[actor.id]);
+      positions[actor.id] = point;
+      actions.push({
+        id: `sp-track-${match.fixtureId}-${Math.round(minute * 10)}-${side}-${actor.id}`,
+        minute: Math.max(1, Math.min(90, Math.round(minute))),
+        playerId: actor.id,
+        playerName: actor.name,
+        team: side,
+        type: 'TOUCH',
+        x: point.x,
+        y: point.y,
+      });
+    }
+    const possession = side === 'HOME' ? match.homePossession / 100 : 1 - match.homePossession / 100;
+    const count = Math.max(1, Math.min(4, Math.round(elapsedMinutes * (0.45 + possession * 0.35) + rng() * 1.1)));
+    for (let index = 0; index < count; index += 1) {
+      const actor = actors[Math.floor(rng() * actors.length)];
+      const roll = rng();
+      const type = roll < 0.50 ? 'PASS'
+        : roll < 0.66 ? 'TOUCH'
+          : roll < 0.76 ? 'DRIBBLE'
+            : roll < 0.84 ? 'TACKLE'
+              : roll < 0.90 ? 'INTERCEPTION'
+                : roll < 0.94 ? 'CLEARANCE'
+                  : roll < 0.97 ? 'RECOVERY' : 'SHOT';
+      const point = pitchPositionForActor(
+        actor.position, rng, side, minute, match.ballX, match.ballY, positions[actor.id]
+      );
+      positions[actor.id] = point;
+      const successful = rng() < Math.max(0.48, Math.min(0.96, 0.70 + (actor.overall - 60) * 0.004));
+      const action: MatchSpatialAction = {
+        id: `sp-${match.fixtureId}-${Math.round(minute * 10)}-${side}-${match.spatialActions?.length ?? 0}-${index}`,
+        minute: Math.max(1, Math.min(90, Math.round(minute))),
+        playerId: actor.id,
+        playerName: actor.name,
+        team: side,
+        type,
+        x: point.x,
+        y: point.y,
+      };
+      if (type === 'PASS') {
+        const forward = rng() < 0.55;
+        const length = 4 + rng() * (successful ? 27 : 18);
+        const direction = getTeamAttackingDirection(side === 'HOME', minute);
+        action.endX = Math.max(2, Math.min(98, point.x + (forward ? direction * length : -direction * length * 0.45)));
+        action.endY = Math.max(2, Math.min(98, point.y + (rng() - 0.5) * (successful ? 32 : 42)));
+        action.successful = successful;
+      } else if (type === 'DRIBBLE' || type === 'TACKLE' || type === 'INTERCEPTION' || type === 'CLEARANCE' || type === 'RECOVERY') {
+        action.successful = successful;
+      } else if (type === 'SHOT') {
+        action.onTarget = rng() < (actor.position === 'ATA' ? 0.42 : 0.30);
+        action.goal = false;
+      }
+      // Do not store this free-running decorative sample as a match event.
+      // The maps are materialized against the final stat line in playerMatchMaps,
+      // using the tracked TOUCH coordinates below as spatial samples. We still
+      // evaluate the same branches and consume the same RNG draws here so this
+      // presentation fix does not alter match simulation outcomes.
+    }
+  }
+  return { actions, positions };
+}
+
 export function createMatchSession(
   state: CareerState,
   fixture: Fixture,
@@ -1975,10 +2333,12 @@ export function createMatchSession(
   const restDaysBeforeMatch = state.lastMatchDay === undefined
     ? 0
     : Math.max(0, scheduledDay - state.lastMatchDay);
-  const energyAtKickoff = recoverEnergyBetweenMatches(state.energy, restDaysBeforeMatch);
+  const energyAtKickoff = recoverEnergyBetweenMatches(state.energy, restDaysBeforeMatch, state.stats.stamina);
   const preMatchCondition = calculateMatchdayCondition({ ...state, energy: energyAtKickoff }, rng);
   const conditionProfile = getMatchConditionProfile(preMatchCondition);
   const teamChemistryAtKickoff = clamp(state.teamChemistry ?? 52, 15, 100);
+  const homePlan = buildTeamSubstitutionPlan(homeClub.id, 'HOME', state, rng, playerIsHome, playerMinutesTarget);
+  const awayPlan = buildTeamSubstitutionPlan(awayClub.id, 'AWAY', state, rng, !playerIsHome, playerMinutesTarget);
 
   return {
     fixtureId: fixture.id,
@@ -2020,6 +2380,10 @@ export function createMatchSession(
     ballX: 50,
     ballY: 50,
     momentumByMinute: [],
+    spatialActions: [],
+    playerPositions: {},
+    substitutionPlan: [...homePlan.plan, ...awayPlan.plan].sort((a, b) => a.minute - b.minute),
+    substitutions: [],
     events: [
       {
         id: 'ev-kickoff',
@@ -2047,19 +2411,43 @@ function opposingSide(side: 'HOME' | 'AWAY'): 'HOME' | 'AWAY' {
   return side === 'HOME' ? 'AWAY' : 'HOME';
 }
 
+function pickMatchPlayerRecord(
+  clubId: string,
+  preferredPositions: Position[],
+  match: LiveMatchState,
+  state: CareerState,
+  rng: () => number
+) {
+  const roster = getCurrentSquadPlayers(
+    clubId,
+    state.worldTransfers ?? [],
+    state.worldPlayerDevelopment ?? {}
+  );
+  const side: 'HOME' | 'AWAY' = clubId === match.homeClubId ? 'HOME' : 'AWAY';
+  const activeIds = new Set(getActiveMatchActors(match, state, side, match.minute).map((player) => player.id));
+  const activeRoster = roster.filter((player) => activeIds.has(player.id));
+  const positionalPlayers = activeRoster.filter((player) => preferredPositions.includes(player.position));
+  const outfieldPlayers = activeRoster.filter((player) => player.position !== 'GOL');
+  // Generated reserves are valid in-world players too. Excluding them was the
+  // reason many simulated goals had no scorer when a roster lacked a real attacker.
+  // If a roster has no attacker/midfielder, prefer any outfield player over its keeper.
+  const candidates = positionalPlayers.length
+    ? positionalPlayers
+    : outfieldPlayers.length
+      ? outfieldPlayers
+      : activeRoster;
+  if (!candidates.length) return null;
+  return candidates[Math.min(candidates.length - 1, Math.floor(rng() * candidates.length))];
+}
+
 function pickMatchPlayer(
   clubId: string,
   preferredPositions: Position[],
+  match: LiveMatchState,
   state: CareerState,
   rng: () => number
 ): string | null {
-  const roster = getCurrentSquadPlayers(clubId, state.worldTransfers ?? []);
-  const realPlayers = roster.filter((player) => player.source !== 'generated-reserve');
-  const positionalPlayers = realPlayers.filter((player) => preferredPositions.includes(player.position));
-  // Never attribute a generated fictional reserve to a real-world club as if
-  // the name were official. If no known player fits the action, keep the event generic.
-  if (!positionalPlayers.length) return null;
-  return positionalPlayers[Math.min(positionalPlayers.length - 1, Math.floor(rng() * positionalPlayers.length))].name;
+  return pickMatchPlayerRecord(clubId, preferredPositions, match, state, rng)?.name ?? null;
 }
 
 /** Adds names from the active 2026/27 squad database to newly-created match events. */
@@ -2071,6 +2459,7 @@ export function addRealPlayerNamesToEvents(
   rng: () => number = cryptoRandom
 ): MatchEvent[] {
   const clubForSide = (side: 'HOME' | 'AWAY') => getClubById(side === 'HOME' ? match.homeClubId : match.awayClubId);
+  const careerSide: 'HOME' | 'AWAY' = match.playerIsHome ? 'HOME' : 'AWAY';
   const playerName = state.playerName.toLocaleLowerCase('pt-BR');
 
   return events.map((event, index) => {
@@ -2087,12 +2476,32 @@ export function addRealPlayerNamesToEvents(
     if (event.playerInvolved && isAttributeVoice && event.type !== 'GOAL') return event;
 
     if (event.type === 'GOAL') {
-      const isAssist = mentionsCareerPlayer && /(assist|deixa o companheiro|deixa.*na cara do gol|bola enfiada)/i.test(event.text);
+      // An own goal belongs to the defending player, not to a scorer on the
+      // team receiving the goal. Keep that identity explicit for the report.
+      if (event.ownGoal) {
+        return {
+          ...event,
+          scorerId: undefined,
+          scorerName: undefined,
+          text: event.ownGoalPlayerName
+            ? `GOL CONTRA DE ${event.ownGoalPlayerName.toLocaleUpperCase('pt-BR')}! ${event.text}`
+            : `GOL CONTRA! ${event.text}`,
+        };
+      }
+
+      const isCareerTeamScoring = eventSide === careerSide;
+      const isAssist = isCareerTeamScoring && mentionsCareerPlayer && /(assist|deixa o companheiro|deixa.*na cara do gol|bola enfiada)/i.test(event.text);
       const isDefensiveError = /não consegue conter|falha.*marcação|erro.*saída/i.test(event.text);
-      if (event.playerInvolved && mentionsCareerPlayer && !isAssist && !isDefensiveError) return event;
+      if (event.playerInvolved && isCareerTeamScoring && mentionsCareerPlayer && !isAssist && !isDefensiveError) {
+        return {
+          ...event,
+          scorerId: `career:${state.id}`,
+          scorerName: state.playerName,
+        };
+      }
 
       const scoringSide = eventSide;
-      const scorer = pickMatchPlayer(clubForSide(scoringSide).id, ['ATA', 'MEI'], state, rng);
+      const scorer = pickMatchPlayerRecord(clubForSide(scoringSide).id, ['ATA', 'MEI'], match, state, rng);
       if (!scorer) return event;
       const textWithoutVoice = attributeVoice
         ? event.text.slice(0, event.text.lastIndexOf(attributeVoice)).trim()
@@ -2101,16 +2510,26 @@ export function addRealPlayerNamesToEvents(
       if (isAssist) {
         return {
           ...event,
-          text: `GOL DE ${scorer.toLocaleUpperCase('pt-BR')}! Assistência de ${state.playerName}.${attributeVoice ? ` ${attributeVoice}` : detail ? ` ${detail}` : ''}`.trim(),
+          scorerId: scorer.id,
+          scorerName: scorer.name,
+          assisterId: `career:${state.id}`,
+          assisterName: state.playerName,
+          text: `GOL DE ${scorer.name.toLocaleUpperCase('pt-BR')}! Assistência de ${state.playerName}.${attributeVoice ? ` ${attributeVoice}` : detail ? ` ${detail}` : ''}`.trim(),
         };
       }
       if (isDefensiveError) {
-        return { ...event, text: `GOL DE ${scorer.toLocaleUpperCase('pt-BR')}! Aproveita o erro defensivo. ${attributeVoice || detail}`.trim() };
+        return {
+          ...event,
+          scorerId: scorer.id,
+          scorerName: scorer.name,
+          text: `GOL DE ${scorer.name.toLocaleUpperCase('pt-BR')}! Aproveita o erro defensivo. ${attributeVoice || detail}`.trim(),
+        };
       }
-      if (event.playerInvolved && mentionsCareerPlayer) return event;
       return {
         ...event,
-        text: `GOL DE ${scorer.toLocaleUpperCase('pt-BR')}! ${attributeVoice || detail || `A jogada termina em gol para ${clubForSide(scoringSide).name}.`}`,
+        scorerId: scorer.id,
+        scorerName: scorer.name,
+        text: `GOL DE ${scorer.name.toLocaleUpperCase('pt-BR')}! ${attributeVoice || detail || `A jogada termina em gol para ${clubForSide(scoringSide).name}.`}`,
       };
     }
 
@@ -2119,8 +2538,8 @@ export function addRealPlayerNamesToEvents(
         ? opposingSide(eventSide)
         : eventSide;
       const defendingSide = opposingSide(attackingSide);
-      const shooter = pickMatchPlayer(clubForSide(attackingSide).id, ['ATA', 'MEI'], state, rng);
-      const goalkeeper = pickMatchPlayer(clubForSide(defendingSide).id, ['GOL'], state, rng);
+      const shooter = pickMatchPlayer(clubForSide(attackingSide).id, ['ATA', 'MEI'], match, state, rng);
+      const goalkeeper = pickMatchPlayer(clubForSide(defendingSide).id, ['GOL'], match, state, rng);
       if (event.playerInvolved && mentionsCareerPlayer) {
         const opponentText = shooter ? `Finalização de ${shooter} foi contida` : 'A finalização foi contida';
         const keeperText = state.position === 'GOL' ? state.playerName : goalkeeper;
@@ -2138,14 +2557,14 @@ export function addRealPlayerNamesToEvents(
     if (event.type === 'CHANCE') {
       if (event.playerInvolved && mentionsCareerPlayer) {
         if (state.position === 'GOL') {
-          const shooter = pickMatchPlayer(clubForSide(opposingSide(eventSide)).id, ['ATA', 'MEI'], state, rng);
+          const shooter = pickMatchPlayer(clubForSide(opposingSide(eventSide)).id, ['ATA', 'MEI'], match, state, rng);
           if (shooter && !textLower.includes(shooter.toLocaleLowerCase('pt-BR'))) {
             return { ...event, text: `${shooter} finaliza. ${event.text}` };
           }
         }
         return event;
       }
-      const attacker = pickMatchPlayer(clubForSide(eventSide).id, ['ATA', 'MEI', 'VOL'], state, rng);
+      const attacker = pickMatchPlayer(clubForSide(eventSide).id, ['ATA', 'MEI', 'VOL'], match, state, rng);
       if (attacker && !textLower.includes(attacker.toLocaleLowerCase('pt-BR'))) {
         return { ...event, text: `${attacker} participa da jogada. ${event.text}` };
       }
@@ -2153,7 +2572,7 @@ export function addRealPlayerNamesToEvents(
     }
 
     if (event.type === 'CARD' && !event.playerInvolved) {
-      const booked = pickMatchPlayer(clubForSide(eventSide).id, ['ZAG', 'VOL', 'MEI', 'ATA'], state, rng);
+      const booked = pickMatchPlayer(clubForSide(eventSide).id, ['ZAG', 'VOL', 'MEI', 'ATA'], match, state, rng);
       if (booked) return { ...event, text: `${booked} recebe a advertência. ${event.text}` };
     }
     return event;
@@ -2208,6 +2627,7 @@ export function advanceMatchMinute(
   const playerDefending = { ...emptyDefendingMetrics(), ...(match.playerDefending ?? {}) };
   const playerGoalkeeping = { ...(match.playerGoalkeeping ?? emptyGoalkeepingMetrics()) };
   const events = [...match.events];
+  const substitutions = [...(match.substitutions ?? [])];
 
   const triggeredDecisionMinutes = match.decisionMinutesTriggered ?? [];
   const lastDecisionMinute = triggeredDecisionMinutes[triggeredDecisionMinutes.length - 1];
@@ -2566,6 +2986,8 @@ export function advanceMatchMinute(
             type: 'GOAL',
             team: 'HOME',
             playerInvolved: true,
+            scorerId: `career:${state.id}`,
+            scorerName: state.playerName,
             text: `GOL DE ${state.playerName.toUpperCase()}! Aproveita bola na área aos ${displayMinute}' para o ${homeClub.shortName}!`,
           });
         } else if (
@@ -2588,6 +3010,8 @@ export function advanceMatchMinute(
             type: 'GOAL',
             team: 'HOME',
             playerInvolved: true,
+            assisterId: `career:${state.id}`,
+            assisterName: state.playerName,
             text: `GOL do ${homeClub.shortName}! Passe decisivo de ${state.playerName} deixa o ataque na cara do gol aos ${displayMinute}'!`,
           });
         } else if (
@@ -2596,7 +3020,8 @@ export function advanceMatchMinute(
           (state.position === 'ZAG' || state.position === 'VOL' || state.position === 'GOL') &&
           rng() < 0.08
         ) {
-          if (rng() < 0.14 && state.position === 'ZAG') {
+          const wasOwnGoal = rng() < 0.14 && state.position === 'ZAG';
+          if (wasOwnGoal) {
             ratingFactors.ownGoals += 1;
           } else if (rng() < 0.35) {
             ratingFactors.penaltiesConceded += 1;
@@ -2608,7 +3033,15 @@ export function advanceMatchMinute(
             minute: displayMinute,
             type: 'GOAL',
             team: 'HOME',
-            text: `GOL do ${homeClub.shortName}! Ataque rápido da equipe mandante balança a rede aos ${displayMinute}'.`,
+            ...(wasOwnGoal ? {
+              playerInvolved: true,
+              ownGoal: true,
+              ownGoalPlayerId: `career:${state.id}`,
+              ownGoalPlayerName: state.playerName,
+              text: `GOL CONTRA DE ${state.playerName.toUpperCase()}! Desvio para a própria meta aos ${displayMinute}'.`,
+            } : {
+              text: `GOL do ${homeClub.shortName}! Ataque rápido da equipe mandante balança a rede aos ${displayMinute}'.`,
+            }),
           });
         } else {
           events.push({
@@ -2732,6 +3165,8 @@ export function advanceMatchMinute(
             type: 'GOAL',
             team: 'AWAY',
             playerInvolved: true,
+            scorerId: `career:${state.id}`,
+            scorerName: state.playerName,
             text: `GOL DE ${state.playerName.toUpperCase()}! Finalização mortal aos ${displayMinute}' para o ${awayClub.shortName}!`,
           });
         } else if (
@@ -2754,6 +3189,8 @@ export function advanceMatchMinute(
             type: 'GOAL',
             team: 'AWAY',
             playerInvolved: true,
+            assisterId: `career:${state.id}`,
+            assisterName: state.playerName,
             text: `GOL do ${awayClub.shortName}! Bola enfiada de ${state.playerName} rompe a zaga aos ${displayMinute}'!`,
           });
         } else if (
@@ -2762,7 +3199,8 @@ export function advanceMatchMinute(
           (state.position === 'ZAG' || state.position === 'VOL' || state.position === 'GOL') &&
           rng() < 0.08
         ) {
-          if (rng() < 0.14 && state.position === 'ZAG') {
+          const wasOwnGoal = rng() < 0.14 && state.position === 'ZAG';
+          if (wasOwnGoal) {
             ratingFactors.ownGoals += 1;
           } else if (rng() < 0.35) {
             ratingFactors.penaltiesConceded += 1;
@@ -2774,7 +3212,15 @@ export function advanceMatchMinute(
             minute: displayMinute,
             type: 'GOAL',
             team: 'AWAY',
-            text: `GOL do ${awayClub.shortName}! Finalização precisa cala o estádio aos ${displayMinute}'.`,
+            ...(wasOwnGoal ? {
+              playerInvolved: true,
+              ownGoal: true,
+              ownGoalPlayerId: `career:${state.id}`,
+              ownGoalPlayerName: state.playerName,
+              text: `GOL CONTRA DE ${state.playerName.toUpperCase()}! Desvio para a própria meta aos ${displayMinute}'.`,
+            } : {
+              text: `GOL do ${awayClub.shortName}! Finalização precisa cala o estádio aos ${displayMinute}'.`,
+            }),
           });
         } else {
           events.push({
@@ -2831,18 +3277,123 @@ export function advanceMatchMinute(
   let playerSubstituted = match.playerSubstituted;
   if (reachesSubstitution && !playerRedCard) {
     playerSubstituted = true;
+    const careerSide: 'HOME' | 'AWAY' = match.playerIsHome ? 'HOME' : 'AWAY';
+    const planned = (match.substitutionPlan ?? []).find((entry) => entry.careerPlayer);
+    if (planned) {
+      const executed = { ...planned, minute: displayMinute };
+      substitutions.push(executed);
+      events.push({
+        id: `ev-${planned.id}`, minute: displayMinute, type: 'SUBSTITUTION', team: careerSide,
+        playerInvolved: true, substitutionId: planned.id,
+        text: `SUBSTITUIÇÃO! ${state.playerName} deixa o gramado aos ${displayMinute}' e ${planned.incomingPlayerName} entra em seu lugar.`,
+      });
+    } else {
+      events.push({
+        id: `ev-${Math.round(playerMinutesTarget)}-sub`, minute: Math.round(playerMinutesTarget), type: 'SUBSTITUTION',
+        team: careerSide, playerInvolved: true,
+        text: `SUBSTITUIÇÃO! ${state.playerName} deixa o gramado aos ${Math.round(playerMinutesTarget)}' após ${Math.round(minutesPlayed)} minutos em campo.`,
+      });
+    }
+  }
+
+  for (const planned of (match.substitutionPlan ?? [])) {
+    if (planned.careerPlayer || planned.minute <= match.minute || planned.minute > nextMinute) continue;
+    if (substitutions.some((entry) => entry.id === planned.id)) continue;
+    substitutions.push(planned);
     events.push({
-      id: `ev-${Math.round(playerMinutesTarget)}-sub`,
-      minute: Math.round(playerMinutesTarget),
-      type: 'SUBSTITUTION',
-      team: match.playerIsHome ? 'HOME' : 'AWAY',
-      playerInvolved: true,
-      text: `SUBSTITUIÇÃO! ${state.playerName} deixa o gramado aos ${Math.round(playerMinutesTarget)}' após ${Math.round(minutesPlayed)} minutos em campo. O treinador muda a configuração da equipe do ${getClubById(state.clubId).name}.`,
+      id: `ev-${planned.id}`, minute: planned.minute, type: 'SUBSTITUTION', team: planned.team,
+      playerInvolved: false, substitutionId: planned.id,
+      text: `SUBSTITUIÇÃO: ${planned.outgoingPlayerName} sai aos ${planned.minute}' e ${planned.incomingPlayerName} entra (${planned.team === 'HOME' ? homeClub.name : awayClub.name}).`,
     });
   }
 
+  const spatialStep = generateMinuteSpatialActions(
+    { ...match, minute: nextMinute, substitutions, ballX, ballY },
+    state,
+    nextMinute,
+    elapsedMatchMinutes,
+    rng,
+  );
+  const goalActions: MatchSpatialAction[] = events
+    .slice(match.events.length)
+    .filter((event) => event.type === 'GOAL' && event.team !== 'NEUTRAL' && !event.ownGoal)
+    .map((event, index): MatchSpatialAction | null => {
+      const side = event.team as 'HOME' | 'AWAY';
+      const actors = getActiveMatchActors({ ...match, minute: nextMinute, substitutions }, state, side, nextMinute);
+      const scorer = actors.find((actor) => actor.id === event.scorerId)
+        ?? actors.find((actor) => event.scorerName && actor.name === event.scorerName)
+        ?? [...actors].sort((a, b) => Number(b.position === 'ATA') - Number(a.position === 'ATA'))[0];
+      if (!scorer) return null;
+      const latestTracking = [...spatialStep.actions]
+        .reverse()
+        .find((action) => action.playerId === scorer.id && action.type === 'TOUCH');
+      const point = getShotOriginFromTracking(
+        scorer.position,
+        side === 'HOME',
+        nextMinute,
+        latestTracking ? { x: latestTracking.x, y: latestTracking.y } : spatialStep.positions[scorer.id],
+        { x: ballX, y: ballY },
+      );
+      return {
+        id: `sp-goal-${event.id}-${index}`,
+        minute: event.minute,
+        playerId: scorer.id,
+        playerName: scorer.name,
+        team: side,
+        type: 'SHOT' as const,
+        x: point.x,
+        y: point.y,
+        onTarget: true,
+        successful: true,
+        goal: true,
+      };
+    })
+    .filter((action): action is MatchSpatialAction => action !== null);
+  const spatialActions = [
+    ...(match.spatialActions ?? []),
+    ...spatialStep.actions,
+    ...goalActions,
+  ].slice(-4000);
+
   const finished = nextMinute >= 90;
   let penaltiesResult: LiveMatchState['penaltiesResult'];
+
+  // Stop at the end of regulation and ask the career player whether they want
+  // to take a kick. Previously the shootout was generated immediately, which
+  // could eliminate the user's team without ever offering the player a shot.
+  if (finished && match.isKnockout && homeGoals === awayGoals && !match.pendingPenaltyShootout && !match.penaltiesResult) {
+    return {
+      ...match,
+      minute: nextMinute,
+      playerMinutesTarget,
+      minutesPlayed,
+      playerSubstituted,
+      homeGoals,
+      awayGoals,
+      homeShots,
+      awayShots,
+      playerGoals,
+      playerAssists,
+      playerSaves,
+      playerRedCard,
+      homePossession: Math.round(homeShare * 100),
+      ballX,
+      ballY,
+      momentumByMinute: writeExclusiveMomentumInterval(match.momentumByMinute ?? [], match.minute, nextMinute, 0),
+      ratingFactors,
+      playerAttacking,
+      playerCreativity,
+      playerDefending,
+      playerGoalkeeping,
+      events: addRealPlayerNamesToEvents(events, match.events.length, { ...match, minute: nextMinute, substitutions }, state, rng),
+      spatialActions,
+      playerPositions: spatialStep.positions,
+      substitutions,
+      pendingDecision: null,
+      pendingPenaltyShootout: true,
+      finished: false,
+    };
+  }
 
   if (finished) {
     if (match.isKnockout && homeGoals === awayGoals) {
@@ -2889,13 +3440,16 @@ export function advanceMatchMinute(
           : playerPenSuccess
             ? `${state.playerName} converte sua cobrança com categoria!`
             : `${state.playerName} desperdiça na marca da cal!`;
+      const penaltySkillNarrative = playerTakesPenalty && penaltySkillBonus > 0
+        ? ' Habilidade Especialista em pênaltis aplicada: +8 pontos percentuais na chance de conversão.'
+        : '';
       events.push({
         id: 'ev-pens',
         minute: 90,
         type: 'PENALTIES',
         team: winnerId === match.homeClubId ? 'HOME' : 'AWAY',
         playerInvolved: playerPenSuccess !== undefined,
-        text: `PÊNALTIS! ${penaltyNarrative} Placar das penalidades: ${homeClub.shortName} ${hPen} x ${aPen} ${awayClub.shortName}. Classificado: ${winnerClub.name}!`,
+        text: `PÊNALTIS! ${penaltyNarrative}${penaltySkillNarrative} Placar das penalidades: ${homeClub.shortName} ${hPen} x ${aPen} ${awayClub.shortName}. Classificado: ${winnerClub.name}!`,
       });
     } else {
       events.push({
@@ -2981,7 +3535,10 @@ export function advanceMatchMinute(
     playerCreativity,
     playerDefending,
     playerGoalkeeping,
-    events: addRealPlayerNamesToEvents(events, match.events.length, match, state, rng),
+    events: addRealPlayerNamesToEvents(events, match.events.length, { ...match, minute: nextMinute, substitutions }, state, rng),
+    spatialActions,
+    playerPositions: spatialStep.positions,
+    substitutions,
     pendingDecision: generatedDecision,
     decisionMinutesTriggered: generatedDecision
       ? [...match.decisionMinutesTriggered, displayMinute]
@@ -3001,6 +3558,80 @@ export function advanceMatchMinute(
     finished,
     penaltiesResult,
     isMotm,
+  };
+}
+
+export function resolvePenaltyShootout(
+  match: LiveMatchState,
+  state: CareerState,
+  takePlayerPenalty: boolean,
+  rng: () => number,
+): LiveMatchState {
+  if (!match.pendingPenaltyShootout || !match.isKnockout || match.homeGoals !== match.awayGoals) return match;
+  const playerSide: 'HOME' | 'AWAY' = match.playerIsHome ? 'HOME' : 'AWAY';
+  const skillBonus = hasSpecialSkill(state.specialSkills, 'PENALTIES') ? 0.08 : 0;
+  const playerChance = clamp(0.74 + (state.stats.attacking - 60) * 0.004 + skillBonus, 0.55, 0.96);
+  let homeScore = 0;
+  let awayScore = 0;
+  let playerScoredPenalty: boolean | undefined;
+  const attempt = (side: 'HOME' | 'AWAY', isPlayerKick = false) => {
+    const chance = isPlayerKick ? playerChance : 0.76;
+    const scored = rng() < chance;
+    if (scored) {
+      if (side === 'HOME') homeScore += 1;
+      else awayScore += 1;
+    }
+    if (isPlayerKick) playerScoredPenalty = scored;
+  };
+
+  // Five regular kicks per side. The career player takes the first kick for
+  // their side when they opt in; otherwise a teammate is selected.
+  for (let round = 0; round < 5; round += 1) {
+    attempt('HOME', playerSide === 'HOME' && round === 0 && takePlayerPenalty);
+    attempt('AWAY', playerSide === 'AWAY' && round === 0 && takePlayerPenalty);
+  }
+  // Sudden death: paired kicks until a winner exists, with a hard safety cap.
+  for (let round = 0; homeScore === awayScore && round < 12; round += 1) {
+    attempt('HOME');
+    attempt('AWAY');
+  }
+  if (homeScore === awayScore) {
+    if (match.playerIsHome) homeScore += 1;
+    else awayScore += 1;
+  }
+
+  const winnerId = homeScore > awayScore ? match.homeClubId : match.awayClubId;
+  const winnerClub = getClubById(winnerId);
+  const ratingFactors = { ...match.ratingFactors };
+  if (playerScoredPenalty === false) ratingFactors.penaltiesMissed = (ratingFactors.penaltiesMissed ?? 0) + 1;
+  const playerWon = winnerId === state.clubId;
+  const computedRating = computeMatchRating({
+    minute: 90, finished: true, position: state.position, playerWon,
+    cleanSheet: (match.playerIsHome ? match.awayGoals : match.homeGoals) === 0,
+    attacking: match.playerAttacking, creativity: match.playerCreativity,
+    defending: match.playerDefending, factors: ratingFactors,
+    minutesPlayed: match.minutesPlayed, goalkeeping: match.playerGoalkeeping,
+    goalsConceded: match.playerIsHome ? match.awayGoals : match.homeGoals,
+  });
+  const penaltiesResult: LiveMatchState['penaltiesResult'] = {
+    homeScore, awayScore, winnerId,
+    ...(playerScoredPenalty === undefined ? {} : { playerScoredPenalty }),
+  };
+  const playerKickText = playerScoredPenalty === undefined
+    ? 'Um companheiro assumiu a cobrança do jogador.'
+    : playerScoredPenalty ? `${state.playerName} converteu sua cobrança.` : `${state.playerName} desperdiçou sua cobrança.`;
+  const event = {
+    id: 'ev-pens', minute: 90, type: 'PENALTIES' as const,
+    team: homeScore > awayScore ? 'HOME' as const : 'AWAY' as const,
+    playerInvolved: playerScoredPenalty !== undefined,
+    text: `PÊNALTIS! ${playerKickText} ${getClubById(match.homeClubId).shortName} ${homeScore} x ${awayScore} ${getClubById(match.awayClubId).shortName}. Classificado: ${winnerClub.name}!`,
+  };
+  return {
+    ...match, penaltiesResult, pendingPenaltyShootout: false, finished: true,
+    ratingFactors, playerRating: computedRating.rating, playerRatingReady: computedRating.ready,
+    ratingUpdatesCount: 63,
+    isMotm: computedRating.rating >= 8.2 || (match.playerGoals >= 2 && playerWon) || (match.playerGoals >= 1 && match.playerAssists >= 1),
+    events: [...match.events, event],
   };
 }
 
@@ -3055,6 +3686,8 @@ export function resolveDecisionMoment(
     total,
     targetValue: option.targetValue,
     success,
+    ...(option.specialSkillId ? { specialSkillId: option.specialSkillId } : {}),
+    ...(option.specialSkillTargetReduction ? { specialSkillTargetReduction: option.specialSkillTargetReduction } : {}),
   };
   let homeGoals = match.homeGoals;
   let awayGoals = match.awayGoals;
@@ -3145,6 +3778,9 @@ export function resolveDecisionMoment(
     if (option.outcomeTag === 'PENALTY_WIN') {
       ratingFactors.penaltiesWon += 1;
       const penaltyConversionBonus = hasSpecialSkill(state.specialSkills, 'PENALTIES') ? 0.08 : 0;
+      const penaltySkillNarrative = penaltyConversionBonus > 0
+        ? ' Habilidade Especialista em pênaltis aplicada: +8 pontos percentuais na chance de conversão.'
+        : '';
       const penaltyConverted = rng() < clamp(0.84 + penaltyConversionBonus, 0, 0.98);
       if (penaltyConverted) {
         if (match.playerIsHome) {
@@ -3166,7 +3802,7 @@ export function resolveDecisionMoment(
           type: 'GOAL',
           team: teamSide,
           playerInvolved: true,
-          text: `PÊNALTI CONVERTIDO! ${state.playerName} sofre a falta na área e transforma a cobrança. ${successNarration()}`,
+          text: `PÊNALTI CONVERTIDO! ${state.playerName} sofre a falta na área e transforma a cobrança.${penaltySkillNarrative} ${successNarration()}`,
         });
       } else {
         decisionStatus = 'PARTIAL';
@@ -3180,7 +3816,7 @@ export function resolveDecisionMoment(
           type: 'CHANCE',
           team: teamSide,
           playerInvolved: true,
-          text: `${partialNarration()} PÊNALTI SOFRIDO, MAS A COBRANÇA FOI DEFENDIDA.`,
+          text: `${partialNarration()}${penaltySkillNarrative} PÊNALTI SOFRIDO, MAS A COBRANÇA FOI DEFENDIDA.`,
         });
       }
     } else if (option.rewardType === 'GOAL') {
@@ -3429,6 +4065,41 @@ export function resolveDecisionMoment(
     total: decisionRoll.total,
   };
   const tacticalLog = [...(match.tacticalLog ?? []), tacticalEntry].slice(-48);
+  const actionLabelForCoordinates = `${option.actionKey ?? ''} ${option.label}`.toLocaleLowerCase('pt-BR');
+  const decisionSpatialType: MatchSpatialAction['type'] = option.rewardType === 'GOAL'
+    || /finaliz|chute|arremat|shoot|cavadinha/.test(actionLabelForCoordinates)
+    ? 'SHOT'
+    : /dribl|conduz|finta|arranc/.test(actionLabelForCoordinates)
+      ? 'DRIBBLE'
+      : option.statKey === 'defending'
+        ? (/intercept|antecipa/.test(actionLabelForCoordinates) ? 'INTERCEPTION' : 'TACKLE')
+        : option.statKey === 'creativity'
+          ? 'PASS'
+          : 'TOUCH';
+  const decisionDirection = getTeamAttackingDirection(match.playerIsHome, match.minute);
+  const decisionShotOrigin = decisionSpatialType === 'SHOT'
+    ? getCareerPlayerShotOrigin(match, state, match.minute)
+    : null;
+  const decisionSpatialAction: MatchSpatialAction = {
+    id: `sp-decision-${match.fixtureId}-${match.pendingDecision.id}-${option.id}`,
+    minute: Math.max(1, Math.min(90, Math.round(match.minute))),
+    playerId: `career:${state.id}`,
+    playerName: state.playerName,
+    team: match.playerIsHome ? 'HOME' : 'AWAY',
+    type: decisionSpatialType,
+    x: decisionShotOrigin?.x ?? clamp(match.ballX, 2, 98),
+    y: decisionShotOrigin?.y ?? clamp(match.ballY, 2, 98),
+    ...(decisionSpatialType === 'PASS' ? {
+      endX: clamp(match.ballX + decisionDirection * 14, 2, 98),
+      endY: clamp(match.ballY, 2, 98),
+    } : {}),
+    successful: decisionStatus === 'SUCCESS',
+    ...(decisionSpatialType === 'SHOT' ? {
+      onTarget: decisionStatus !== 'FAILURE',
+      goal: playerGoals > match.playerGoals,
+    } : {}),
+  };
+  const spatialActions = [...(match.spatialActions ?? []), decisionSpatialAction].slice(-4000);
 
   const decisionMomentum =
     getDecisionAttackingSideSign(
@@ -3463,6 +4134,7 @@ export function resolveDecisionMoment(
     events: namedEvents,
     momentumByMinute,
     tacticalLog,
+    spatialActions,
     pendingDecision: null,
     lastDecisionRoll: decisionRoll,
     lastDecisionOutcome,
@@ -3545,7 +4217,8 @@ function chooseAutonomousDecisionOption(
 export function simulateRemainderOfMatch(
   match: LiveMatchState,
   state: CareerState,
-  rng: () => number = cryptoRandom
+  rng: () => number = cryptoRandom,
+  deferPenaltyChoice = false,
 ): LiveMatchState {
   let current = match;
   let guard = 0;
@@ -3553,7 +4226,10 @@ export function simulateRemainderOfMatch(
   // sizes previously produced fewer statistical actions per full match.
   while (!current.finished && guard < 100) {
     guard += 1;
-    if (current.pendingDecision) {
+    if (current.pendingPenaltyShootout) {
+      if (deferPenaltyChoice) break;
+      current = resolvePenaltyShootout(current, state, false, rng);
+    } else if (current.pendingDecision) {
       const selected = chooseAutonomousDecisionOption(current, state, rng);
       if (!selected) break;
       current = resolveDecisionMoment(current, selected.id, state, rng);
@@ -3642,8 +4318,8 @@ function getScoutingRating(state: CareerState): { average: number; matches: numb
 
 function getPositionAttributeLabel(position: Position): { key: keyof PlayerStats; label: string } {
   const focus: Record<Position, { key: keyof PlayerStats; label: string }> = {
-    ATA: { key: 'attacking', label: 'Ataque' },
-    MEI: { key: 'creativity', label: 'Criatividade' },
+    ATA: { key: 'attacking', label: 'Shooting' },
+    MEI: { key: 'creativity', label: 'Passing' },
     VOL: { key: 'defending', label: 'Defesa' },
     ZAG: { key: 'defending', label: 'Defesa' },
     GOL: { key: 'defending', label: 'Defesa' },
@@ -3923,7 +4599,7 @@ export function commitMatchResult(
   );
   const minutesDevelopmentXp = calculateMinutesDevelopmentXp(actualMinutesPlayed);
   const energyAtKickoff = typeof match.energyAtKickoff === 'number' ? match.energyAtKickoff : state.energy;
-  const energyCost = calculateMatchEnergyCost(actualMinutesPlayed);
+  const energyCost = calculateMatchEnergyCost(actualMinutesPlayed, state.stats.stamina);
   const playedMatchDay = typeof match.scheduledDay === 'number' ? match.scheduledDay : getFixtureCalendarDay(state.fixtures.find((fixture) => fixture.id === match.fixtureId) ?? { round: state.round } as Fixture);
   let fixtures = state.fixtures.map((f) =>
     f.id === match.fixtureId
@@ -4272,11 +4948,12 @@ export function commitMatchResult(
 }
 
 const STAT_LABELS_PT: Record<keyof PlayerStats, string> = {
-  attacking: 'Ataque',
-  creativity: 'Criatividade',
-  defending: 'Defesa',
-  technical: 'Técnica',
-  tactical: 'Tática',
+  attacking: 'Shooting',
+  creativity: 'Passing',
+  defending: 'Defending',
+  technical: 'Dribbling',
+  tactical: 'Intensity',
+  stamina: 'Stamina',
 };
 
 function normalizeSeasonMetric(value: number, useful: number, elite: number): number {
@@ -4336,6 +5013,8 @@ function applyOffseasonAgeEvolution(
   // It stays a light, general performance descriptor instead of borrowing the
   // defensive and passing metrics already counted by the three main pillars.
   const tacticalMetricsScore = ratingScore;
+  const averageMinutesPerMatch = matches > 0 ? state.seasonMinutesPlayed / matches : 0;
+  const staminaMetricsScore = normalizeSeasonMetric(averageMinutesPerMatch, 55, 90);
 
   const scoreByAttribute: Record<keyof PlayerStats, number> = {
     attacking: ratingBlend(attackingMetricsScore),
@@ -4343,6 +5022,7 @@ function applyOffseasonAgeEvolution(
     defending: ratingBlend(defendingMetricsScore),
     technical: ratingBlend(technicalMetricsScore),
     tactical: ratingBlend(tacticalMetricsScore, 0.42),
+    stamina: ratingBlend(staminaMetricsScore, 0.18),
   };
 
   const deltas: Partial<Record<keyof PlayerStats, number>> = {};
@@ -4365,11 +5045,11 @@ function applyOffseasonAgeEvolution(
     }
 
     const primaryPriority: Record<Position, Array<keyof PlayerStats>> = {
-      ATA: ['attacking', 'creativity', 'defending'],
-      MEI: ['creativity', 'attacking', 'defending'],
-      VOL: ['defending', 'creativity', 'attacking'],
-      ZAG: ['defending', 'creativity', 'attacking'],
-      GOL: ['defending', 'creativity', 'attacking'],
+      ATA: ['attacking', 'creativity', 'stamina', 'defending'],
+      MEI: ['creativity', 'attacking', 'stamina', 'defending'],
+      VOL: ['defending', 'stamina', 'creativity', 'attacking'],
+      ZAG: ['defending', 'stamina', 'creativity', 'attacking'],
+      GOL: ['defending', 'stamina', 'creativity', 'attacking'],
     };
     const priorityIndex = new Map<keyof PlayerStats, number>(primaryPriority[state.position].map((key, index) => [key, index] as const));
     const rankedPrimary = primaryPriority[state.position]
@@ -4389,7 +5069,7 @@ function applyOffseasonAgeEvolution(
     // pillars have reached their current growth caps. They do not displace
     // Attacking, Creativity or Defending in ordinary season reviews.
     if (growthKeys.size < growthSlots && avgRating >= 7.5) {
-      const supportingKeys: Array<keyof PlayerStats> = ['technical', 'tactical'];
+      const supportingKeys: Array<keyof PlayerStats> = ['technical', 'tactical', 'stamina'];
       supportingKeys
         .sort((a, b) => scoreByAttribute[b] - scoreByAttribute[a])
         .forEach((key) => {
@@ -4499,6 +5179,65 @@ export function buildWorldTransferPressCopy(
   return { title: headline, body: `${context} ${salaryText}` };
 }
 
+export function buildSeasonCompetitionResults(
+  state: CareerState,
+  leaguePosition: number,
+  trophySource: Trophy[] = state.trophies,
+): import('./types').SeasonCompetitionResult[] {
+  const played = (state.fixtures ?? []).filter((fixture) => fixture.played);
+  const groups = new Map<string, { name: string; type: Fixture['competition']; matches: Fixture[] }>();
+  for (const fixture of played) {
+    const key = `${fixture.competition}:${fixture.competitionName}`;
+    const group = groups.get(key) ?? { name: fixture.competitionName, type: fixture.competition, matches: [] };
+    group.matches.push(fixture);
+    groups.set(key, group);
+  }
+  const leagueName = getLeagueMeta(getClubById(state.clubId).leagueId).name;
+  const leagueKey = `LIGA:${leagueName}`;
+  if (!groups.has(leagueKey)) groups.set(leagueKey, { name: leagueName, type: 'LIGA', matches: [] });
+
+  const results = [...groups.values()].map((group) => {
+    const scoredFor = group.matches.reduce((total, fixture) => total + (fixture.homeClubId === state.clubId ? fixture.homeGoals : fixture.awayGoals), 0);
+    const scoredAgainst = group.matches.reduce((total, fixture) => total + (fixture.homeClubId === state.clubId ? fixture.awayGoals : fixture.homeGoals), 0);
+    const trophyWon = group.type === 'LIGA'
+      ? leaguePosition === 1
+      : trophySource.some((trophy) => trophy.season === state.season && trophy.competition === group.type && (
+        trophy.name === group.name || trophy.name.includes(group.name)
+      ));
+    let finish = group.type === 'LIGA'
+      ? (leaguePosition === 1 ? 'Campeão' : `${leaguePosition}º lugar`)
+      : trophyWon ? 'Campeão' : 'Participação';
+    if (group.type === 'COPA' && !trophyWon) {
+      if (state.cupEliminated) {
+        const last = group.matches[group.matches.length - 1];
+        finish = /\bfinal\b/i.test(last?.stageLabel ?? '')
+          ? 'Vice-campeão'
+          : `Eliminado · ${last?.stageLabel ?? 'fase eliminatória'}`;
+      } else if (state.cupStage > 1) finish = `Classificado · ${state.cupStage - 1} fase(s)`;
+    }
+    if (group.type === 'CONTINENTAL' && !trophyWon) {
+      if (state.continentalEliminated) {
+        const last = group.matches[group.matches.length - 1];
+        finish = /\bfinal\b/i.test(last?.stageLabel ?? '')
+          ? 'Vice-campeão'
+          : `Eliminado · ${last?.stageLabel ?? 'fase continental'}`;
+      } else if (state.continentalQualified && state.continentalStage > 1) finish = `Classificado · ${state.continentalStage - 1} fase(s)`;
+    }
+    return {
+      name: group.name,
+      type: group.type,
+      finish,
+      matches: group.matches.length,
+      goalsFor: scoredFor,
+      goalsAgainst: scoredAgainst,
+      important: group.type !== 'LIGA',
+    };
+  });
+
+  const rank = (type: Fixture['competition']) => type === 'CONTINENTAL' ? 0 : type === 'COPA' ? 1 : 2;
+  return results.sort((a, b) => rank(a.type) - rank(b.type) || a.name.localeCompare(b.name));
+}
+
 export function advanceToNextSeason(
   state: CareerState,
   rng: () => number = cryptoRandom
@@ -4547,6 +5286,7 @@ export function advanceToNextSeason(
     leaguePosition: leaguePosition > 0 ? leaguePosition : 1,
     trophiesWon: seasonTrophies,
     attributes: { ...state.stats },
+    competitionResults: buildSeasonCompetitionResults(state, leaguePosition, trophies),
   };
 
   const nextAge = state.age + 1;
@@ -4588,7 +5328,13 @@ export function advanceToNextSeason(
   const wonCopaThisSeason = trophies.some(
     (t) => t.season === state.season && t.competition === 'COPA'
   );
-  const nextContinental = (currentClub.division === 1 && leaguePosition <= 3) || wonCopaThisSeason;
+  const nextContinentalCompetitionName = getContinentalCompetitionForPosition(
+    currentClub.leagueId,
+    currentClub.division,
+    leaguePosition,
+    wonCopaThisSeason,
+  );
+  const nextContinental = Boolean(nextContinentalCompetitionName);
 
   const nextSeason = state.season + 1;
   const worldPlayerDevelopment = simulateWorldPlayerOffseason(
@@ -4601,7 +5347,8 @@ export function advanceToNextSeason(
     currentClub.id,
     nextSeason,
     nextContinental,
-    rng
+    rng,
+    nextContinentalCompetitionName,
   );
 
   const nextContractYears = Math.max(0, state.contractYearsLeft - 1);
@@ -4662,6 +5409,7 @@ export function advanceToNextSeason(
     cupEliminated: false,
     cupStage: 1,
     continentalQualified: nextContinental,
+    continentalCompetitionName: nextContinentalCompetitionName,
     continentalEliminated: !nextContinental,
     continentalStage: 1,
     trophies,
@@ -4676,7 +5424,7 @@ export function advanceToNextSeason(
         id: `news-${move.id}`,
         season: nextSeason,
         round: 1,
-        ...buildWorldTransferPressCopy(move, index, worldPlayerDevelopment[move.playerId]?.age),
+        ...buildWorldTransferPressCopy(move, index, worldPlayerDevelopment?.[move.playerId]?.age),
         category: 'IMPRENSA' as const,
       })),
       {
@@ -4686,7 +5434,7 @@ export function advanceToNextSeason(
         title: `${nextAge} anos · Temporada ${nextSeason} no ${currentClub.name}`,
         body: `${evolutionSummary} ${
           nextContinental
-            ? `Classificado para a ${leagueMeta.continentalName}!`
+            ? `Classificado para a ${nextContinentalCompetitionName}!`
             : `Foco total na ${leagueMeta.name} e na ${leagueMeta.cupName}.`
         }`,
         category: (nextContinental ? 'COPA' : 'LIGA') as CareerNews['category'],
@@ -4735,6 +5483,7 @@ export function acceptTransferOffer(
   const newLeagueMeta = getLeagueMeta(newClub.leagueId);
   const playerLevel = getPlayerLevel(state.stats, state.position);
   const qualifiedCont = playerLevel >= 76;
+  const transferContinentalCompetitionName = qualifiedCont ? newLeagueMeta.continentalName : undefined;
 
   // If the player already played >= 4 matches in the current season, advance to next age/season at the new club
   if (state.seasonMatches >= 4) {
@@ -4766,13 +5515,15 @@ export function acceptTransferOffer(
         .filter((t) => t.season === state.season)
         .map((t) => t.name),
       attributes: { ...state.stats },
+      competitionResults: buildSeasonCompetitionResults(state, leaguePosition),
     };
     const { fixtures, standings } = generateSeasonSchedule(
       newClub.leagueId,
       newClub.id,
       nextSeason,
       qualifiedCont,
-      rng
+      rng,
+      transferContinentalCompetitionName,
     );
 
     const closedStints = getChronologicalTrajectory(state).map((stint) => ({
@@ -4818,6 +5569,7 @@ export function acceptTransferOffer(
       cupEliminated: false,
       cupStage: 1,
       continentalQualified: qualifiedCont,
+      continentalCompetitionName: transferContinentalCompetitionName,
       continentalEliminated: !qualifiedCont,
       continentalStage: 1,
       offers: [],
@@ -4842,7 +5594,8 @@ export function acceptTransferOffer(
     newClub.id,
     state.season,
     qualifiedCont,
-    rng
+    rng,
+    transferContinentalCompetitionName,
   );
   const adjustedFixtures = freshFixtures.map((f) =>
     f.round < state.round ? { ...f, played: true } : f
@@ -4874,6 +5627,7 @@ export function acceptTransferOffer(
     cupEliminated: false,
     cupStage: 1,
     continentalQualified: qualifiedCont,
+    continentalCompetitionName: transferContinentalCompetitionName,
     continentalEliminated: !qualifiedCont,
     continentalStage: 1,
     offers: [],
@@ -4925,26 +5679,38 @@ export function simulateCurrentSeason(
   nextState: CareerState;
   matchesPlayed: number;
   trophiesWon: Trophy[];
+  matchStories: Array<{
+    previousCareer: CareerState;
+    careerSnapshot: CareerState;
+    match: LiveMatchState;
+    trophyName?: string;
+  }>;
 } {
   const startSeason = state.season;
   let current = state;
   let matchesPlayed = 0;
   const trophiesWon: Trophy[] = [];
+  const matchStories: Array<{ previousCareer: CareerState; careerSnapshot: CareerState; match: LiveMatchState; trophyName?: string }> = [];
   let guard = 0;
 
   while (!current.retired && current.season === startSeason && guard < 70) {
     guard += 1;
+    const previousCareer = current;
     const res = simulateNextFixture(current, rng);
     if (!res.match) break;
     current = res.nextState;
     matchesPlayed += 1;
-    if (res.unlockedTrophy) {
-      trophiesWon.push(res.unlockedTrophy);
-    }
+    if (res.unlockedTrophy) trophiesWon.push(res.unlockedTrophy);
+    matchStories.push({
+      previousCareer,
+      careerSnapshot: res.nextState,
+      match: res.match,
+      ...(res.unlockedTrophy ? { trophyName: res.unlockedTrophy.name } : {}),
+    });
     if (res.seasonEnded) break;
   }
 
-  return { nextState: current, matchesPlayed, trophiesWon };
+  return { nextState: current, matchesPlayed, trophiesWon, matchStories };
 }
 
 export function refreshTransferMarket(
@@ -5013,27 +5779,37 @@ export function migrateCareerState(raw: unknown): CareerState | null {
   const candidate = raw as Record<string, unknown>;
   const rawStats = (candidate.stats ?? {}) as Record<string, number>;
 
+  const safeStat = (value: unknown, fallback: number): number =>
+    typeof value === 'number' && Number.isFinite(value) ? clamp(value, 1, 100) : fallback;
   let stats: PlayerStats;
-  if (typeof rawStats.attacking === 'number') {
+  if (typeof rawStats.shooting === 'number' && typeof rawStats.intensity === 'number') {
     stats = {
-      attacking: rawStats.attacking,
-      creativity: rawStats.creativity ?? 60,
-      defending: rawStats.defending ?? 55,
-      technical: rawStats.technical ?? 62,
-      tactical: rawStats.tactical ?? 62,
+      attacking: safeStat(rawStats.shooting, 60),
+      creativity: safeStat(rawStats.passing, 60),
+      defending: safeStat(rawStats.defending, 55),
+      technical: safeStat(rawStats.dribbling, 62),
+      tactical: safeStat(rawStats.intensity, 62),
+      stamina: safeStat(rawStats.stamina ?? rawStats.resistance, 60),
+    };
+  } else if (typeof rawStats.attacking === 'number') {
+    stats = {
+      attacking: safeStat(rawStats.attacking, 60),
+      creativity: safeStat(rawStats.creativity, 60),
+      defending: safeStat(rawStats.defending, 55),
+      technical: safeStat(rawStats.technical, 62),
+      tactical: safeStat(rawStats.tactical, 62),
+      stamina: safeStat(rawStats.stamina ?? rawStats.resistance ?? rawStats.resistencia ?? rawStats.endurance, 60),
     };
   } else {
-    // Migrate legacy 6-stat save safely to 5-attribute schema
+    // Older prototype saves used shooting/passing/dribbling/clutch/physical.
+    const oldPhysical = safeStat(rawStats.physical, 62);
     stats = {
-      attacking: Math.round(
-        ((rawStats.shooting ?? 60) * 0.7 + (rawStats.dribbling ?? 60) * 0.3)
-      ),
-      creativity: rawStats.passing ?? 60,
-      defending: rawStats.defending ?? 55,
-      technical: rawStats.dribbling ?? 62,
-      tactical: Math.round(
-        ((rawStats.clutch ?? 62) * 0.6 + (rawStats.physical ?? 62) * 0.4)
-      ),
+      attacking: Math.round((safeStat(rawStats.shooting, 60) * 0.7 + safeStat(rawStats.dribbling, 60) * 0.3)),
+      creativity: safeStat(rawStats.passing, 60),
+      defending: safeStat(rawStats.defending, 55),
+      technical: safeStat(rawStats.dribbling, 62),
+      tactical: Math.round((safeStat(rawStats.clutch, 62) * 0.6 + oldPhysical * 0.4)),
+      stamina: safeStat(rawStats.stamina ?? rawStats.resistance ?? rawStats.resistencia ?? rawStats.endurance ?? rawStats.physical, 60),
     };
   }
 
@@ -5077,8 +5853,8 @@ export function migrateCareerState(raw: unknown): CareerState | null {
     : {};
   const worldPlayerDevelopment = Object.fromEntries(Object.entries(rawWorldDevelopment).map(([playerId, rawEntry]) => {
     const entry = rawEntry && typeof rawEntry === 'object' ? { ...(rawEntry as Record<string, unknown>) } : {};
-    const playerAttributes = entry.playerAttributes ?? entry.sofascoreAttributes;
-    const basePlayerAttributes = entry.basePlayerAttributes ?? entry.sofascoreBaseAttributes;
+    const playerAttributes = normalizePlayerAttributes(entry.playerAttributes ?? entry.sofascoreAttributes);
+    const basePlayerAttributes = normalizePlayerAttributes(entry.basePlayerAttributes ?? entry.sofascoreBaseAttributes);
     const attributesCreatedSeason = entry.attributesCreatedSeason ?? entry.sofascoreFetchedSeason;
     delete entry.sofascoreAttributes;
     delete entry.sofascoreBaseAttributes;
@@ -5111,7 +5887,7 @@ export function migrateCareerState(raw: unknown): CareerState | null {
         if (item.category !== 'IMPRENSA') return item;
         const move = worldTransfers.find((candidateMove) => item.id === `news-${candidateMove.id}`);
         if (!move) return item;
-        const copy = buildWorldTransferPressCopy(move, index, worldPlayerDevelopment[move.playerId]?.age);
+        const copy = buildWorldTransferPressCopy(move, index, worldPlayerDevelopment?.[move.playerId]?.age);
         return { ...item, ...copy };
       })
     : [];
@@ -5141,6 +5917,16 @@ export function migrateCareerState(raw: unknown): CareerState | null {
       ? (cleanCandidate.history as SeasonRecord[]).map((record) => ({
           ...record,
           minutesPlayed: typeof record.minutesPlayed === 'number' ? record.minutesPlayed : 0,
+          ...(record.attributes ? {
+            attributes: {
+              attacking: safeStat(record.attributes.attacking, 60),
+              creativity: safeStat(record.attributes.creativity, 60),
+              defending: safeStat(record.attributes.defending, 55),
+              technical: safeStat(record.attributes.technical, 62),
+              tactical: safeStat(record.attributes.tactical, 62),
+              stamina: safeStat((record.attributes as Partial<PlayerStats>).stamina, 60),
+            },
+          } : {}),
         }))
       : [],
     trophies: Array.isArray(cleanCandidate.trophies)
@@ -5152,6 +5938,9 @@ export function migrateCareerState(raw: unknown): CareerState | null {
       ? clamp(cleanCandidate.teamChemistry, 15, 100)
       : 52,
     lastMatchDay: migratedLastMatchDay,
+    continentalCompetitionName: typeof cleanCandidate.continentalCompetitionName === 'string'
+      ? cleanCandidate.continentalCompetitionName
+      : cleanCandidate.continentalQualified ? getLeagueMeta(resolvedClub.leagueId).continentalName : undefined,
     seasonMode: cleanCandidate.seasonMode === 'COMPACT' ? 'COMPACT' : 'TRADITIONAL',
     compactManualMatches: typeof cleanCandidate.compactManualMatches === 'number'
       ? clamp(Math.floor(cleanCandidate.compactManualMatches), 0, 99)

@@ -95,20 +95,57 @@ export function normalizeSpecialSkillState(
   height: number,
   completedTrainingCycles: number,
 ): NormalizedSpecialSkillState {
-  const specialSkills = Array.isArray(rawSkills)
+  const initialSkills = getInitialSpecialSkills(position, stats, height);
+  const savedSkills = Array.isArray(rawSkills)
     ? [...new Set(rawSkills.filter(isSpecialSkillId).filter((id) => getSpecialSkillDefinition(id).positions.includes(position)))]
-    : getInitialSpecialSkills(position, stats, height);
-  const pointsFromHistory = Math.floor(Math.max(0, completedTrainingCycles) / 2);
-  const specialSkillPoints = typeof rawPoints === 'number' && Number.isFinite(rawPoints)
+    : [];
+  // Older saves may explicitly contain an empty specialSkills array. Treat it
+  // like a pre-feature save, restore the two signature abilities, and preserve
+  // any already learned abilities instead of leaving the player with none.
+  const specialSkills = savedSkills.length > 0 ? savedSkills : initialSkills;
+  // One approved three-match cycle grants one point. For existing saves, infer
+  // unspent points from approved cycles minus skills learned beyond the two
+  // signature abilities. This safely upgrades the former two-cycles-per-point rule.
+  const learnedBeyondSignature = Math.max(0, specialSkills.length - 2);
+  const pointsFromHistory = Math.max(0, Math.floor(Math.max(0, completedTrainingCycles)) - learnedBeyondSignature);
+  const storedPoints = typeof rawPoints === 'number' && Number.isFinite(rawPoints)
     ? Math.max(0, Math.min(999, Math.floor(rawPoints)))
-    : Array.isArray(rawSkills) ? 0 : pointsFromHistory;
+    : 0;
+  const specialSkillPoints = Math.max(storedPoints, Math.min(999, pointsFromHistory));
   return { specialSkills, specialSkillPoints };
 }
 
+/** Each newly approved three-match training cycle grants one point. */
 export function calculateSpecialSkillPointsEarned(previousApprovedCycles: number, nextApprovedCycles: number): number {
-  const previousMilestone = Math.floor(Math.max(0, previousApprovedCycles) / 2);
-  const nextMilestone = Math.floor(Math.max(0, nextApprovedCycles) / 2);
-  return Math.max(0, nextMilestone - previousMilestone);
+  return Math.max(0,
+    Math.floor(Math.max(0, nextApprovedCycles)) - Math.floor(Math.max(0, previousApprovedCycles))
+  );
+}
+
+/** Plain-language examples shown in the skill catalogue and match UI. */
+export function getSpecialSkillTriggerDescription(id: SpecialSkillId): string {
+  const triggers: Record<SpecialSkillId, string> = {
+    DRIBBLING: 'dribles, conduções e arrancadas com a bola',
+    TACTICAL_DRIBBLING: 'proteção da posse e ações de pivô',
+    POSITIONING: 'corridas sem bola, apoio e ocupação de espaço',
+    REACTION: 'rebotes, bolas aéreas e antecipações',
+    PLAYMAKING: 'enfiadas, tabelas, escoradas e passes para assistência',
+    PASSING: 'passes progressivos, cruzamentos, inversões e distribuição',
+    SCORING: 'finalizações, chutes colocados e cavadinhas',
+    ONE_ON_ONE_SCORING: 'finalizações próximas ao gol em situação de 1 contra 1',
+    POST_PLAYER: 'proteção da bola, pivô, escoradas e disputas aéreas ofensivas',
+    LINES: 'infiltrações e corridas nas costas da defesa',
+    MIDDLE_SHOOTING: 'chutes de média distância e faltas de longa distância',
+    PENALTIES: 'cobranças de pênalti',
+    ONE_TOUCH_PASS: 'tabelas, escoradas e passes de primeira',
+    OUTSIDE: 'cruzamentos, inversões e finalizações pelos corredores',
+    MARKING: 'pressão, perseguição e interceptação',
+    SLIDING: 'carrinhos, bloqueios e cortes de emergência',
+    COVERING: 'cobertura, proteção da área e interceptações',
+    D_LINE_CONTROL: 'ajuste da linha, proteção de espaço e bloqueios',
+    ONE_ON_ONE_STOPPER: 'saídas do goleiro e defesas em situação de 1 contra 1',
+  };
+  return triggers[id];
 }
 
 export function learnCareerSpecialSkill(career: CareerState, skillId: SpecialSkillId): CareerState {
@@ -132,36 +169,45 @@ interface SpecialSkillActionContext {
   lane: 'LEFT' | 'CENTRE' | 'RIGHT';
 }
 
+/** Returns the first learned ability that matches this action. Abilities never stack. */
+export function getMatchingSpecialSkillId(
+  skills: SpecialSkillId[] | undefined,
+  actionKey: string,
+  context: SpecialSkillActionContext,
+): SpecialSkillId | null {
+  if (!skills?.length) return null;
+  const matches = (id: SpecialSkillId): boolean => {
+    switch (id) {
+      case 'DRIBBLING': return ['dribble', 'carry', 'solo-sprint', 'dribble-keeper'].includes(actionKey);
+      case 'TACTICAL_DRIBBLING': return ['carry', 'hold-up', 'jockey-contain'].includes(actionKey);
+      case 'POSITIONING': return ['attack-space', 'offer-support', 'create-lane', 'second-ball', 'setpiece-flick'].includes(actionKey);
+      case 'REACTION': return ['second-ball', 'aerial', 'aerial-attack', 'intercept', 'keeper-claim', 'intercept-counter', 'gk-diving-save', 'gk-penalty-read', 'goal-line-clearance'].includes(actionKey);
+      case 'PLAYMAKING': return ['through-pass', 'through-ball', 'wall-pass', 'lay-off', 'cutback-assist', 'create-lane'].includes(actionKey);
+      case 'PASSING': return ['through-pass', 'through-ball', 'cross', 'cutback-assist', 'switch-play', 'build-from-back', 'keeper-distribution', 'keeper-quick-launch', 'lay-off', 'wall-pass'].includes(actionKey);
+      case 'SCORING': return ['finish', 'placed-shot', 'chip-shot', 'free-kick-curler', 'long-shot', 'setpiece-flick'].includes(actionKey);
+      case 'ONE_ON_ONE_SCORING': return ['finish', 'placed-shot', 'chip-shot', 'dribble-keeper'].includes(actionKey) && context.opponentGoalDistanceMeters <= 18;
+      case 'POST_PLAYER': return ['hold-up', 'lay-off', 'aerial-attack', 'aerial', 'second-ball'].includes(actionKey);
+      case 'LINES': return ['attack-space', 'solo-sprint'].includes(actionKey);
+      case 'MIDDLE_SHOOTING': return ['long-shot', 'free-kick-curler'].includes(actionKey) && context.opponentGoalDistanceMeters > 18;
+      case 'PENALTIES': return actionKey === 'penalty-kick';
+      case 'ONE_TOUCH_PASS': return ['lay-off', 'wall-pass', 'through-pass', 'through-ball', 'cutback-assist'].includes(actionKey);
+      case 'OUTSIDE': return ['cross', 'long-shot', 'switch-play', 'free-kick-curler'].includes(actionKey) && context.lane !== 'CENTRE';
+      case 'MARKING': return ['press', 'intercept', 'tackle', 'jockey-contain', 'intercept-counter'].includes(actionKey);
+      case 'SLIDING': return ['tackle', 'last-man-tackle', 'block', 'goal-line-clearance'].includes(actionKey);
+      case 'COVERING': return ['protect-shape', 'intercept', 'block', 'clearance', 'block-screen', 'goal-line-clearance'].includes(actionKey);
+      case 'D_LINE_CONTROL': return ['step-forward', 'protect-shape', 'block-screen', 'clearance'].includes(actionKey);
+      case 'ONE_ON_ONE_STOPPER': return ['keeper-rush', 'keeper-set', 'gk-rush-box', 'gk-diving-save'].includes(actionKey);
+      default: return false;
+    }
+  };
+  return skills.find(matches) ?? null;
+}
+
 /** One special ability can lower a matching 2D6 target by one; abilities never stack. */
 export function getSpecialSkillRollAdjustment(
   skills: SpecialSkillId[] | undefined,
   actionKey: string,
   context: SpecialSkillActionContext,
 ): number {
-  if (!skills?.length) return 0;
-  const matches = (id: SpecialSkillId): boolean => {
-    switch (id) {
-      case 'DRIBBLING': return ['dribble', 'carry'].includes(actionKey);
-      case 'TACTICAL_DRIBBLING': return ['carry', 'hold-up'].includes(actionKey);
-      case 'POSITIONING': return ['attack-space', 'offer-support', 'create-lane', 'second-ball'].includes(actionKey);
-      case 'REACTION': return ['second-ball', 'aerial', 'aerial-attack', 'intercept', 'keeper-claim'].includes(actionKey);
-      case 'PLAYMAKING': return ['through-pass', 'wall-pass', 'lay-off', 'create-lane'].includes(actionKey);
-      case 'PASSING': return ['through-pass', 'cross', 'switch-play', 'build-from-back', 'keeper-distribution', 'keeper-quick-launch'].includes(actionKey);
-      case 'SCORING': return actionKey === 'finish';
-      case 'ONE_ON_ONE_SCORING': return actionKey === 'finish' && context.opponentGoalDistanceMeters <= 18;
-      case 'POST_PLAYER': return ['hold-up', 'lay-off', 'aerial-attack', 'aerial'].includes(actionKey);
-      case 'LINES': return actionKey === 'attack-space';
-      case 'MIDDLE_SHOOTING': return actionKey === 'long-shot';
-      case 'PENALTIES': return actionKey === 'penalty-kick';
-      case 'ONE_TOUCH_PASS': return ['lay-off', 'wall-pass'].includes(actionKey);
-      case 'OUTSIDE': return ['cross', 'long-shot'].includes(actionKey) && context.lane !== 'CENTRE';
-      case 'MARKING': return ['press', 'intercept', 'tackle'].includes(actionKey);
-      case 'SLIDING': return ['tackle', 'last-man-tackle', 'block'].includes(actionKey);
-      case 'COVERING': return ['protect-shape', 'intercept', 'block'].includes(actionKey);
-      case 'D_LINE_CONTROL': return ['step-forward', 'protect-shape'].includes(actionKey);
-      case 'ONE_ON_ONE_STOPPER': return ['keeper-rush', 'keeper-set'].includes(actionKey);
-      default: return false;
-    }
-  };
-  return skills.some((id) => matches(id)) ? -1 : 0;
+  return getMatchingSpecialSkillId(skills, actionKey, context) ? -1 : 0;
 }

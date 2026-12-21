@@ -17,16 +17,28 @@ export interface MatchConditionProfile {
  * full 7-day week restores the usual 14-point match cost, while midweek
  * congestion still accumulates fatigue.
  */
-export function recoverEnergyBetweenMatches(currentEnergy: number, restDays: number): number {
+export function recoverEnergyBetweenMatches(currentEnergy: number, restDays: number, stamina = 60): number {
   const safeRestDays = Math.max(0, Math.min(30, Math.floor(Number.isFinite(restDays) ? restDays : 0)));
-  const recovery = safeRestDays * 2;
+  const safeStamina = Math.max(1, Math.min(100, Number.isFinite(stamina) ? stamina : 60));
+  // Neutral stamina keeps the original +2 energy/day rule exactly unchanged.
+  const recoveryPerDay = 2 * (1 + (safeStamina - 60) * 0.0075);
+  const recovery = safeRestDays * recoveryPerDay;
   return Math.max(0, Math.min(100, Math.round(currentEnergy + recovery)));
 }
 
-/** Match load scales with minutes played; a full 90-minute appearance costs 14 energy. */
-export function calculateMatchEnergyCost(minutesPlayed: number): number {
+/** Match load scales with minutes played; stamina 60 preserves the original 14/90 rate. */
+export function calculateMatchEnergyCost(minutesPlayed: number, stamina = 60): number {
   const minutes = Math.max(0, Math.min(90, Number.isFinite(minutesPlayed) ? minutesPlayed : 0));
-  return Math.round((minutes / 90) * 14);
+  const safeStamina = Math.max(1, Math.min(100, Number.isFinite(stamina) ? stamina : 60));
+  const costMultiplier = Math.max(0.75, Math.min(1.25, 1 - (safeStamina - 60) * 0.005));
+  return Math.round((minutes / 90) * 14 * costMultiplier);
+}
+
+/** Late-match execution modifier; stamina 60 is neutral and leaves old match rolls intact. */
+export function getLateMatchStaminaModifier(stamina: number, minute: number): number {
+  const safeStamina = Math.max(1, Math.min(100, Number.isFinite(stamina) ? stamina : 60));
+  const fatigueProgress = Math.max(0, Math.min(1, (minute - 55) / 35));
+  return Math.round(Math.max(-6, Math.min(4, (safeStamina - 60) * 0.1 * fatigueProgress)));
 }
 
 const CONDITION_PROFILES: Record<MatchCondition, MatchConditionProfile> = {

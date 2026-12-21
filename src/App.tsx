@@ -7,6 +7,7 @@ import {
   Dumbbell,
   LogOut,
   Play,
+  Sparkles,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -55,6 +56,7 @@ import {
 import {
   Archetype,
   CareerState,
+  CareerLore,
   LiveMatchState,
   Position,
   PreferredFoot,
@@ -68,6 +70,33 @@ type StoryGenerationState = {
   status: 'idle' | 'generating' | 'ai' | 'local' | 'tactical';
   message: string;
 };
+
+function buildLoreForCompletedMatch(
+  previousCareer: CareerState,
+  careerSnapshot: CareerState,
+  finalMatch: LiveMatchState,
+  savedLore?: CareerLore,
+  trophyName?: string,
+): CareerLore {
+  const storyCareerSnapshot: CareerState = {
+    ...careerSnapshot,
+    season: previousCareer.season,
+    age: previousCareer.age,
+  };
+  const generatedProfile = buildFallbackCareerLore(storyCareerSnapshot);
+  const baseLore: CareerLore = {
+    ...(savedLore ?? generatedProfile),
+    origin: generatedProfile.origin,
+    personality: generatedProfile.personality,
+    ambition: generatedProfile.ambition,
+    summary: buildLocalCareerArcSummary(storyCareerSnapshot),
+    openThreads: generatedProfile.openThreads,
+    generatedByAI: false,
+    localProfileVersion: 3,
+    chapters: savedLore?.chapters?.length ? savedLore.chapters : generatedProfile.chapters,
+  };
+  return buildProceduralCareerChapter(storyCareerSnapshot, finalMatch, baseLore, trophyName);
+}
 
 function getInitialSetup(): {
   screen: ScreenMode;
@@ -156,7 +185,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!career || (career.lore?.localProfileVersion ?? 0) >= 2) return;
+    if (!career || (career.lore?.localProfileVersion ?? 0) >= 3) return;
     const initialCareer = career;
     const generatedProfile = buildFallbackCareerLore(initialCareer);
     const existingLore = initialCareer.lore;
@@ -181,40 +210,22 @@ export default function App() {
     finalMatch: LiveMatchState,
     trophyName?: string
   ) => {
-    // Every completed match gets a chapter. Career-defining moments still affect
-    // the content and emphasis, but ordinary fixtures must not disappear from history.
-    // Chapters use the match's recorded events and the player's actual decisions.
-    const storyCareerSnapshot: CareerState = {
-      ...careerSnapshot,
-      season: previousCareer.season,
-      age: previousCareer.age,
-    };
-    const savedLore = careerRef.current?.id === careerSnapshot.id
-      ? careerRef.current.lore
-      : careerSnapshot.lore;
-    // Refresh the profile from the latest career data, but preserve the full
-    // chapter archive. This makes the player's style and ambition evolve with
-    // attributes, transfers and actual performances without erasing old stories.
-    const generatedProfile = buildFallbackCareerLore(storyCareerSnapshot);
-    const baseLore = {
-      ...(savedLore ?? generatedProfile),
-      origin: generatedProfile.origin,
-      personality: generatedProfile.personality,
-      ambition: generatedProfile.ambition,
-      summary: buildLocalCareerArcSummary(storyCareerSnapshot),
-      openThreads: generatedProfile.openThreads,
-      generatedByAI: false,
-      localProfileVersion: 2,
-      chapters: savedLore?.chapters?.length ? savedLore.chapters : generatedProfile.chapters,
-    };
-    const updatedLore = buildProceduralCareerChapter(
-      storyCareerSnapshot,
+    // Always build from the state immediately before this fixture. Reading
+    // careerRef after updateCareer() can race with React state commits and keep
+    // a stale lore snapshot during quick simulation.
+    const savedLore = previousCareer.lore ?? careerSnapshot.lore;
+    const updatedLore = buildLoreForCompletedMatch(
+      previousCareer,
+      careerSnapshot,
       finalMatch,
-      baseLore,
-      trophyName
+      savedLore,
+      trophyName,
     );
-
-    applyCareerLore(careerSnapshot.id, updatedLore);
+    const stateWithLore: CareerState = { ...careerSnapshot, lore: updatedLore };
+    careerRef.current = stateWithLore;
+    setCareer(stateWithLore);
+    setSavedCareer(stateWithLore);
+    saveCareerToStorage(stateWithLore);
     setActiveTab('story');
     setStoryGeneration({
       status: 'tactical',
@@ -333,16 +344,24 @@ export default function App() {
     );
     setActiveMatch(null);
     openStoryAfterContractRef.current = nextState.contractDecisionRequired === true;
+    const skillPointsEarned = Math.max(0,
+      (nextState.specialSkillPoints ?? 0) - (career.specialSkillPoints ?? 0)
+    );
+    const skillPointNotice = skillPointsEarned > 0
+      ? ` Habilidade especial: +${skillPointsEarned} ponto${skillPointsEarned > 1 ? 's' : ''} recebido${skillPointsEarned > 1 ? 's' : ''}! Abra o Painel para aprender uma especialidade.`
+      : '';
     if (unlockedTrophy) {
       setSeasonBanner(
-        `Título conquistado: ${unlockedTrophy.name} pelo ${unlockedTrophy.clubName}!`
+        `Título conquistado: ${unlockedTrophy.name} pelo ${unlockedTrophy.clubName}!${skillPointNotice}`
       );
     } else if (seasonEnded) {
       setSeasonBanner(
         `Temporada ${career.season} concluída! Você completou ${nextState.age} anos. ${
           nextState.lastProgressionNote ?? ''
-        }`
+        }${skillPointNotice}`
       );
+    } else if (skillPointsEarned > 0) {
+      setSeasonBanner(`Ciclo de treinamento aprovado!${skillPointNotice}`);
     }
     updateCareer(nextState);
     updateLoreAfterMatch(career, nextState, finalMatch, unlockedTrophy?.name);
@@ -381,21 +400,27 @@ export default function App() {
     const awayClub = getClubById(match.awayClubId);
     const scoreLine = `${homeClub.shortName} ${match.homeGoals} x ${match.awayGoals} ${awayClub.shortName}`;
 
+    const skillPointsEarned = Math.max(0,
+      (nextState.specialSkillPoints ?? 0) - (career.specialSkillPoints ?? 0)
+    );
+    const skillPointNotice = skillPointsEarned > 0
+      ? ` · +${skillPointsEarned} ponto${skillPointsEarned > 1 ? 's' : ''} de habilidade especial`
+      : '';
     if (seasonEnded) {
       setSeasonBanner(
         `${scoreLine} · Temporada ${career.season} encerrada! Você chegou aos ${nextState.age} anos. ${
           nextState.lastProgressionNote ?? ''
-        }`
+        }${skillPointNotice}`
       );
     } else if (unlockedTrophy) {
       setSeasonBanner(
-        `${scoreLine} · Campeão da ${unlockedTrophy.name}! Nota ${match.playerRating.toFixed(1)}.`
+        `${scoreLine} · Campeão da ${unlockedTrophy.name}! Nota ${match.playerRating.toFixed(1)}.${skillPointNotice}`
       );
     } else {
       setSeasonBanner(
         `Fim de jogo: ${scoreLine} (${match.competitionName}) · Sua nota: ${match.playerRating.toFixed(
           1
-        )} (${match.playerGoals}G, ${match.playerAssists}A).`
+        )} (${match.playerGoals}G, ${match.playerAssists}A).${skillPointNotice}`
       );
     }
     openStoryAfterContractRef.current = nextState.contractDecisionRequired === true;
@@ -408,21 +433,43 @@ export default function App() {
     if (career.seasonMode === 'COMPACT' && !isCompactSeasonReady(career)) return;
     playActionTick();
     setSeasonBanner(null);
-    const { nextState, matchesPlayed, trophiesWon } = simulateCurrentSeason(career);
+    const { nextState, matchesPlayed, trophiesWon, matchStories } = simulateCurrentSeason(career);
     if (matchesPlayed === 0) return;
 
     const trophyText =
       trophiesWon.length > 0
         ? ` Títulos: ${trophiesWon.map((t) => t.name).join(', ')}.`
         : '';
+    const skillPointsEarned = Math.max(0,
+      (nextState.specialSkillPoints ?? 0) - (career.specialSkillPoints ?? 0)
+    );
+    const skillPointText = skillPointsEarned > 0
+      ? ` +${skillPointsEarned} ponto${skillPointsEarned > 1 ? 's' : ''} de habilidade especial.`
+      : '';
     setSeasonBanner(
       nextState.retired
-        ? `Carreira encerrada aos ${nextState.age} anos após ${matchesPlayed} jogos finais.`
+        ? `Carreira encerrada aos ${nextState.age} anos após ${matchesPlayed} jogos finais.${skillPointText}`
         : `Temporada ${career.season} simulada (${matchesPlayed} jogos)! Agora você tem ${
             nextState.age
-          } anos. ${nextState.lastProgressionNote ?? ''}${trophyText}`
+          } anos. ${nextState.lastProgressionNote ?? ''}${trophyText}${skillPointText}`
     );
-    updateCareer(nextState);
+    let lore = career.lore ?? buildFallbackCareerLore(career);
+    for (const item of matchStories) {
+      lore = buildLoreForCompletedMatch(
+        item.previousCareer,
+        item.careerSnapshot,
+        item.match,
+        lore,
+        item.trophyName,
+      );
+    }
+    const stateWithStory: CareerState = { ...nextState, lore };
+    updateCareer(stateWithStory);
+    setActiveTab('story');
+    setStoryGeneration({
+      status: 'tactical',
+      message: `${matchStories.length} capítulos adicionados à história a partir das partidas simuladas nesta temporada.`,
+    });
   };
 
   const handleToggleSeasonMode = () => {
@@ -628,6 +675,14 @@ export default function App() {
               <span>Valor {formatCurrencyCompact(marketValue)}</span>
               <span>Energia {career.energy}%</span>
               <span>R$ {career.balance.toLocaleString('pt-BR')}</span>
+            </div>
+            <div
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6BD83]/30 bg-[#D6BD83]/[0.08] px-2.5 py-2 text-xs font-semibold text-[#E8D7AA]"
+              data-testid="hud-special-skill-points"
+              title="Pontos disponíveis para aprender habilidades especiais"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{career.specialSkillPoints ?? 0} pts de habilidade</span>
             </div>
 
             {!activeMatch && nextFixture && (

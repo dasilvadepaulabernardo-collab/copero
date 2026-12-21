@@ -73,6 +73,8 @@ test('a three-match finisher cycle applies targeted attribute rewards when compl
   assert.equal(career.training?.activeFocusId, null);
   assert.equal(career.training?.lastResult?.completed, true);
   assert.equal(career.training?.lastResult?.grade, 'EXCELLENT');
+  assert.equal(career.training?.lastResult?.specialSkillPointsEarned, 1);
+  assert.equal(career.specialSkillPoints, 1, 'one approved three-match cycle must grant one skill point immediately');
   assert.equal(career.stats.attacking, Math.min(100, initialAttacking + 1));
   assert.equal(career.stats.technical, Math.min(100, initialTechnical + 0.3));
 });
@@ -92,6 +94,8 @@ test('a missed training cycle does not grant attributes and allows another focus
   assert.equal(career.training?.activeFocusId, null);
   assert.equal(career.training?.lastResult?.completed, false);
   assert.equal(career.training?.lastResult?.grade, 'REPEAT');
+  assert.equal(career.training?.lastResult?.specialSkillPointsEarned, 0);
+  assert.equal(career.specialSkillPoints, 0, 'a failed cycle must not grant a skill point');
   assert.deepEqual(career.stats, initialStats);
   const restarted = startTrainingFocus(career, 'TACTICIAN');
   assert.equal(restarted.training?.activeFocusId, 'TACTICIAN');
@@ -248,4 +252,22 @@ test('failed cycles do not advance role familiarity or consume the role cap', ()
   assert.equal(career.training?.completionsByFocus.ATA_CENTROAVANTE ?? 0, 0);
   assert.equal(getTrainingRoleProgress('ATA_CENTROAVANTE', career.training?.completionsByFocus.ATA_CENTROAVANTE ?? 0).label, 'Base');
   assert.equal(startTrainingFocus(career, 'ATA_CENTROAVANTE').training?.activeFocusId, 'ATA_CENTROAVANTE');
+});
+
+
+test('physically demanding tactical training develops resistance as its secondary attribute', () => {
+  let career = createInitialCareer(
+    { playerName: 'Zagueiro Resistente', position: 'ZAG', archetype: 'MURALHA', startingClubId: 'flamengo' },
+    () => 0.5
+  );
+  const initialStamina = career.stats.stamina;
+  const focus = TRAINING_FOCI.find((entry) => entry.id === 'ZAG_MARCADOR');
+  assert.equal(focus?.secondaryAttribute, 'stamina');
+  career = startTrainingFocus(career, 'ZAG_MARCADOR');
+
+  for (let index = 0; index < TRAINING_MATCHES_PER_CYCLE; index += 1) {
+    career = commitMatchResult(career, makeTrainingMatch(career, index, true), () => 0.5).nextState;
+  }
+
+  assert.ok(career.stats.stamina > initialStamina);
 });

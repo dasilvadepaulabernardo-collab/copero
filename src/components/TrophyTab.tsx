@@ -295,25 +295,55 @@ export const TrophyTab: React.FC<TrophyTabProps> = ({ career, onRetire }) => {
               </thead>
               <tbody className="divide-y divide-white/6 font-mono tabular-nums">
                 {career.history.map((rec) => (
-                  <tr key={rec.season} className="text-slate-200">
-                    <td className="py-2.5 pr-3 text-xs">{rec.season}</td>
-                    <td className="py-2.5 pr-3 text-xs">{rec.age} anos</td>
-                    <td className="py-2.5 pr-4 font-sans font-medium text-white">
-                      {rec.clubName}
-                    </td>
-                    <td className="py-2.5 px-2 text-right text-xs">{rec.matches}</td>
-                    <td className="py-2.5 px-2 text-right text-xs text-[#D6BD83]">
-                      {(rec.minutesPlayed ?? 0).toLocaleString('pt-BR')}
-                    </td>
-                    <td className="py-2.5 px-2 text-right text-xs">{rec.goals}</td>
-                    <td className="py-2.5 px-2 text-right text-xs">{rec.assists}</td>
-                    <td className="py-2.5 px-2 text-right text-xs">
-                      {rec.leaguePosition}º
-                    </td>
-                    <td className="py-2.5 pl-2 text-right text-xs font-bold text-emerald-400">
-                      {rec.avgRating.toFixed(1)}
-                    </td>
-                  </tr>
+                  <React.Fragment key={rec.season}>
+                    <tr className="text-slate-200">
+                      <td className="py-2.5 pr-3 text-xs">{rec.season}</td>
+                      <td className="py-2.5 pr-3 text-xs">{rec.age} anos</td>
+                      <td className="py-2.5 pr-4 font-sans font-medium text-white">{rec.clubName}</td>
+                      <td className="py-2.5 px-2 text-right text-xs">{rec.matches}</td>
+                      <td className="py-2.5 px-2 text-right text-xs text-[#D6BD83]">{(rec.minutesPlayed ?? 0).toLocaleString('pt-BR')}</td>
+                      <td className="py-2.5 px-2 text-right text-xs">{rec.goals}</td>
+                      <td className="py-2.5 px-2 text-right text-xs">{rec.assists}</td>
+                      <td className="py-2.5 px-2 text-right text-xs">{rec.leaguePosition}º</td>
+                      <td className="py-2.5 pl-2 text-right text-xs font-bold text-emerald-400">{rec.avgRating.toFixed(1)}</td>
+                    </tr>
+                    {(rec.competitionResults ?? []).filter((competition) => competition.type !== 'LIGA').length > 0 && (
+                      <tr>
+                        <td colSpan={9} className="pb-4 pt-1">
+                          <div className="rounded-xl border border-sky-300/15 bg-gradient-to-r from-sky-300/[0.07] to-transparent p-3.5">
+                            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                              <div>
+                                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-sky-300">Competições internacionais e títulos de copa</div>
+                                <div className="mt-0.5 text-[10px] text-slate-500">Destaque para Champions League, Europa League, Conference League, Libertadores e Sul-Americana</div>
+                              </div>
+                              <span className="rounded-full border border-sky-300/20 bg-sky-300/10 px-2 py-1 text-[9px] font-bold text-sky-200">TEMP. {rec.season}</span>
+                            </div>
+                            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                              {(rec.competitionResults ?? []).filter((competition) => competition.type !== 'LIGA').map((competition) => {
+                                const continental = competition.type === 'CONTINENTAL';
+                                const won = competition.finish === 'Campeão';
+                                return (
+                                  <div key={`${rec.season}-${competition.type}-${competition.name}`} className={`rounded-lg border p-3 ${won ? 'border-amber-300/30 bg-amber-300/[0.07]' : continental ? 'border-sky-300/25 bg-gradient-to-br from-sky-300/[0.08] to-[#0B1319]' : 'border-white/10 bg-[#0B1319]'}`}>
+                                    <div className="flex items-start justify-between gap-2">
+                                      <strong className="text-xs leading-5 text-white">{competition.name}</strong>
+                                      <span className={`shrink-0 rounded px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide ${continental ? 'bg-sky-300/10 text-sky-200' : 'bg-white/8 text-slate-300'}`}>
+                                        {continental ? 'Internacional' : 'Copa nacional'}
+                                      </span>
+                                    </div>
+                                    <div className={`mt-2 text-sm font-bold ${won ? 'text-amber-300' : 'text-slate-200'}`}>{competition.finish}</div>
+                                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono tabular-nums text-slate-500">
+                                      <span>{competition.matches} jogos</span>
+                                      <span>GP {competition.goalsFor} · GC {competition.goalsAgainst}</span>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </React.Fragment>
                 ))}
               </tbody>
             </table>

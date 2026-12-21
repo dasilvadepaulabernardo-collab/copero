@@ -13,10 +13,24 @@ test('SofaScore parser selects only current yearShift zero attributes', () => {
     ],
   });
   assert.deepEqual(parsed?.attributes, {
-    kind: 'OUTFIELD', attacking: 86, creativity: 54, defending: 34, technical: 66, tactical: 76,
+    kind: 'OUTFIELD', attacking: 86, creativity: 54, defending: 34, technical: 66, tactical: 76, stamina: 60,
   });
   assert.deepEqual(parsed?.positionAverage, {
-    kind: 'OUTFIELD', attacking: 61, creativity: 45, defending: 32, technical: 54, tactical: 43,
+    kind: 'OUTFIELD', attacking: 61, creativity: 45, defending: 32, technical: 54, tactical: 43, stamina: 60,
+  });
+});
+
+
+test('SofaScore adapter accepts the new six attribute vocabulary', () => {
+  const parsed = parseSofaScoreAttributeOverview({
+    playerAttributeOverviews: [{
+      yearShift: 0, position: 'M', shooting: 82, passing: 79,
+      dribbling: 74, defending: 51, stamina: 68, intensity: 86,
+    }],
+  });
+  assert.deepEqual(parsed?.attributes, {
+    kind: 'OUTFIELD', attacking: 82, creativity: 79, defending: 51,
+    technical: 74, tactical: 86, stamina: 68,
   });
 });
 
@@ -27,11 +41,11 @@ test('SofaScore parser does not substitute a previous season or a position avera
   }), null);
 });
 
-test('SofaScore snapshot validator requires source metadata and five valid values', () => {
+test('SofaScore snapshot validator requires source metadata and six valid values', () => {
   assert.equal(isSofaScoreAttributeSnapshot({
     playerId: '839956', playerName: 'Erling Haaland', profileUrl: 'https://www.sofascore.com/football/player/erling-haaland/839956',
     retrievedAt: '2026-11-26T12:00:00Z',
-    attributes: { kind: 'OUTFIELD', attacking: 86, creativity: 54, defending: 34, technical: 66, tactical: 76 },
+    attributes: { kind: 'OUTFIELD', attacking: 86, creativity: 54, defending: 34, technical: 66, tactical: 76, stamina: 60 },
   }), true);
   assert.equal(isSofaScoreAttributeSnapshot({
     playerId: '839956', playerName: 'Erling Haaland', profileUrl: '', retrievedAt: '',
@@ -48,7 +62,7 @@ test('SofaScore parser preserves goalkeeper-specific attribute categories', () =
     }],
   });
   assert.deepEqual(parsed?.attributes, {
-    kind: 'GOALKEEPER', saves: 88, anticipation: 82, ballDistribution: 79, aerial: 85, tactical: 77,
+    kind: 'GOALKEEPER', saves: 88, anticipation: 82, ballDistribution: 79, aerial: 85, tactical: 77, stamina: 60,
   });
 });
 
@@ -95,8 +109,8 @@ test('external player-data response maps its nested attribute overview without i
       ],
     },
   });
-  assert.deepEqual(parsed?.attributes, { kind: 'OUTFIELD', attacking: 76, technical: 67, tactical: 59, defending: 46, creativity: 76 });
-  assert.deepEqual(parsed?.positionAverage, { kind: 'OUTFIELD', attacking: 61, technical: 54, tactical: 43, defending: 32, creativity: 45 });
+  assert.deepEqual(parsed?.attributes, { kind: 'OUTFIELD', attacking: 76, technical: 67, tactical: 59, defending: 46, creativity: 76, stamina: 60 });
+  assert.deepEqual(parsed?.positionAverage, { kind: 'OUTFIELD', attacking: 61, technical: 54, tactical: 43, defending: 32, creativity: 45, stamina: 60 });
 });
 
 test('external player search accepts one exact player only and rejects ambiguous names', () => {

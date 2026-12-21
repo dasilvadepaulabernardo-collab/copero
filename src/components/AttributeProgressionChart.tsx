@@ -23,6 +23,7 @@ type AttributeHistoryPoint = {
   defending: number;
   technical: number;
   tactical: number;
+  stamina: number;
 };
 
 const ATTRIBUTE_LINES: Array<{
@@ -30,20 +31,34 @@ const ATTRIBUTE_LINES: Array<{
   label: string;
   color: string;
 }> = [
-  { key: 'attacking', label: 'Ataque', color: '#F5B942' },
-  { key: 'creativity', label: 'Criatividade', color: '#38BDF8' },
-  { key: 'defending', label: 'Defesa', color: '#34D399' },
-  { key: 'technical', label: 'Técnica', color: '#A78BFA' },
-  { key: 'tactical', label: 'Tática', color: '#FB7185' },
+  { key: 'attacking', label: 'Shooting', color: '#F5B942' },
+  { key: 'creativity', label: 'Passing', color: '#38BDF8' },
+  { key: 'defending', label: 'Defending', color: '#34D399' },
+  { key: 'technical', label: 'Dribbling', color: '#A78BFA' },
+  { key: 'tactical', label: 'Intensity', color: '#FB7185' },
+  { key: 'stamina', label: 'Stamina', color: '#F97316' },
 ];
 
 function hasAttributeSnapshot(value: unknown): value is PlayerStats {
   if (!value || typeof value !== 'object') return false;
-  const stats = value as Partial<PlayerStats>;
-  return ['attacking', 'creativity', 'defending', 'technical', 'tactical'].every(
-    (key) => typeof stats[key as keyof PlayerStats] === 'number' &&
-      Number.isFinite(stats[key as keyof PlayerStats])
-  );
+  const stats = value as Record<string, unknown>;
+  const required = [['shooting', 'attacking'], ['passing', 'creativity'], ['defending', 'defending'], ['dribbling', 'technical'], ['intensity', 'tactical'], ['stamina', 'stamina']];
+  return required.every(([current, legacy]) => {
+    const entry = stats[current] ?? stats[legacy];
+    return typeof entry === 'number' && Number.isFinite(entry);
+  });
+}
+
+function normalizeAttributeSnapshot(value: unknown): PlayerStats {
+  const stats = value as Record<string, unknown>;
+  return {
+    attacking: Number(stats.shooting ?? stats.attacking),
+    creativity: Number(stats.passing ?? stats.creativity),
+    defending: Number(stats.defending),
+    technical: Number(stats.dribbling ?? stats.technical),
+    tactical: Number(stats.intensity ?? stats.tactical),
+    stamina: Number(stats.stamina ?? 60),
+  };
 }
 
 export const AttributeProgressionChart: React.FC<AttributeProgressionChartProps> = ({
@@ -57,7 +72,7 @@ export const AttributeProgressionChart: React.FC<AttributeProgressionChartProps>
     const points: AttributeHistoryPoint[] = completed.map((record) => ({
       season: record.season,
       seasonLabel: `T${record.season}`,
-      ...(record.attributes as PlayerStats),
+      ...normalizeAttributeSnapshot(record.attributes),
     }));
 
     // The current point is live: it reflects the player's attributes right now,
@@ -90,7 +105,7 @@ export const AttributeProgressionChart: React.FC<AttributeProgressionChartProps>
             Evolução dos atributos
           </h3>
           <p className="mt-1 text-xs text-slate-400">
-            Progressão dos cinco pilares ao longo das temporadas
+            Progressão dos seis atributos ao longo das temporadas
           </p>
         </div>
         <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">

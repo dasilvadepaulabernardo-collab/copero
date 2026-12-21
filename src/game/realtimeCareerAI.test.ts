@@ -24,17 +24,17 @@ function makeCareer() {
 test('local career profile is built from birthplace, first club, position and current attributes', () => {
   const career = {
     ...makeCareer(),
-    stats: { attacking: 75, creativity: 62, defending: 39, technical: 73, tactical: 58 },
+    stats: { attacking: 75, creativity: 62, defending: 39, technical: 73, tactical: 58, stamina: 60 },
   };
   const lore = buildFallbackCareerLore(career);
 
   assert.equal(lore.generatedByAI, false);
-  assert.equal(lore.localProfileVersion, 2);
+  assert.equal(lore.localProfileVersion, 3);
   assert.match(lore.origin, /Brasília, Brasil/);
   assert.match(lore.origin, /Figueirense/);
   assert.match(lore.origin, /Bernardinho/);
-  assert.match(lore.personality, /Técnica \(73\)/);
-  assert.match(lore.personality, /Ataque \(75\)/);
+  assert.match(lore.personality, /Dribbling \(73\)/);
+  assert.match(lore.personality, /Shooting \(75\)/);
   assert.match(lore.ambition, /Figueirense/);
   assert.doesNotMatch(lore.origin, /carregando a paixão pelo futebol muito antes|transformou os treinos em rotina/);
 });
@@ -50,7 +50,7 @@ test('local career profile changes its story when the player changes clubs and d
     careerGoals: 20,
     careerAssists: 45,
     careerRatingSum: 388.8,
-    stats: { attacking: 75, creativity: 86, defending: 39, technical: 73, tactical: 58 },
+    stats: { attacking: 75, creativity: 86, defending: 39, technical: 73, tactical: 58, stamina: 60 },
     clubStints: [
       ...(initial.clubStints ?? []),
       {
@@ -67,6 +67,6 @@ test('local career profile changes its story when the player changes clubs and d
   assert.match(updatedLore.origin, /Remo/);
   assert.match(updatedLore.origin, /48 partidas/);
   assert.match(updatedLore.origin, /20 gols e 45 assistências/);
-  assert.match(updatedLore.personality, /Criatividade \(86\)/);
+  assert.match(updatedLore.personality, /Passing \(86\)/);
   assert.match(updatedLore.ambition, /Remo/);
 });

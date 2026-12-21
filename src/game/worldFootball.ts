@@ -1,5 +1,5 @@
 import { CLUBS, getClubById } from './clubs';
-import { generatePlayerAttributes } from './playerAttributes';
+import { generatePlayerAttributes, normalizePlayerAttributes } from './playerAttributes';
 import { Club, LeagueId, Position, PlayerAttributeValues, GoalkeeperPlayerAttributes, OutfieldPlayerAttributes, TransferOffer, WorldPlayerDevelopment } from './types';
 
 export interface WorldPlayer {
@@ -82,6 +82,70 @@ const realPlayers: WorldPlayer[] = [
   { id: 'pau-torres', name: 'Pau Torres', clubId: 'aston-villa', position: 'ZAG', age: 29, overall: 88, nationality: 'Espanha', source: 'official-squad-2026-27' },
   { id: 'kamara', name: 'Boubacar Kamara', clubId: 'aston-villa', position: 'VOL', age: 26, overall: 88, nationality: 'França', source: 'official-squad-2026-27' },
   { id: 'nicolas-jackson', name: 'Nicolas Jackson', clubId: 'aston-villa', position: 'ATA', age: 25, overall: 79, nationality: 'Senegal', source: 'official-squad-2026-27' },
+  // LaLiga 2026/27 — first-team player lists published by the clubs.
+  // Overall values are internal scouting estimates; squad membership and names
+  // follow the official 2026/27 first-team lists checked on 19 Dec 2026.
+  // Valencia CF: https://www.valenciacf.com/plantilla-primer-equipo
+  { id: 'dimitrievski-valencia', name: 'Stole Dimitrievski', clubId: 'valencia', position: 'GOL', age: 32, overall: 78, nationality: 'Macedônia do Norte', source: 'official-squad-2026-27' },
+  { id: 'cristian-rivero', name: 'Cristian Rivero', clubId: 'valencia', position: 'GOL', age: 28, overall: 71, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'kayne-van-oevelen', name: 'Kayne van Oevelen', clubId: 'valencia', position: 'GOL', age: 23, overall: 69, nationality: 'Países Baixos', source: 'official-squad-2026-27' },
+  { id: 'copete-valencia', name: 'José Manuel Arias Copete', clubId: 'valencia', position: 'ZAG', age: 26, overall: 77, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'diakhaby-valencia', name: 'Mouctar Diakhaby', clubId: 'valencia', position: 'ZAG', age: 29, overall: 77, nationality: 'Guiné', source: 'official-squad-2026-27' },
+  { id: 'cesar-tarrega', name: 'César Tárrega', clubId: 'valencia', position: 'ZAG', age: 23, overall: 77, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'justin-de-haas', name: 'Justin de Haas', clubId: 'valencia', position: 'ZAG', age: 26, overall: 75, nationality: 'Países Baixos', source: 'official-squad-2026-27' },
+  { id: 'jose-gaya-valencia', name: 'José Gayà', clubId: 'valencia', position: 'ZAG', age: 31, overall: 81, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'dimitri-foulquier', name: 'Dimitri Foulquier', clubId: 'valencia', position: 'ZAG', age: 33, overall: 76, nationality: 'Guadalupe', source: 'official-squad-2026-27' },
+  { id: 'jesus-vazquez-valencia', name: 'Jesús Vázquez', clubId: 'valencia', position: 'ZAG', age: 22, overall: 73, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'arnau-martinez-valencia', name: 'Arnau Martínez', clubId: 'valencia', position: 'ZAG', age: 23, overall: 79, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'pablo-maffeo', name: 'Pablo Maffeo', clubId: 'valencia', position: 'ZAG', age: 29, overall: 78, nationality: 'Argentina', source: 'official-squad-2026-27' },
+  { id: 'guido-rodriguez-valencia', name: 'Guido Rodríguez', clubId: 'valencia', position: 'VOL', age: 32, overall: 82, nationality: 'Argentina', source: 'official-squad-2026-27' },
+  { id: 'javi-guerra-valencia', name: 'Javi Guerra', clubId: 'valencia', position: 'VOL', age: 23, overall: 82, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'harvey-elliott-valencia', name: 'Harvey Elliott', clubId: 'valencia', position: 'MEI', age: 23, overall: 83, nationality: 'Inglaterra', source: 'official-squad-2026-27' },
+  { id: 'aliou-dieng', name: 'Aliou Dieng', clubId: 'valencia', position: 'VOL', age: 29, overall: 76, nationality: 'Mali', source: 'official-squad-2026-27' },
+  { id: 'pepelu-valencia', name: 'Pepelu', clubId: 'valencia', position: 'VOL', age: 28, overall: 80, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'filip-ugrinic', name: 'Filip Ugrinić', clubId: 'valencia', position: 'MEI', age: 27, overall: 77, nationality: 'Suíça', source: 'official-squad-2026-27' },
+  { id: 'ryunosuke-sato', name: 'Ryūnosuke Satō', clubId: 'valencia', position: 'MEI', age: 21, overall: 72, nationality: 'Japão', source: 'official-squad-2026-27' },
+  { id: 'umar-sadiq-valencia', name: 'Umar Sadiq', clubId: 'valencia', position: 'ATA', age: 29, overall: 77, nationality: 'Nigéria', source: 'official-squad-2026-27' },
+  { id: 'arnaut-danjuma', name: 'Arnaut Danjuma', clubId: 'valencia', position: 'ATA', age: 29, overall: 79, nationality: 'Países Baixos', source: 'official-squad-2026-27' },
+  { id: 'hugo-duro-valencia', name: 'Hugo Duro', clubId: 'valencia', position: 'ATA', age: 26, overall: 81, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'luis-rioja', name: 'Luis Rioja', clubId: 'valencia', position: 'ATA', age: 32, overall: 76, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'dani-raba', name: 'Dani Raba', clubId: 'valencia', position: 'ATA', age: 31, overall: 75, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'diego-lopez-valencia', name: 'Diego López', clubId: 'valencia', position: 'ATA', age: 23, overall: 79, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'sergi-canos', name: 'Sergi Canós', clubId: 'valencia', position: 'ATA', age: 29, overall: 75, nationality: 'Espanha', source: 'official-squad-2026-27' },
+
+  // Athletic Club 2026/27 first-team squad, from the official club roster.
+  // https://www.athletic-club.eus/en/teams/athletic-club/2026-27/squad/
+  { id: 'unai-simon-athletic', name: 'Unai Simón', clubId: 'athletic-bilbao', position: 'GOL', age: 29, overall: 88, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'alex-padilla-athletic', name: 'Alex Padilla', clubId: 'athletic-bilbao', position: 'GOL', age: 22, overall: 76, nationality: 'México', source: 'official-squad-2026-27' },
+  { id: 'dani-vivian', name: 'Dani Vivian', clubId: 'athletic-bilbao', position: 'ZAG', age: 27, overall: 84, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'aitor-paredes', name: 'Aitor Paredes', clubId: 'athletic-bilbao', position: 'ZAG', age: 26, overall: 80, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'yeray-alvarez', name: 'Yeray Álvarez', clubId: 'athletic-bilbao', position: 'ZAG', age: 31, overall: 78, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'jesus-areso', name: 'Jesús Areso', clubId: 'athletic-bilbao', position: 'ZAG', age: 27, overall: 80, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'aymeric-laporte', name: 'Aymeric Laporte', clubId: 'athletic-bilbao', position: 'ZAG', age: 32, overall: 85, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'hugo-rincon', name: 'Hugo Rincón', clubId: 'athletic-bilbao', position: 'ZAG', age: 23, overall: 73, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'yuri-berchiche', name: 'Yuri Berchiche', clubId: 'athletic-bilbao', position: 'ZAG', age: 36, overall: 78, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'johaneko-louis-jean', name: 'Johaneko Louis-Jean', clubId: 'athletic-bilbao', position: 'ZAG', age: 21, overall: 70, nationality: 'França', source: 'official-squad-2026-27' },
+  { id: 'unai-egiluz', name: 'Unai Egiluz', clubId: 'athletic-bilbao', position: 'ZAG', age: 24, overall: 71, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'benat-prados', name: 'Beñat Prados', clubId: 'athletic-bilbao', position: 'VOL', age: 25, overall: 79, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'inigo-ruiz-de-galarreta', name: 'Iñigo Ruiz de Galarreta', clubId: 'athletic-bilbao', position: 'VOL', age: 33, overall: 81, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'mikel-jauregizar', name: 'Mikel Jauregizar', clubId: 'athletic-bilbao', position: 'VOL', age: 23, overall: 81, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'benat-gerenabarrena', name: 'Beñat Gerenabarrena', clubId: 'athletic-bilbao', position: 'VOL', age: 23, overall: 72, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'oihan-sancet', name: 'Oihan Sancet', clubId: 'athletic-bilbao', position: 'MEI', age: 26, overall: 85, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'alejandro-rego', name: 'Alejandro Rego', clubId: 'athletic-bilbao', position: 'MEI', age: 22, overall: 74, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'peio-canales-athletic', name: 'Peio Canales', clubId: 'athletic-bilbao', position: 'MEI', age: 21, overall: 73, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'selton-sanchez', name: 'Selton Sánchez', clubId: 'athletic-bilbao', position: 'MEI', age: 18, overall: 70, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'alex-berenguer-athletic', name: 'Álex Berenguer', clubId: 'athletic-bilbao', position: 'ATA', age: 31, overall: 83, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'inaki-williams', name: 'Iñaki Williams', clubId: 'athletic-bilbao', position: 'ATA', age: 32, overall: 85, nationality: 'Gana', source: 'official-squad-2026-27' },
+  { id: 'nico-williams-athletic', name: 'Nico Williams', clubId: 'athletic-bilbao', position: 'ATA', age: 24, overall: 88, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'gorka-guruzeta', name: 'Gorka Guruzeta', clubId: 'athletic-bilbao', position: 'ATA', age: 30, overall: 82, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'maroan-sannadi', name: 'Maroan Sannadi', clubId: 'athletic-bilbao', position: 'ATA', age: 25, overall: 78, nationality: 'Marrocos', source: 'official-squad-2026-27' },
+  { id: 'nico-serrano', name: 'Nico Serrano', clubId: 'athletic-bilbao', position: 'ATA', age: 24, overall: 75, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'robert-navarro-athletic', name: 'Robert Navarro', clubId: 'athletic-bilbao', position: 'ATA', age: 24, overall: 76, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'alvaro-djalo', name: 'Álvaro Djaló', clubId: 'athletic-bilbao', position: 'ATA', age: 27, overall: 76, nationality: 'Guiné-Bissau', source: 'official-squad-2026-27' },
+  { id: 'christian-imga', name: 'Christian Imga', clubId: 'athletic-bilbao', position: 'ATA', age: 18, overall: 68, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'txus-vizcay', name: 'Txus Vizcay', clubId: 'athletic-bilbao', position: 'ATA', age: 21, overall: 70, nationality: 'Espanha', source: 'official-squad-2026-27' },
+  { id: 'aritz-conde', name: 'Aritz Conde', clubId: 'athletic-bilbao', position: 'ATA', age: 21, overall: 68, nationality: 'Espanha', source: 'official-squad-2026-27' },
+
   // UEFA 2026/27 squads.
   { id: 'courtois', name: 'Thibaut Courtois', clubId: 'real-madrid', position: 'GOL', age: 34, overall: 90, nationality: 'Bélgica', source: 'official-squad-2026-27' },
   { id: 'militao', name: 'Éder Militão', clubId: 'real-madrid', position: 'ZAG', age: 28, overall: 89, nationality: 'Brasil', source: 'official-squad-2026-27' },
@@ -365,9 +429,9 @@ export function getCurrentSquadPlayers(
   const generated = generatedSquadMembers(club, moved);
   return [...moved, ...generated].map((player) => ({
     ...player,
-    playerAttributes: development[player.id]?.playerAttributes
-      ?? player.playerAttributes
-      ?? generatePlayerAttributes(player),
+    playerAttributes: normalizePlayerAttributes(
+      development[player.id]?.playerAttributes ?? player.playerAttributes
+    ) ?? generatePlayerAttributes(player),
   }));
 }
 
@@ -408,13 +472,13 @@ export function simulateWorldPlayerOffseason(
 ): Record<string, WorldPlayerDevelopment> {
   const next = { ...previous };
   const outfieldFocus: Record<Exclude<Position, 'GOL'>, Array<keyof Omit<OutfieldPlayerAttributes, 'kind'>>> = {
-    ATA: ['attacking', 'technical', 'creativity'],
-    MEI: ['creativity', 'technical', 'tactical'],
-    VOL: ['defending', 'tactical', 'creativity'],
-    ZAG: ['defending', 'tactical', 'technical'],
+    ATA: ['attacking', 'technical', 'stamina'],
+    MEI: ['creativity', 'technical', 'stamina'],
+    VOL: ['defending', 'tactical', 'stamina'],
+    ZAG: ['defending', 'tactical', 'stamina'],
   };
   const goalkeeperFocus: Array<keyof Omit<GoalkeeperPlayerAttributes, 'kind'>> = [
-    'saves', 'anticipation', 'tactical', 'ballDistribution', 'aerial',
+    'saves', 'anticipation', 'tactical', 'ballDistribution', 'aerial', 'stamina',
   ];
 
   for (const player of realPlayers) {
@@ -430,10 +494,10 @@ export function simulateWorldPlayerOffseason(
     const elapsedSeasons = Math.max(1, nextSeason - current.lastUpdatedSeason);
     const age = current.age + elapsedSeasons;
     const growthRate = age <= 21 ? 0.62 : age <= 25 ? 0.43 : age <= 29 ? 0.24 : 0.08;
-    let playerAttributes: PlayerAttributeValues = {
-      ...(current.playerAttributes ?? generatePlayerAttributes({ ...player, age: current.age, overall: current.overall })),
-    };
-    const baseAttributes = current.basePlayerAttributes ?? { ...playerAttributes };
+    const playerAttributes: PlayerAttributeValues = normalizePlayerAttributes(current.playerAttributes)
+      ?? generatePlayerAttributes({ ...player, age: current.age, overall: current.overall });
+    const baseAttributes: PlayerAttributeValues = normalizePlayerAttributes(current.basePlayerAttributes)
+      ?? { ...playerAttributes };
 
     if (playerAttributes.kind === 'OUTFIELD') {
       const focus = player.position === 'GOL' ? [] : outfieldFocus[player.position];
@@ -604,10 +668,10 @@ export function getSalaryAnchorLevel(player: WorldPlayer): number {
       attributes.ballDistribution * 0.16 + attributes.aerial * 0.12 + attributes.tactical * 0.20;
   } else {
     const weights: Record<Exclude<Position, 'GOL'>, Record<keyof Omit<OutfieldPlayerAttributes, 'kind'>, number>> = {
-      ATA: { attacking: 0.36, creativity: 0.20, defending: 0.03, technical: 0.27, tactical: 0.14 },
-      MEI: { attacking: 0.14, creativity: 0.30, defending: 0.10, technical: 0.26, tactical: 0.20 },
-      VOL: { attacking: 0.07, creativity: 0.20, defending: 0.28, technical: 0.18, tactical: 0.27 },
-      ZAG: { attacking: 0.03, creativity: 0.08, defending: 0.39, technical: 0.16, tactical: 0.34 },
+      ATA: { attacking: 0.36, creativity: 0.20, defending: 0.03, technical: 0.27, tactical: 0.14, stamina: 0 },
+      MEI: { attacking: 0.14, creativity: 0.30, defending: 0.10, technical: 0.26, tactical: 0.20, stamina: 0 },
+      VOL: { attacking: 0.07, creativity: 0.20, defending: 0.28, technical: 0.18, tactical: 0.27, stamina: 0 },
+      ZAG: { attacking: 0.03, creativity: 0.08, defending: 0.39, technical: 0.16, tactical: 0.34, stamina: 0 },
     };
     const profileWeights = player.position === 'GOL'
       ? weights.ZAG

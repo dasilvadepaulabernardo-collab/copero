@@ -119,26 +119,43 @@ export const CareerStoryTab: React.FC<CareerStoryTabProps> = ({ career, generati
           <span className="font-mono text-xs text-slate-500">{lore.chapters.length} capítulo(s)</span>
         </div>
         <p className="mb-4 text-xs leading-5 text-slate-500">
-          A linha do tempo é atualizada após cada partida concluída. Jogos decisivos, títulos, recordes e grandes atuações recebem destaque, mas nenhuma partida fica fora da história. Cada capítulo usa os fatos reais do jogo como base.
+          A linha do tempo é atualizada após partidas jogadas, partidas simuladas individualmente e temporadas simuladas. Jogos decisivos, títulos, recordes e grandes atuações recebem destaque, mas nenhuma partida fica fora da história. Cada capítulo usa os fatos reais do jogo como base.
         </p>
-        <div className="space-y-4">
+        <div className="space-y-3">
           {[...lore.chapters].reverse().map((chapter, index) => (
-            <article key={chapter.id} className="relative border-l border-white/12 pb-2 pl-4 last:pb-0">
-              <span className="absolute -left-[5px] top-1 h-2 w-2 rounded-full bg-amber-400" />
-              <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                <span>Temporada {chapter.season}</span>
-                <span>·</span>
-                <span>{chapter.age} anos</span>
-                {index === 0 && <span className="text-amber-300">· Mais recente</span>}
-                {chapter.source && (
-                  <span className={chapter.source === 'TACTICAL' ? 'text-emerald-300' : chapter.source === 'AI' ? 'text-sky-300' : 'text-amber-300'}>
-                    · {chapter.source === 'TACTICAL' ? 'Após a partida' : chapter.source === 'AI' ? 'Origem' : 'Registro'}
-                  </span>
+            <details key={chapter.id} open={index === 0} className="group relative border-l border-white/12 pb-1 pl-4">
+              <span className="absolute -left-[5px] top-2 h-2 w-2 rounded-full bg-amber-400" />
+              <summary className="cursor-pointer list-none rounded-lg px-1 py-1 outline-none transition-colors hover:bg-white/[0.025] focus-visible:ring-2 focus-visible:ring-amber-300/50">
+                <span className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  <span>Temporada {chapter.season}</span>
+                  <span>·</span>
+                  <span>{chapter.age} anos</span>
+                  {index === 0 && <span className="text-amber-300">· Mais recente</span>}
+                  {chapter.source && (
+                    <span className={chapter.source === 'TACTICAL' ? 'text-emerald-300' : chapter.source === 'AI' ? 'text-sky-300' : 'text-amber-300'}>
+                      · {chapter.source === 'TACTICAL' ? 'Partida registrada' : chapter.source === 'AI' ? 'Origem' : 'Registro'}
+                    </span>
+                  )}
+                </span>
+                <span className="mt-1 flex items-center justify-between gap-3">
+                  <span className="text-base font-bold text-white">{chapter.title}</span>
+                  <span className="shrink-0 text-[10px] text-slate-500 group-open:hidden">Expandir +</span>
+                  <span className="hidden shrink-0 text-[10px] text-slate-500 group-open:inline">Recolher −</span>
+                </span>
+              </summary>
+              <div className="mt-3 space-y-3">
+                {chapter.sections?.length ? (
+                  chapter.sections.map((section) => (
+                    <section key={`${chapter.id}-${section.heading}`} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3">
+                      <h5 className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300/90">{section.heading}</h5>
+                      <p className="mt-1.5 whitespace-pre-line text-sm leading-7 text-slate-300">{section.body}</p>
+                    </section>
+                  ))
+                ) : (
+                  <p className="whitespace-pre-line rounded-lg border border-white/[0.06] bg-white/[0.02] p-3 text-sm leading-7 text-slate-300">{chapter.body}</p>
                 )}
               </div>
-              <h4 className="mt-1 text-base font-bold text-white">{chapter.title}</h4>
-              <p className="mt-2 whitespace-pre-line text-sm leading-7 text-slate-300">{chapter.body}</p>
-            </article>
+            </details>
           ))}
         </div>
       </section>

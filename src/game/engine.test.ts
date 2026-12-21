@@ -2,9 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   acceptTransferOffer,
+  addRealPlayerNamesToEvents,
   adjustPlayerMinutesTargetForPerformance,
   advanceToNextSeason,
   buildWorldTransferPressCopy,
+  buildSeasonCompetitionResults,
   advanceMatchMinute,
   calculateDecisionSuccessRate,
   calculateClubStrength,
@@ -20,11 +22,13 @@ import {
   emptyAttackingMetrics,
   emptyCreativityMetrics,
   emptyDefendingMetrics,
+  emptyGoalkeepingMetrics,
   emptyMatchRatingFactors,
   evaluateAttackingBreakdown,
   evaluateCreativityBreakdown,
   evaluateDefendingBreakdown,
   getAttributeColorTier,
+  getContinentalCompetitionForPosition,
   getCareerPhase,
   getCompactManualMatchCount,
   getChronologicalTrajectory,
@@ -37,6 +41,7 @@ import {
   migrateCareerState,
   refreshTransferMarket,
   resolveDecisionMoment,
+  resolvePenaltyShootout,
   retireCareer,
   simulateCurrentSeason,
   simulateNextFixture,
@@ -46,8 +51,10 @@ import {
 import { CLUBS, LEAGUES, getClubById, getClubsByLeague, getLeagueMeta, getDivisionName } from './clubs';
 import { calculate2d6SuccessRate } from './matchMechanics';
 import { buildProceduralDecisionMoment } from './proceduralMatchEngine';
+import { buildPostMatchLineup, buildPostMatchPlayerRatings } from './matchPlayerProfiles';
 import { cryptoRandom } from './rng';
-import type { DecisionMoment, DecisionOption } from './types';
+import { getTeamAttackingDirection } from './tacticalPositioning';
+import type { DecisionMoment, DecisionOption, MatchEvent } from './types';
 import { estimateWeeklySalaryBRL, getCurrentSquadPlayers, getSalaryAnchorLevel, getSquadPositionBenchmark, getSquadRoleProjection, simulateWorldTransferWindow, REAL_WORLD_PLAYERS_2026_27, REAL_WORLD_WAGE_REFERENCES } from './worldFootball';
 
 function makeSeededRng(seed = 42): () => number {
@@ -244,7 +251,47 @@ test('keeps the ball at the scenario location while a live decision is pending',
   assert.equal(next.ballY, scenarioState.ballY, 'the map must keep the same Y coordinate used to generate the decision');
 });
 
-test('createInitialCareer initializes 5 attributes without OVR, clubs, fixtures, and standings', () => {
+test('rival goals receive structured scorer identity from the active squad database', () => {
+  const career = createInitialCareer(
+    { playerName: 'Atleta Controlado', position: 'ATA', archetype: 'COPEIRO', startingClubId: 'anapolis' },
+    makeSeededRng(501)
+  );
+  const fixture = getNextPlayableFixture(career);
+  assert.ok(fixture);
+  const match = createMatchSession(career, fixture!, makeSeededRng(502));
+  const scoringSide: 'HOME' | 'AWAY' = match.playerIsHome ? 'AWAY' : 'HOME';
+  const goal: MatchEvent = {
+    id: 'goal-without-broadcast-name', minute: 63, type: 'GOAL' as const,
+    team: scoringSide, text: 'GOL! A finalização termina no fundo da rede.',
+  };
+  const [named] = addRealPlayerNamesToEvents([goal], 0, match, career, () => 0);
+  assert.ok(named.scorerId, 'every rival goal should retain the scorer ID');
+  assert.ok(named.scorerName, 'every rival goal should display a scorer name');
+  assert.notEqual(named.scorerId, `career:${career.id}`);
+});
+
+test('a rival goal mentioning the career player in a defensive action is not credited to the career player', () => {
+  const career = createInitialCareer(
+    { playerName: 'Atleta Controlado', position: 'ZAG', archetype: 'MURALHA', startingClubId: 'anapolis' },
+    makeSeededRng(601)
+  );
+  const fixture = getNextPlayableFixture(career);
+  assert.ok(fixture);
+  const match = createMatchSession(career, fixture!, makeSeededRng(602));
+  const scoringSide: 'HOME' | 'AWAY' = match.playerIsHome ? 'AWAY' : 'HOME';
+  const goal: MatchEvent = {
+    id: 'rival-goal-after-defensive-error', minute: 71, type: 'GOAL',
+    team: scoringSide, playerInvolved: true,
+    text: 'GOL! Atleta Controlado falha na cobertura e o rival aproveita.',
+  };
+
+  const [named] = addRealPlayerNamesToEvents([goal], 0, match, career, () => 0);
+  assert.ok(named.scorerId);
+  assert.ok(named.scorerName);
+  assert.notEqual(named.scorerId, `career:${career.id}`);
+});
+
+test('createInitialCareer initializes 6 attributes without OVR, clubs, fixtures, and standings', () => {
   const rng = makeSeededRng(10);
   const career = createInitialCareer(
     {
@@ -258,7 +305,7 @@ test('createInitialCareer initializes 5 attributes without OVR, clubs, fixtures,
 
   assert.equal(career.playerName, 'Gabriel Rocha');
   assert.equal(career.clubId, 'flamengo');
-  assert.equal(Object.keys(career.stats).length, 5);
+  assert.equal(Object.keys(career.stats).length, 6);
   assert.equal('overall' in career, false);
   assert.equal(career.standings.length, 20);
   assert.ok(career.stats.attacking >= 70);
@@ -507,6 +554,105 @@ test('match playing time is generated at kickoff and player actions stop after s
   }, statsAtSubstitution);
 });
 
+test('full match simulation records player coordinates and executes AI substitutions for both teams', () => {
+  const career = createInitialCareer(
+    { playerName: 'Rafael Teste', position: 'ATA', archetype: 'ARTILHEIRO', startingClubId: 'flamengo' },
+    makeSeededRng(8731),
+  );
+  const fixture = getNextPlayableFixture(career)!;
+  const rng = makeSeededRng(8732);
+  const kickoff = createMatchSession(career, fixture, rng);
+  const planned = kickoff.substitutionPlan ?? [];
+
+  assert.ok(planned.filter((entry) => entry.team === 'HOME' && !entry.careerPlayer).length >= 4);
+  assert.ok(planned.filter((entry) => entry.team === 'AWAY' && !entry.careerPlayer).length >= 4);
+  assert.ok(planned.some((entry) => entry.team === 'HOME'));
+  assert.ok(planned.some((entry) => entry.team === 'AWAY'));
+
+  const finalMatch = simulateRemainderOfMatch(kickoff, career, rng);
+  assert.equal(finalMatch.finished, true);
+  const executedIds = new Set((finalMatch.substitutions ?? []).map((entry) => entry.id));
+  for (const entry of planned.filter((item) => !item.careerPlayer)) {
+    assert.ok(executedIds.has(entry.id), `planned AI substitution ${entry.id} should be executed`);
+  }
+  for (const side of ['HOME', 'AWAY'] as const) {
+    assert.ok((finalMatch.substitutions ?? []).filter((entry) => entry.team === side).length >= 4,
+      `${side} should have AI substitutions in the final match record`);
+  }
+  assert.ok(finalMatch.events.filter((event) => event.type === 'SUBSTITUTION').length >= 8,
+    'the match timeline must describe changes for both teams');
+
+  const actions = finalMatch.spatialActions ?? [];
+  assert.ok(actions.length >= 100, 'the engine should persist a useful number of spatial actions');
+  assert.ok(actions.some((action) => action.team === 'HOME'));
+  assert.ok(actions.some((action) => action.team === 'AWAY'));
+  const trackedTouches = actions.filter((action) => action.id.startsWith('sp-track-') && action.type === 'TOUCH');
+  const trackedHomePlayers = new Set(trackedTouches.filter((action) => action.team === 'HOME').map((action) => action.playerId));
+  const trackedAwayPlayers = new Set(trackedTouches.filter((action) => action.team === 'AWAY').map((action) => action.playerId));
+  assert.ok(trackedHomePlayers.size >= 11, 'tracking should record all active home starters');
+  assert.ok(trackedAwayPlayers.size >= 11, 'tracking should record all active away starters');
+  assert.ok(trackedHomePlayers.size > 11 && trackedAwayPlayers.size > 11, 'substitutes should also receive position samples');
+  for (const action of actions) {
+    assert.ok(action.x >= 0 && action.x <= 100 && action.y >= 0 && action.y <= 100,
+      `${action.id} must be stored inside the normalized pitch`);
+    if (action.type === 'PASS') {
+      assert.ok(typeof action.endX === 'number' && action.endX >= 0 && action.endX <= 100);
+      assert.ok(typeof action.endY === 'number' && action.endY >= 0 && action.endY <= 100);
+    }
+  }
+  assert.ok(Object.keys(finalMatch.playerPositions ?? {}).length > 0,
+    'the current player coordinates should persist as the match advances');
+
+  const entries = buildPostMatchPlayerRatings(finalMatch, career);
+  const lineup = buildPostMatchLineup(entries, finalMatch);
+  assert.ok(lineup.home.substitutions.length >= 4);
+  assert.ok(lineup.away.substitutions.length >= 4);
+});
+
+test('continental qualification assigns Champions, Europa, Conference and South American tiers', () => {
+  assert.equal(getContinentalCompetitionForPosition('PREMIER_LEAGUE', 1, 1), 'UEFA Champions League');
+  assert.equal(getContinentalCompetitionForPosition('PREMIER_LEAGUE', 1, 4), 'UEFA Champions League');
+  assert.equal(getContinentalCompetitionForPosition('PREMIER_LEAGUE', 1, 5), 'UEFA Europa League');
+  assert.equal(getContinentalCompetitionForPosition('PREMIER_LEAGUE', 1, 6), 'UEFA Conference League');
+  assert.equal(getContinentalCompetitionForPosition('PREMIER_LEAGUE', 1, 7), undefined);
+  assert.equal(getContinentalCompetitionForPosition('PREMIER_LEAGUE', 1, 8, true), 'UEFA Europa League');
+  assert.equal(getContinentalCompetitionForPosition('BRASILEIRAO_A', 1, 4), 'Copa Libertadores');
+  assert.equal(getContinentalCompetitionForPosition('BRASILEIRAO_A', 1, 7), 'Copa Sul-Americana');
+  assert.equal(getContinentalCompetitionForPosition('BRASILEIRAO_A', 1, 9, true), 'Copa Libertadores');
+
+  const schedule = generateSeasonSchedule(
+    'PREMIER_LEAGUE', 'arsenal', 3, true, makeSeededRng(8733), 'UEFA Conference League'
+  );
+  const continentalFixtures = schedule.fixtures.filter((entry) => entry.competition === 'CONTINENTAL');
+  assert.ok(continentalFixtures.length > 0);
+  assert.ok(continentalFixtures.every((entry) => entry.competitionName === 'UEFA Conference League'));
+});
+
+test('season history records the specific continental competition and elimination stage', () => {
+  const career = createInitialCareer(
+    { playerName: 'Histórico Internacional', position: 'MEI', archetype: 'MAESTRO', startingClubId: 'arsenal' },
+    makeSeededRng(8801),
+  );
+  const continentalFixture = {
+    id: 'ucl-semi-history', round: 31, competition: 'CONTINENTAL' as const,
+    competitionName: 'UEFA Champions League', stageLabel: 'Semifinal',
+    homeClubId: career.clubId, awayClubId: 'chelsea', isKnockout: true,
+    played: true, homeGoals: 1, awayGoals: 2,
+  };
+  const historyState = {
+    ...career,
+    fixtures: [continentalFixture],
+    continentalQualified: true,
+    continentalEliminated: true,
+    continentalStage: 2,
+  };
+  const results = buildSeasonCompetitionResults(historyState, 5);
+  const continental = results.find((entry) => entry.type === 'CONTINENTAL');
+  assert.equal(continental?.name, 'UEFA Champions League');
+  assert.equal(continental?.finish, 'Eliminado · Semifinal');
+  assert.equal(results[0]?.type, 'CONTINENTAL', 'international campaigns should be listed before domestic league results');
+});
+
 test('played minutes are saved and add seasonal development progress without changing attributes', () => {
   const career = createInitialCareer(
     { playerName: 'XP por Minutos', position: 'ATA', archetype: 'ARTILHEIRO', startingClubId: 'flamengo' },
@@ -570,6 +716,7 @@ test('positional player level gives the three primary pillars 80% of the weight'
     defending: 80,
     technical: 30,
     tactical: 30,
+    stamina: 60,
   };
   const supportingProfile = {
     attacking: 30,
@@ -577,6 +724,7 @@ test('positional player level gives the three primary pillars 80% of the weight'
     defending: 30,
     technical: 80,
     tactical: 80,
+    stamina: 60,
   };
 
   for (const position of ['ATA', 'MEI', 'VOL', 'ZAG', 'GOL'] as const) {
@@ -592,7 +740,10 @@ test('evaluateAttackingBreakdown measures 5 attacking factors and rewards exceed
     72,
     {
       goals: 6,
+      shotsTotal: 18,
       shotsOnTarget: 12,
+      shotsOffTarget: 6,
+      dribbleAttempts: 20,
       expectedGoals: 3.8,
       dribblesCompleted: 15,
       touchesInBox: 32,
@@ -603,7 +754,10 @@ test('evaluateAttackingBreakdown measures 5 attacking factors and rewards exceed
     72,
     {
       goals: 1,
+      shotsTotal: 8,
       shotsOnTarget: 3,
+      shotsOffTarget: 5,
+      dribbleAttempts: 9,
       expectedGoals: 3.8,
       dribblesCompleted: 4,
       touchesInBox: 12,
@@ -661,6 +815,8 @@ test('evaluateDefendingBreakdown measures all 5 defending factors accurately', (
       clearances: 22,
       aerialDuelsWon: 16,
       blocksAndRecoveries: 26,
+      duelsWon: 34,
+      duelsTotal: 50,
     },
     5
   );
@@ -672,6 +828,8 @@ test('evaluateDefendingBreakdown measures all 5 defending factors accurately', (
       clearances: 4,
       aerialDuelsWon: 2,
       blocksAndRecoveries: 5,
+      duelsWon: 12,
+      duelsTotal: 35,
     },
     5
   );
@@ -960,6 +1118,17 @@ test('defensive decision and commitMatchResult update Defending metrics', () => 
   assert.ok(commit.nextState.careerDefending.blocksAndRecoveries >= 1);
 });
 
+test('migrateCareerState accepts the new six-attribute vocabulary without blending values', () => {
+  const migrated = migrateCareerState({
+    playerName: 'Novo perfil', position: 'MEI',
+    stats: { shooting: 81, passing: 77, dribbling: 73, defending: 52, stamina: 68, intensity: 84 },
+  });
+  assert.ok(migrated);
+  assert.deepEqual(migrated.stats, {
+    attacking: 81, creativity: 77, defending: 52, technical: 73, tactical: 84, stamina: 68,
+  });
+});
+
 test('migrateCareerState converts legacy 6-stat saves and strips legacy overall property', () => {
   const legacy = {
     playerName: 'Antigo',
@@ -978,8 +1147,9 @@ test('migrateCareerState converts legacy 6-stat saves and strips legacy overall 
   assert.ok(migrated);
   assert.equal('overall' in migrated, false);
   assert.equal(migrated.teamChemistry, 52, 'legacy saves migrate to neutral team familiarity');
-  assert.equal(Object.keys(migrated.stats).length, 5);
+  assert.equal(Object.keys(migrated.stats).length, 6);
   assert.ok(migrated.stats.attacking > 70);
+  assert.equal(migrated.stats.stamina, 66, 'legacy physical attribute becomes resistance');
   assert.equal(migrated.seasonAttacking.goals, 0);
   assert.equal(migrated.seasonCreativity.keyPasses, 0);
   assert.equal(migrated.careerCreativity.expectedAssists, 0);
@@ -1038,7 +1208,7 @@ test('transfer market refresh and acceptTransferOffer switches club', () => {
   );
   career = {
     ...career,
-    stats: { attacking: 76, creativity: 82, defending: 64, technical: 80, tactical: 78 },
+    stats: { attacking: 76, creativity: 82, defending: 64, technical: 80, tactical: 78, stamina: 60 },
   };
   career = refreshTransferMarket(career, rng);
   assert.ok(career.offers.length > 0);
@@ -1056,7 +1226,7 @@ test('market proposals explain the positional profile and the actual season aver
   );
   career = {
     ...career,
-    stats: { attacking: 84, creativity: 72, defending: 48, technical: 82, tactical: 76 },
+    stats: { attacking: 84, creativity: 72, defending: 48, technical: 82, tactical: 76, stamina: 60 },
     seasonMatches: 8,
     seasonMinutesPlayed: 624,
     seasonRatingSum: 8 * 7.6,
@@ -1068,7 +1238,7 @@ test('market proposals explain the positional profile and the actual season aver
   assert.ok(transfer, 'a good run of form and a strong positional profile should attract clubs');
   assert.match(transfer.reason, /Média 7,6 em 8 partidas na temporada/);
   assert.match(transfer.reason, /atacante/);
-  assert.match(transfer.reason, /Ataque \(84\)/);
+  assert.match(transfer.reason, /Shooting \(84\)/);
   assert.ok(transfer.weeklySalary > 0);
   assert.ok(transfer.contractYears >= 2 && transfer.contractYears <= 4);
 });
@@ -1507,7 +1677,7 @@ test('rating breakdown impacts add up to the final rating adjustment', () => {
     playerAttacking: emptyAttackingMetrics(),
     playerCreativity: emptyCreativityMetrics(),
     playerDefending: emptyDefendingMetrics(),
-    playerGoalkeeping: undefined,
+    playerGoalkeeping: emptyGoalkeepingMetrics(),
     homeShots: 1,
     awayShots: 1,
     homePossession: 50,
@@ -1691,7 +1861,7 @@ test('six playable leagues have real club structures and full Brazilian tiers', 
     position: 'ATA',
     clubId: 'serrano',
     standings: [{ clubId: 'serrano', played: 1, won: 1, drawn: 0, lost: 0, gf: 2, ga: 0, points: 3 }],
-    stats: { attacking: 70, creativity: 65, defending: 40, technical: 68, tactical: 66 },
+    stats: { attacking: 70, creativity: 65, defending: 40, technical: 68, tactical: 66, stamina: 60 },
   });
   assert.ok(legacyCareer);
   assert.equal(legacyCareer.clubId, 'flamengo');
@@ -1714,7 +1884,7 @@ test('real squad data, positional competition and wage bands prevent unrealistic
   assert.equal(alisson.overall, 87, "the player squad level remains separate from profile attributes");
   assert.equal(alisson.weeklySalaryBRL, 1850000, 'Alisson salary anchor is a 2026/27 gross weekly estimate');
   assert.ok(getSalaryAnchorLevel(courtois) >= 40 && getSalaryAnchorLevel(courtois) <= 99, 'goalkeepers receive a complete estimated profile');
-  const sakaWithProfile = { ...saka, playerAttributes: { kind: 'OUTFIELD' as const, attacking: 88, creativity: 86, defending: 34, technical: 89, tactical: 77 } };
+  const sakaWithProfile = { ...saka, playerAttributes: { kind: 'OUTFIELD' as const, attacking: 88, creativity: 86, defending: 34, technical: 89, tactical: 77, stamina: 60 } };
   assert.ok(getSalaryAnchorLevel(sakaWithProfile) > 0 && getSalaryAnchorLevel(sakaWithProfile) <= 100);
   const brazilDivisions = [1, 2, 3].map((division) => CLUBS.filter((club) => club.leagueId === 'BRASILEIRAO_A' && club.division === division).length);
   assert.deepEqual(brazilDivisions, [20, 20, 20], 'Brazilian career path should contain 20 clubs in each of the three divisions');
@@ -1920,6 +2090,8 @@ test('career progression advances age from 17 across seasons with attribute grow
   // Attributes are frozen during matches and are evaluated once when the season rolls over.
   const statsBeforeSeasonEnd = { ...career.stats };
   const sim1 = simulateCurrentSeason(career, rng);
+  assert.equal(sim1.matchStories.length, sim1.matchesPlayed, 'every simulated fixture must produce a story source record');
+  assert.ok(sim1.matchStories.every((item) => item.match.finished), 'all story sources must be completed matches');
   career = sim1.nextState;
   assert.equal(career.age, 18);
   assert.equal(career.season, 2);
@@ -2057,7 +2229,7 @@ test('createInitialCareer populates kitNumber, preferredFoot, naturalidade, heig
   const migrated = migrateCareerState({
     playerName: 'Neymar Jr',
     position: 'ATA',
-    stats: { attacking: 88, creativity: 85, defending: 40, technical: 92, tactical: 75 },
+    stats: { attacking: 88, creativity: 85, defending: 40, technical: 92, tactical: 75, stamina: 60 },
     clubId: 'santos',
     season: 1,
     age: 17,
@@ -2252,6 +2424,40 @@ test('failed shots outside the target and failed penalty-winning actions do not 
   assert.doesNotMatch(penaltyNotWon.lastDecisionOutcome?.eventText ?? '', /goleiro leu a batida|finalização chegou/i);
 });
 
+test('recorded career-player shots use an attacking-zone player position, not the scenario ball at midfield', () => {
+  const career = createInitialCareer({
+    playerName: 'Finalizador no Meio',
+    position: 'ATA',
+    archetype: 'ARTILHEIRO',
+    startingClubId: 'flamengo',
+  });
+  const fixture = getNextPlayableFixture(career)!;
+  const match = createMatchSession(career, fixture);
+  const direction = getTeamAttackingDirection(match.playerIsHome, 42);
+  const decision: DecisionMoment = {
+    id: 'shot-origin-midfield-test',
+    minute: 42,
+    title: 'Finalização',
+    context: 'O cenário está no círculo central, mas a ação escolhida é um chute.',
+    options: [{
+      id: 'shoot', actionKey: 'finish', label: 'Finalizar', detail: 'Chutar ao gol.',
+      statKey: 'attacking', statValue: 70, targetValue: 72, requiredRoll: 2,
+      successRate: calculate2d6SuccessRate(2), rewardType: 'GOAL', outcomeTag: 'GOAL',
+      riskLevel: 'EQUILIBRADA', xpGain: 10,
+    }],
+  };
+  const resolved = resolveDecisionMoment({
+    ...match,
+    ballX: 50,
+    ballY: 50,
+    pendingDecision: decision,
+  }, 'shoot', career, () => 0);
+  const shot = (resolved.spatialActions ?? []).find((action) => action.type === 'SHOT');
+  assert.ok(shot, 'the selected shot should be recorded spatially');
+  const attackingTerritory = direction === 1 ? shot!.x : 100 - shot!.x;
+  assert.ok(attackingTerritory >= 72, `striker shot should be in the attacking zone, got ${attackingTerritory}`);
+});
+
 test('a successful non-scoring decision uses the local attribute-voice narrator', () => {
   const career = createInitialCareer({
     playerName: 'Voz Interna',
@@ -2390,3 +2596,62 @@ test('chronological trajectory records initial, mid-season, and offseason club s
   assert.equal((career.recentRatings ?? []).length, 12);
 });
 
+
+
+test('five-attribute career and NPC saves migrate to stamina 60 without changing player level', () => {
+  const current = createInitialCareer(
+    { playerName: 'Save Antigo', position: 'MEI', archetype: 'MAESTRO', startingClubId: 'flamengo' },
+    makeSeededRng(8831)
+  );
+  const oldStats = {
+    attacking: current.stats.attacking,
+    creativity: current.stats.creativity,
+    defending: current.stats.defending,
+    technical: current.stats.technical,
+    tactical: current.stats.tactical,
+  };
+  const playerLevelBefore = getPlayerLevel({ ...oldStats, stamina: 60 }, current.position);
+  const oldNpcProfile = {
+    kind: 'OUTFIELD' as const,
+    attacking: 82, creativity: 76, defending: 42, technical: 80, tactical: 71,
+  };
+  const migrated = migrateCareerState({
+    ...current,
+    stats: oldStats,
+    worldPlayerDevelopment: {
+      'legacy-npc': {
+        age: 25,
+        playerAttributes: oldNpcProfile,
+        basePlayerAttributes: oldNpcProfile,
+      },
+    },
+  });
+
+  assert.ok(migrated);
+  assert.equal(migrated.stats.stamina, 60);
+  assert.equal(getPlayerLevel(migrated.stats, migrated.position), playerLevelBefore);
+  assert.equal(migrated.worldPlayerDevelopment?.['legacy-npc'].playerAttributes?.stamina, 60);
+  assert.equal(migrated.worldPlayerDevelopment?.['legacy-npc'].basePlayerAttributes?.stamina, 60);
+});
+
+
+test('penalty shootout explicitly records the career player kick when the user opts in', () => {
+  const career = createInitialCareer({ playerName: 'Penalty Choice', position: 'MEI', archetype: 'MAESTRO', startingClubId: 'flamengo' }, makeSeededRng(99117));
+  const fixture = career.fixtures.find((item) => item.isKnockout) ?? career.fixtures[0];
+  const base = createMatchSession(career, fixture, () => 0.5);
+  const pending = {
+    ...base,
+    minute: 90,
+    homeGoals: 1,
+    awayGoals: 1,
+    isKnockout: true,
+    pendingPenaltyShootout: true,
+    finished: false,
+  };
+  const result = resolvePenaltyShootout(pending, career, true, () => 0);
+  assert.equal(result.finished, true);
+  assert.equal(result.pendingPenaltyShootout, false);
+  assert.equal(result.penaltiesResult?.playerScoredPenalty, true);
+  assert.ok(result.penaltiesResult);
+  assert.match(result.events.at(-1)?.text ?? '', /Penalty Choice converteu sua cobrança/);
+});

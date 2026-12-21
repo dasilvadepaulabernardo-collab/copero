@@ -9,6 +9,7 @@ const stats: PlayerStats = {
   defending: 50,
   technical: 75,
   tactical: 65,
+  stamina: 60,
 };
 
 function seasonRecord(season: number, attributes?: PlayerStats): SeasonRecord {
@@ -79,3 +80,27 @@ test('does not duplicate the current season if a malformed save contains it in h
   assert.deepEqual(result.points.map((point) => point.season), [1, 2]);
   assert.equal(result.points[1].overall, 76);
 });
+
+
+test('migrates legacy five-attribute season snapshots with neutral stamina', () => {
+  const legacyStats = {
+    attacking: stats.attacking,
+    creativity: stats.creativity,
+    defending: stats.defending,
+    technical: stats.technical,
+    tactical: stats.tactical,
+  } as PlayerStats;
+  const result = buildPlayerOverallHistory(
+    [seasonRecord(1, legacyStats)],
+    2,
+    stats,
+    'ATA'
+  );
+
+  assert.equal(result.points[0].overall, getExpectedLegacyOverall());
+  assert.equal(result.missingSnapshotCount, 0);
+});
+
+function getExpectedLegacyOverall(): number {
+  return buildPlayerOverallHistory([], 1, { ...stats, stamina: 60 }, 'ATA').points[0].overall!;
+}

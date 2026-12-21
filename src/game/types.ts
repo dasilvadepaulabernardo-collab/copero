@@ -1,6 +1,6 @@
 export type Position = 'ATA' | 'MEI' | 'VOL' | 'ZAG' | 'GOL';
 
-/** PES 6-inspired special abilities, adapted to Copero's supported positions. */
+/** Special abilities adapted to Copero's supported positions. */
 export type SpecialSkillId =
   | 'DRIBBLING'
   | 'TACTICAL_DRIBBLING'
@@ -43,6 +43,7 @@ export interface PlayerStats {
   defending: number; // 3. Defesa
   technical: number; // 4. Técnica
   tactical: number; // 5. Tática
+  stamina: number; // 6. Resistência
 }
 
 /** Player profile attributes (0-100). Outfield players and goalkeepers use different labels. */
@@ -53,6 +54,7 @@ export interface OutfieldPlayerAttributes {
   defending: number;
   technical: number;
   tactical: number;
+  stamina: number;
 }
 
 export interface GoalkeeperPlayerAttributes {
@@ -62,6 +64,7 @@ export interface GoalkeeperPlayerAttributes {
   ballDistribution: number;
   aerial: number;
   tactical: number;
+  stamina: number;
 }
 
 export type PlayerAttributeValues = OutfieldPlayerAttributes | GoalkeeperPlayerAttributes;
@@ -173,6 +176,16 @@ export interface Trophy {
   decidedInFinal: boolean;
 }
 
+export interface SeasonCompetitionResult {
+  name: string;
+  type: CompetitionType;
+  finish: string;
+  matches: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  important?: boolean;
+}
+
 export interface SeasonRecord {
   season: number;
   age: number;
@@ -189,6 +202,8 @@ export interface SeasonRecord {
   trophiesWon: string[];
   /** Attribute snapshot captured at the end of this season (optional for older saves). */
   attributes?: PlayerStats;
+  /** League, domestic-cup and continental finishes for this season. */
+  competitionResults?: SeasonCompetitionResult[];
 }
 
 export interface WorldTransferRecord {
@@ -228,6 +243,8 @@ export interface CareerLoreChapter {
   age: number;
   title: string;
   body: string;
+  /** Structured editorial sections; older saves keep the original body text. */
+  sections?: Array<{ heading: string; body: string }>;
   /** Provenance of this chapter; older saves may omit it. */
   source?: 'AI' | 'TACTICAL' | 'LOCAL';
 }
@@ -278,6 +295,19 @@ export interface TacticalMatchLogEntry {
 }
 
 
+
+/**
+ * Net contribution of one performance to the match rating, grouped in the five
+ * Sofascore rating categories. Positive values raised the mark, negative values
+ * lowered it. Goalkeepers only use `goalkeeping`.
+ */
+export interface RatingImpactBreakdown {
+  shooting: number;
+  passing: number;
+  dribbling: number;
+  defending: number;
+  goalkeeping: number;
+}
 
 export interface MatchRatingFactors {
   // Key positive factors
@@ -401,6 +431,8 @@ export interface TrainingCycleResult {
   averageScore: number;
   grade: 'EXCELLENT' | 'PASSED' | 'REPEAT';
   completed: boolean;
+  /** Skill points granted by this approved cycle (one per approved cycle). */
+  specialSkillPointsEarned?: number;
   rewards: TrainingReward[];
 }
 
@@ -456,9 +488,9 @@ export interface CareerState {
   xp: number;
   /** Match-based development program inspired by Player Career training objectives. */
   training?: CareerTrainingState;
-  /** Learned PES 6-inspired abilities; optional for backward-compatible saves. */
+  /** Learned special abilities; optional for backward-compatible saves. */
   specialSkills?: SpecialSkillId[];
-  /** One point is awarded for every two approved three-match training cycles. */
+  /** One point is awarded for every approved three-match training cycle. */
   specialSkillPoints?: number;
   seasonMatches: number;
   seasonMinutesPlayed: number;
@@ -491,6 +523,8 @@ export interface CareerState {
   cupEliminated: boolean;
   cupStage: number; // 1 = Oitavas, 2 = Quartas, 3 = Semifinal, 4 = Final
   continentalQualified: boolean;
+  /** Specific European/South American competition earned for the current season. */
+  continentalCompetitionName?: string;
   continentalEliminated: boolean;
   continentalStage: number; // 1 = Quartas, 2 = Semifinal, 3 = Final
   trophies: Trophy[];
@@ -508,6 +542,47 @@ export interface CareerState {
   retirementReason?: string;
 }
 
+export type MatchSpatialActionType =
+  | 'TOUCH'
+  | 'PASS'
+  | 'DRIBBLE'
+  | 'TACKLE'
+  | 'INTERCEPTION'
+  | 'CLEARANCE'
+  | 'RECOVERY'
+  | 'BLOCK'
+  | 'AERIAL'
+  | 'SHOT';
+
+/** Match-engine generated coordinates on a normalized 0–100 pitch. */
+export interface MatchSpatialAction {
+  id: string;
+  minute: number;
+  playerId: string;
+  playerName: string;
+  team: 'HOME' | 'AWAY';
+  type: MatchSpatialActionType;
+  x: number;
+  y: number;
+  endX?: number;
+  endY?: number;
+  successful?: boolean;
+  onTarget?: boolean;
+  goal?: boolean;
+}
+
+export interface MatchSubstitution {
+  id: string;
+  minute: number;
+  team: 'HOME' | 'AWAY';
+  outgoingPlayerId: string;
+  outgoingPlayerName: string;
+  incomingPlayerId: string;
+  incomingPlayerName: string;
+  position: Position;
+  careerPlayer?: boolean;
+}
+
 export interface MatchEvent {
   id: string;
   minute: number;
@@ -515,6 +590,16 @@ export interface MatchEvent {
   team: 'HOME' | 'AWAY' | 'NEUTRAL';
   text: string;
   playerInvolved?: boolean;
+  /** Structured scorer identity avoids relying on broadcast-text parsing. */
+  scorerId?: string;
+  scorerName?: string;
+  assisterId?: string;
+  assisterName?: string;
+  /** Own goals count for the conceding team, not as a goal for an opponent. */
+  ownGoal?: boolean;
+  ownGoalPlayerId?: string;
+  ownGoalPlayerName?: string;
+  substitutionId?: string;
 }
 
 export interface DecisionOption {
@@ -524,7 +609,7 @@ export interface DecisionOption {
   label: string;
   detail: string;
   statKey: keyof PlayerStats;
-  statValue: number; // Base attribute (ATT, CRE, DEF, TEC, TAC)
+  statValue: number; // Base attribute (ATT, CRE, DEF, TEC, TAC, STA)
   targetValue: number; // Target threshold to beat (e.g. 80)
   requiredRoll: number; // Minimum 2d6 sum needed (targetValue - statValue)
   successRate: number; // Exact 2d6 probability % (0 - 100)
@@ -534,6 +619,9 @@ export interface DecisionOption {
   outcomeTag?: 'GOAL' | 'ASSIST' | 'SAVE_GOAL' | 'PENALTY_WIN' | 'PENALTY_SAVE' | 'HIGH_RISK';
   riskLevel?: 'SEGURA' | 'EQUILIBRADA' | 'OUSADA';
   xpGain: number;
+  /** Ability whose modifier actually changed this option's 2D6 target. */
+  specialSkillId?: SpecialSkillId;
+  specialSkillTargetReduction?: number;
 }
 
 export interface DecisionRollOutcome {
@@ -546,6 +634,9 @@ export interface DecisionRollOutcome {
   total: number;
   targetValue: number;
   success: boolean;
+  /** Ability actually applied to this resolved 2D6 check, if any. */
+  specialSkillId?: SpecialSkillId;
+  specialSkillTargetReduction?: number;
 }
 
 export interface DecisionMoment {
@@ -604,9 +695,17 @@ export interface LiveMatchState {
   ballY: number; // 0..100
   momentumByMinute: number[]; // One signed pressure value per minute: negative = AWAY, positive = HOME, zero = neutral
   events: MatchEvent[];
+  /** Engine-tracked positions of players currently on the pitch (normalized 0–100). */
+  playerPositions?: Record<string, { x: number; y: number }>;
+  /** Coordinates and substitutions generated by the match simulation (optional for legacy saves). */
+  spatialActions?: MatchSpatialAction[];
+  substitutionPlan?: MatchSubstitution[];
+  substitutions?: MatchSubstitution[];
   /** Tactical decisions resolved during the match; optional for legacy saves. */
   tacticalLog?: TacticalMatchLogEntry[];
   pendingDecision: DecisionMoment | null;
+  /** User must choose whether to take a penalty before the shootout is simulated. */
+  pendingPenaltyShootout?: boolean;
   lastDecisionRoll?: DecisionRollOutcome | null;
   lastDecisionOutcome?: DecisionOutcome | null;
   decisionMinutesTriggered: number[];

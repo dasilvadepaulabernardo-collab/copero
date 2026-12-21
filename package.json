@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/game/*.test.ts"
+    "test": "tsx --test src/game/*.test.ts",
+    "portraits:download": "python scripts/download-player-portraits.py"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",
@@ -39,5 +40,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

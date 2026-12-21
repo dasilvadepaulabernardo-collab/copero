@@ -70,11 +70,12 @@ function currentRows(value: unknown): Record<string, unknown>[] {
 }
 
 function parseAttributes(row: Record<string, unknown>): SofaScoreAttributeValues | null {
-  const attacking = numericValue(row, 'attacking');
-  const creativity = numericValue(row, 'creativity');
+  const attacking = numericValue(row, 'shooting', 'attacking');
+  const creativity = numericValue(row, 'passing', 'creativity');
   const defending = numericValue(row, 'defending');
-  const technical = numericValue(row, 'technical');
-  const tactical = numericValue(row, 'tactical');
+  const technical = numericValue(row, 'dribbling', 'technical');
+  const tactical = numericValue(row, 'intensity', 'tactical');
+  const stamina = numericValue(row, 'stamina', 'resistance', 'resistencia', 'endurance', 'physical') ?? 60;
 
   if ([attacking, creativity, defending, technical, tactical].every((value) => value !== null)) {
     return {
@@ -84,6 +85,7 @@ function parseAttributes(row: Record<string, unknown>): SofaScoreAttributeValues
       defending: defending!,
       technical: technical!,
       tactical: tactical!,
+      stamina,
     } satisfies SofaScoreOutfieldAttributes;
   }
 
@@ -99,6 +101,7 @@ function parseAttributes(row: Record<string, unknown>): SofaScoreAttributeValues
       ballDistribution: ballDistribution!,
       aerial: aerial!,
       tactical: tactical!,
+      stamina,
     } satisfies SofaScoreGoalkeeperAttributes;
   }
 

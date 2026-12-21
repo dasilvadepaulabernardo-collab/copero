@@ -36,15 +36,15 @@ As ações usam os atributos do jogador, metas de jogada e rolagem real de 2d6. 
 
 A geração acontece em segundo plano e não exibe identificadores técnicos na interface da partida.
 
-## Hierarquia dos cinco atributos
+## Os seis atributos do jogador
 
-A simulação trata **Attacking, Creativity e Defending** como os três pilares principais, seguindo cinco categorias de avaliação de jogadores:
+A simulação mantém **Attacking, Creativity e Defending** como os três pilares principais do Overall posicional. O perfil completo agora tem seis atributos: os três pilares, Technical, Tactical e Stamina (Resistência):
 
 - **Attacking:** gols, chutes no alvo, xG, dribles completos e toques dentro da área.
 - **Creativity:** passes decisivos, assistências, xA, precisão de passe, passes progressivos, cruzamentos e enfiadas.
 - **Defending:** desarmes ganhos, interceptações, cortes, duelos aéreos e bloqueios/recuperações.
 
-**Technical** e **Tactical** continuam no perfil, mas são atributos auxiliares: Técnica representa execução com a bola (como controle, condução e drible), enquanto Tática resume posicionamento e leitura geral. Eles têm peso menor no nível posicional, não recebem o mesmo nível de decomposição estatística e não disputam a evolução anual com os três pilares em temporadas normais.
+**Technical** e **Tactical** são atributos auxiliares: Técnica representa execução com a bola (como controle, condução e drible), enquanto Tática resume posicionamento e leitura geral. **Stamina (Resistência)** representa a capacidade física de sustentar intensidade: reduz o custo de energia por minutos disputados, acelera a recuperação entre jogos e ajuda nas decisões no fim da partida. Resistência não altera o Overall posicional, para manter a escala de nível anterior; o valor neutro 60 preserva o comportamento antigo.
 
 Os três pilares principais somam 80% do cálculo do nível posicional em todas as posições. A simulação mantém a distribuição relativa de acordo com a posição: Ataque tem mais peso para atacantes, Criatividade para meias, e Defesa para volantes, zagueiros e goleiros.
 
@@ -63,7 +63,7 @@ GEMINI_MODEL=gemini-4-hydrogen
 
 ## Atributos e evolução dos jogadores
 
-- Cada jogador do elenco recebe uma avaliação inicial coerente com sua posição, idade e nível. Jogadores de linha têm Attacking, Creativity, Defending, Technical e Tactical; goleiros têm Saves, Anticipation, Ball distribution, Aerial e Tactical.
+- Cada jogador do elenco recebe uma avaliação inicial coerente com sua posição, idade e nível. Jogadores de linha têm Attacking, Creativity, Defending, Technical, Tactical e Stamina; goleiros têm Saves, Anticipation, Ball distribution, Aerial, Tactical e Stamina.
 - Os valores são estimativas internas para preencher o universo da carreira; não são estatísticas oficiais de atletas reais. A geração é estável por jogador, portanto abrir a ficha várias vezes não altera os números.
 - Na virada de cada temporada, idade, desempenho e nível influenciam a evolução ou regressão dos atributos. A avaliação inicial fica preservada para comparação.
 - Não é necessária chave externa, conta de terceiros ou consulta paga para visualizar os perfis.
@@ -88,7 +88,7 @@ A geração aleatória é processada em `createRandomCareer` dentro da simulaç�
 - **Match Momentum exclusivo:** um único valor assinado representa a pressão do mandante ou visitante; não existem dois lados pressionando ao mesmo tempo.
 - **Rolagem de habilidade:** a tela exibe atributo-base, alvo, dois dados, soma e resultado.
 - **Story:** origem, personalidade, ambições, capítulos e ganchos narrativos ficam salvos junto da carreira.
-- **Overview:** gráficos Recharts acompanham o Overall posicional e os cinco atributos — Ataque, Criatividade, Defesa, Técnica e Tática — por temporada, com valores atuais ao vivo. O Overall reutiliza os pesos oficiais do cálculo interno por posição; saves antigos sem snapshots não recebem valores históricos inventados.
+- **Overview:** gráficos Recharts acompanham o Overall posicional e os seis atributos — Ataque, Criatividade, Defesa, Técnica, Tática e Resistência — por temporada, com valores atuais ao vivo. O Overall reutiliza os pesos oficiais do cálculo interno por posição; snapshots antigos de cinco atributos recebem Resistência neutra 60, enquanto temporadas sem qualquer snapshot continuam sem valores históricos inventados.
 
 ## Diagnóstico do serviço de lore
 
@@ -111,7 +111,7 @@ O backend continua disponível apenas para a integração Gemini da história:
 
 ## Evolução anual e decisões de contrato
 
-Os cinco atributos ficam congelados durante a temporada. Minutos, ações e notas acumulam progresso de desenvolvimento, mas não alteram os atributos partida a partida. Na virada do ano, a simulação avalia a média de rating e as estatísticas específicas da temporada: gols, xG, finalizações, criação, passes, dribles, desarmes, interceptações, cortes, recuperações e duelos. A média define quantos atributos podem evoluir; as estatísticas por posição ordenam quais atributos recebem os pontos. Uma temporada consistente na faixa de 7,0–7,5 já pode gerar evolução, especialmente para jogadores jovens, sem aumentar todos os atributos automaticamente. A idade e a quantidade de minutos também pesam; amostras insuficientes não provocam mudanças artificiais. Atributos podem evoluir, regredir ou permanecer iguais.
+Os seis atributos ficam congelados durante a temporada. Minutos, ações e notas acumulam progresso de desenvolvimento, mas não alteram os atributos partida a partida. Na virada do ano, a minutagem média também orienta a evolução da Resistência. A simulação avalia a média de rating e as estatísticas específicas da temporada: gols, xG, finalizações, criação, passes, dribles, desarmes, interceptações, cortes, recuperações e duelos. A média define quantos atributos podem evoluir; as estatísticas por posição ordenam quais atributos recebem os pontos. Uma temporada consistente na faixa de 7,0–7,5 já pode gerar evolução, especialmente para jogadores jovens, sem aumentar todos os atributos automaticamente. A idade e a quantidade de minutos também pesam; amostras insuficientes não provocam mudanças artificiais. Atributos podem evoluir, regredir ou permanecer iguais.
 
 Quando o contrato chega a zero, a carreira fica bloqueada até o jogador escolher uma das três propostas: renovação com o clube atual e duas contratações de outros clubes. A tela de decisão não pode ser ignorada. Os dois interessados são selecionados aleatoriamente a partir da shortlist de scouting, preservando os critérios existentes de nível do jogador, posição, desempenho, divisão, prestígio e encaixe no elenco. Salários, papéis previstos e duração de 2 a 4 temporadas continuam usando o mesmo modelo de mercado. Aceitar uma proposta inicia o novo contrato e libera a continuação da carreira.
 
@@ -148,12 +148,15 @@ Os registros representam o universo inicial da temporada 2026/27. Elencos, salá
 
 ---
 
-## Pós-jogo: notas e perfis de jogadores
+## Pós-jogo: escalações, notas e detalhe por jogador
 
-- A tela de pós-jogo oferece uma lista de jogadores para mandante e visitante. Cada linha abre a ficha individual.
-- As notas dos jogadores são avaliações calculadas a partir do placar, dos eventos registrados e das ações registradas para cada jogador. Elas **não** são notas oficiais da EA SPORTS FC ou de uma fonte externa.
-- A simulação ainda não armazena uma escalação NPC real nem a minutagem completa de cada reserva. Por isso, a lista mostra um XI de referência (4-2-1-3) construído a partir do elenco ativo e adiciona jogadores identificados nos eventos. Minutos NPC não registrados aparecem como indisponíveis, em vez de serem inventados.
-- O jogador controlado mantém exatamente a nota, os gols, as assistências e os minutos guardados em `LiveMatchState`.
+- A tela de pós-jogo mostra as duas escalações em campo, no estilo Sofascore: mandante em cima, visitante embaixo (espelhado), com a **nota** de cada jogador, a **média do XI** ao lado do nome do time, a formação (por exemplo 4-2-1-3) e uma estrela no **melhor em campo**. Ícones indicam cartão amarelo/vermelho, gols (com contagem) e substituição. Quem entrou no relato sem estar no XI aparece numa lista abaixo do campo.
+- Tocar em um jogador abre o painel do jogador, com minutos, gols/assistências, desarmes e interceptações (ou defesas, gols sofridos e bolas altas, para goleiros), cartões e a tabela **Rating breakdown**: quanto cada categoria do Sofascore — *Shooting, Passing, Dribbling, Defending* (e *Goalkeeping* para goleiros) — somou ou tirou da nota. Abas extras detalham finalização, passes, dribles e defesa. A faixa inferior troca de jogador sem fechar o painel.
+- O breakdown sai do mesmo cálculo da nota (`computeMatchRating`), que continua dando exatamente o mesmo resultado de antes: finalizações perdidas e pênaltis desperdiçados pesam em Shooting; cartões, erros, faltas, gols contra e duelos perdidos pesam em Defending; dribles certos e errados pesam em Dribbling; passes decisivos, assistências e precisão pesam em Passing. A soma das categorias reproduz o impacto que gerou a nota (antes do pequeno bônus de vitória/jogo sem sofrer gols).
+- Cores das notas: 8,0+ azul, 7,0+ verde, 6,5+ amarelo, 6,0+ laranja, abaixo disso vermelho.
+- As notas dos jogadores são avaliações calculadas a partir do placar, dos eventos registrados e das ações registradas para cada jogador. Elas **não** são notas oficiais da EA SPORTS FC, do Sofascore ou de outra fonte externa; o Copero apenas reproduz o formato visual e as categorias de avaliação.
+- A simulação ainda não armazena uma escalação NPC real nem a minutagem completa de cada reserva. Por isso, o campo mostra um XI de referência (4-2-1-3) construído a partir do elenco ativo e adiciona jogadores identificados nos eventos. Minutos NPC não registrados aparecem como indisponíveis, em vez de serem inventados. Números de camisa só aparecem para o jogador controlado; os NPCs mostram as iniciais, nunca um número inventado.
+- O jogador controlado mantém exatamente a nota, os gols, as assistências e os minutos guardados em `LiveMatchState`. Seus atributos de carreira ficam num bloco recolhível no fim do painel.
 - Jogadores fictícios criados para completar elencos aparecem identificados como **Gerado pela simulação**. Seus dados são tratados como parte do universo simulado.
 
 ## Avaliação de desempenho pós-jogo
@@ -170,7 +173,7 @@ A fórmula exata de fornecedores comerciais não é pública. Portanto, esta é 
 
 ## Dados de perfil e evolução do elenco
 
-- Jogadores de linha recebem Attacking, Creativity, Defending, Technical e Tactical; goleiros recebem Saves, Anticipation, Ball distribution, Aerial e Tactical.
+- Jogadores de linha recebem Attacking, Creativity, Defending, Technical, Tactical e Stamina; goleiros recebem Saves, Anticipation, Ball distribution, Aerial, Tactical e Stamina.
 - Os valores iniciais são estimativas estáveis, calculadas a partir do nível, idade e posição. O mesmo atleta mantém o mesmo perfil entre partidas e salvamentos.
 - A cada virada de temporada, os atributos podem evoluir ou regredir conforme idade, nível e desempenho, preservando os valores iniciais como referência.
 - Toda a avaliação funciona localmente. Não exige chave externa, conta de terceiros ou serviço pago.
@@ -222,7 +225,7 @@ A mesma estimativa espacial é compartilhada pela visão tática e pelo motor de
 - Corridas longas e ações sob marcação próxima aumentam a dificuldade de execução; criar um corredor deixa de ser quase garantido quando há um adversário junto ao jogador.
 - Foram acrescentados testes de regressão para apoio distante e distância espelhada entre mandante e visitante.
 
-## Classic Football Update (PES 6-inspired)
+## Atualização de futebol clássico
 
 - **Matchday condition arrows:** every new match snapshots a temporary condition (`↑↑`, `↑`, `→`, `↓`, `↓↓`) based on energy, morale, recent ratings and recent form. Only the strongest positive/negative arrows apply a small 2D6 execution adjustment; permanent player attributes are never changed.
 - **Team chemistry:** careers start at 52/100. Familiarity grows gradually through continuity, match involvement and collective results; it recovers slightly at a new season and partially resets on a club transfer. Older saves migrate to the neutral value automatically.
@@ -246,8 +249,41 @@ Saves antigos continuam carregando seus calendários existentes. Para eles, data
 - O modo compacto permanece igual: até cinco partidas são jogadas manualmente por temporada; as demais são simuladas. Uma partida de copa pode ser uma das cinco se cair entre as próximas partidas escolhidas.
 
 
-## Habilidades especiais inspiradas no PES 6
+## Habilidades especiais
 
 O perfil do jogador inclui especialidades passivas adaptadas às cinco posições do Copero. Novas carreiras recebem duas habilidades iniciais determinadas pela posição e pelo conjunto de atributos; saves anteriores recebem a mesma migração sem perder dados. O catálogo atual inclui Drible, Drible tático, Posicionamento, Reação, Organizador de jogo, Passe, Faro de gol, Finalização 1x1, Jogador-alvo, Ruptura nas costas, Chute de média distância, Especialista em pênaltis, Passe de primeira, Parte externa do pé, Marcação, Carrinho, Cobertura, Controle da linha defensiva e Goleiro no 1x1. Habilidades sem ação correspondente no motor atual — como jogo pelas laterais, lançamento longo e defesa de pênaltis em uma cobrança adversária — ficam de fora até que essas situações existam de fato.
 
-Cada habilidade se aplica apenas a ações compatíveis no motor de decisões. Quando ativa, reduz em um nível o alvo de 2D6 da ação correspondente; várias habilidades não acumulam bônus na mesma decisão. Especialista em pênaltis melhora discretamente a conversão de cobranças do jogador. As habilidades não aumentam os cinco atributos nem o Overall. A cada dois ciclos de treinamento aprovados (seis partidas no total), o jogador recebe um ponto para aprender uma habilidade compatível com sua posição. Saves antigos recebem duas especialidades iniciais e pontos retroativos proporcionais aos ciclos de treinamento já aprovados.
+Cada habilidade se aplica apenas a ações compatíveis no motor de decisões. Quando ativa, reduz em um nível o alvo de 2D6 da ação correspondente; o menu identifica opções compatíveis e o resultado informa se o alvo foi efetivamente reduzido ou se já estava no limite mínimo. Várias habilidades não acumulam bônus na mesma decisão. Especialista em pênaltis melhora discretamente a conversão de cobranças do jogador. As habilidades não aumentam os seis atributos nem o Overall. Cada ciclo de treinamento aprovado (três partidas com média mínima 60) concede um ponto para aprender uma habilidade compatível com sua posição. Saves antigos recebem duas especialidades iniciais e pontos retroativos proporcionais aos ciclos de treinamento já aprovados.
+
+
+## Atributos e competições adicionais
+
+A interface apresenta os seis atributos como Shooting, Passing, Dribbling, Defending, Stamina e Intensity. O armazenamento interno mantém compatibilidade com os saves anteriores, convertendo os nomes antigos e os campos equivalentes do Sofascore sem misturar os valores. O gráfico hexagonal segue a ordem Shooting no topo, Passing no alto à direita, Dribbling abaixo à direita, Defending na base, Intensity abaixo à esquerda e Stamina no alto à esquerda.
+
+O catálogo de competições derivadas inclui Copa do Brasil, Supercopa do Brasil, Copa do Mundo, UEFA Champions League, Libertadores, Coupe de France, Copa del Rey, Coppa Italia, Mundial de Clubes, UEFA Europa League, UEFA Conference League, UEFA Super Cup, UEFA Nations League e International Friendly Games. Nesta versão elas estão registradas no catálogo de metadados; a agenda de temporada continua gerando os torneios domésticos e continentais primários já suportados pelo motor.
+
+
+## Mapas individuais do pós-jogo e retratos
+
+O detalhe de cada jogador na escalação inclui mapa de calor, finalizações, passes, dribles e ações defensivas. Os mapas usam o campo horizontal: passes certos/errados são linhas direcionais verdes/vermelhas; dribles usam pontos de sucesso/falha; defesa usa cores por categoria; finalizações distinguem chutes no alvo, para fora e gols. O heatmap destaca regiões de maior concentração de atividade.
+
+O motor registra amostras de posição simuladas para cada atleta ativo ao longo dos intervalos da partida. Os marcadores de passes, dribles, finalizações e ações defensivas são materializados a partir da linha estatística final e ancorados nessas amostras espaciais. Assim, a quantidade e o resultado dos marcadores coincidem com os totais exibidos no pós-jogo (por exemplo, 55 passes certos em 62 tentativas geram exatamente 62 setas, 55 verdes e 7 vermelhas). A métrica 'bloqueios e recuperações' permanece uma categoria única porque o modelo estatístico não separa esses dois tipos. O tracking é produzido pelo simulador; não é captura óptica, GPS ou dado de uma transmissão real.
+
+Retratos de atletas podem ser carregados sob demanda por busca de nome no SofaScore, TheSportsDB, ESPN e Wikimedia, com validação de correspondência e proxy de imagem no servidor para reduzir falhas de hotlink/CORS. O cliente respeita uma fila de até 27 consultas por minuto para permanecer abaixo do limite público de 30/min da TheSportsDB. O cache de resultados negativos expira em poucos minutos e usa `Cache-Control: no-store` para impedir que o navegador mantenha uma ausência de foto por 24 horas. Se o arquivo de imagem falhar, a nova busca exclui a URL que falhou e tenta outro provedor; atletas fictícios ou sem retrato público continuam usando iniciais como fallback. A nota e as estatísticas detalhadas continuam no perfil individual aberto ao tocar no jogador; o resumo textual compacto repetido abaixo do resultado da partida foi removido.
+
+**Correção v9:** os mapas individuais agora usam os totais estatísticos como fonte de verdade para contagem e sucesso/falha. O marcador de bloqueios/recuperações mantém a categoria agregada sem inventar uma divisão que o dado de origem não oferece. Amostras aleatórias decorativas deixaram de ser registradas como se fossem eventos estatísticos. Também foi corrigido o cache HTTP de resultados sem fotografia e a busca tenta provedores alternativos quando uma URL de imagem falha.
+
+
+## Balanceamento de atributos e seleção técnica (v8)
+
+Os perfis de Rodrygo, Vinícius Júnior e Erling Haaland possuem calibração individual baseada em indicadores observáveis de finalização, criação e drible. Os valores são uma tradução interna para o sistema de seis atributos do Copero, não ratings oficiais do Sofascore. A seleção do onze inicial também considera estágio de desenvolvimento por idade, além do overall; excelente forma pode compensar parte da penalização de juventude.
+
+### Mapas individuais e cache local de retratos (V12)
+
+Os mapas individuais são apresentados sob uma perspectiva fixa do atleta: o próprio gol fica à esquerda e o gol adversário à direita. Isso evita que as finalizações pareçam mudar de metade apenas porque os times trocam de lado no intervalo.
+
+Quando um provedor retorna uma fotografia validada, o navegador baixa a imagem pelo endpoint interno do Copero, converte-a para PNG (máximo de 512 px) e armazena o arquivo no IndexedDB local. O cache permanece entre partidas e recarregamentos no mesmo navegador/origem. Não é um pacote de fotos pré-instalado no ZIP: a primeira obtenção ainda depende de a API externa encontrar uma imagem confiável. Em caso de nome ambíguo ou sem retrato público, o jogo usa as iniciais do atleta.
+
+## Retratos locais dos jogadores
+
+Veja [`PORTRAITS.md`](./PORTRAITS.md) para o pacote `public/assets/players/`, a lista dos 302 jogadores reais cadastrados e o comando que substitui os avatares provisórios por fotos reais encontradas pelos provedores configurados.

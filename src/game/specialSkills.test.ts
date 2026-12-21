@@ -4,6 +4,7 @@ import type { PlayerStats, Position } from './types';
 import {
   calculateSpecialSkillPointsEarned,
   getInitialSpecialSkills,
+  getMatchingSpecialSkillId,
   getSpecialSkillsForPosition,
   getSpecialSkillRollAdjustment,
   learnCareerSpecialSkill,
@@ -17,6 +18,7 @@ const strongForwardStats: PlayerStats = {
   defending: 48,
   technical: 88,
   tactical: 79,
+  stamina: 60,
 };
 
 function minimalCareer(position: Position = 'ATA'): CareerState {
@@ -66,10 +68,33 @@ test('new players receive two different signature skills compatible with their p
   assert.deepEqual(skills, getInitialSpecialSkills('ATA', strongForwardStats, 184), 'assignment is deterministic');
 });
 
-test('an old save receives signature skills and one point for every two approved training cycles', () => {
+test('an old save receives one available point per approved cycle, less skills already learned', () => {
   const migrated = normalizeSpecialSkillState(undefined, undefined, 'ATA', strongForwardStats, 184, 5);
   assert.equal(migrated.specialSkills.length, 2);
-  assert.equal(migrated.specialSkillPoints, 2);
+  assert.equal(migrated.specialSkillPoints, 5);
+  const saveWithOnePurchasedSkill = normalizeSpecialSkillState(
+    ['SCORING', 'DRIBBLING', 'PLAYMAKING'], 0, 'ATA', strongForwardStats, 184, 5,
+  );
+  assert.equal(saveWithOnePurchasedSkill.specialSkillPoints, 4);
+});
+
+test('an old save with an explicit empty skills array restores signature abilities and cycle points', () => {
+  const migrated = normalizeSpecialSkillState([], 0, 'ATA', strongForwardStats, 184, 3);
+  assert.deepEqual(migrated.specialSkills, getInitialSpecialSkills('ATA', strongForwardStats, 184));
+  assert.equal(migrated.specialSkills.length, 2);
+  assert.equal(migrated.specialSkillPoints, 3);
+});
+
+test('matching skill is identified for the actual procedural action keys used by the live engine', () => {
+  const context = { opponentGoalDistanceMeters: 12, lane: 'CENTRE' as const };
+  assert.equal(getMatchingSpecialSkillId(['SCORING', 'DRIBBLING'], 'finish', context), 'SCORING');
+  assert.equal(getMatchingSpecialSkillId(['PLAYMAKING'], 'through-ball', context), 'PLAYMAKING');
+  assert.equal(getMatchingSpecialSkillId(['PASSING'], 'cutback-assist', context), 'PASSING');
+  assert.equal(getMatchingSpecialSkillId(['DRIBBLING'], 'solo-sprint', context), 'DRIBBLING');
+  assert.equal(getMatchingSpecialSkillId(['SCORING'], 'placed-shot', context), 'SCORING');
+  assert.equal(getMatchingSpecialSkillId(['ONE_ON_ONE_SCORING'], 'finish', { ...context, opponentGoalDistanceMeters: 22 }), null);
+  assert.equal(getMatchingSpecialSkillId(['ONE_ON_ONE_STOPPER'], 'gk-rush-box', context), 'ONE_ON_ONE_STOPPER');
+  assert.equal(getMatchingSpecialSkillId(['MARKING'], 'intercept-counter', context), 'MARKING');
 });
 
 test('one special ability lowers only matching actions and abilities do not stack', () => {
@@ -92,10 +117,10 @@ test('a player can learn a compatible skill by spending one point', () => {
   assert.equal(learnCareerSpecialSkill(learned, 'MARKING'), learned, 'incompatible role abilities cannot be learned');
 });
 
-test('special skill points are awarded once per pair of approved training cycles', () => {
-  assert.equal(calculateSpecialSkillPointsEarned(0, 1), 0);
+test('every newly approved training cycle grants exactly one special skill point', () => {
+  assert.equal(calculateSpecialSkillPointsEarned(0, 1), 1);
   assert.equal(calculateSpecialSkillPointsEarned(1, 2), 1);
-  assert.equal(calculateSpecialSkillPointsEarned(2, 3), 0);
+  assert.equal(calculateSpecialSkillPointsEarned(2, 3), 1);
   assert.equal(calculateSpecialSkillPointsEarned(3, 4), 1);
   assert.equal(calculateSpecialSkillPointsEarned(4, 4), 0);
 });

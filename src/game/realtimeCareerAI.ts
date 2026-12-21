@@ -170,18 +170,20 @@ function getAttributeProfile(career: CareerState): {
   secondTrait: string;
 } {
   const labels: Record<keyof CareerState['stats'], string> = {
-    attacking: 'Ataque',
-    creativity: 'Criatividade',
-    defending: 'Defesa',
-    technical: 'Técnica',
-    tactical: 'Tática',
+    attacking: 'Shooting',
+    creativity: 'Passing',
+    defending: 'Defending',
+    technical: 'Dribbling',
+    tactical: 'Intensity',
+    stamina: 'Stamina',
   };
   const traits: Record<keyof CareerState['stats'], string> = {
-    attacking: 'atacar a última linha, chegar à área e transformar oportunidades em finalizações',
-    creativity: 'encontrar linhas de passe, conectar setores e deixar companheiros em condição de finalizar',
+    attacking: 'finalizar com precisão, atacar a área e transformar oportunidades em gols',
+    creativity: 'encontrar linhas de passe, conectar setores e servir companheiros em condição de finalizar',
     defending: 'antecipar movimentos, disputar a bola e proteger os espaços à frente da defesa',
-    technical: 'resolver duelos individuais, conduzir sob pressão e executar ações com a bola dominada',
-    tactical: 'ocupar espaços, reconhecer os momentos de acelerar e manter o equilíbrio coletivo',
+    technical: 'superar adversários no um contra um, conduzir sob pressão e proteger a bola',
+    tactical: 'pressionar, disputar cada ação e sustentar o ritmo competitivo da equipe',
+    stamina: 'manter a capacidade física, recuperar entre jogos e repetir esforços até o fim',
   };
   const ranked = (Object.keys(career.stats) as Array<keyof CareerState['stats']>)
     .sort((a, b) => career.stats[b] - career.stats[a]);
@@ -292,11 +294,12 @@ function buildLocalAmbitionText(career: CareerState, playerName: string): string
   }
 
   const developmentGoal: Record<keyof CareerState['stats'], string> = {
-    attacking: 'converter mais chegadas à área em gols e decisões no placar',
-    creativity: 'ampliar a criação de chances e manter a capacidade de encontrar o passe que quebra linhas',
+    attacking: 'melhorar a qualidade das finalizações e converter chances em gols',
+    creativity: 'ampliar a qualidade dos passes e encontrar companheiros entre as linhas',
     defending: 'tornar a leitura defensiva uma presença constante na proteção da equipe',
-    technical: 'usar a qualidade no domínio e no drible para resolver mais situações de um contra um',
-    tactical: 'refinar o posicionamento e escolher melhor quando acelerar ou controlar o ritmo',
+    technical: 'usar o drible para superar a marcação e criar vantagem em situações de um contra um',
+    tactical: 'aumentar a intensidade da pressão e competir com consistência em cada disputa',
+    stamina: 'preservar energia ao longo da partida e recuperar melhor entre os jogos',
   };
   const positionalGoal: Record<CareerState['position'], string> = {
     ATA: 'ser reconhecido como atacante decisivo',
@@ -340,6 +343,6 @@ export function buildFallbackCareerLore(career: CareerState): CareerLore {
     ],
     lastUpdatedMatch: career.careerMatches,
     generatedByAI: false,
-    localProfileVersion: 2,
+    localProfileVersion: 3,
   };
 }

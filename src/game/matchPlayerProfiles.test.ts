@@ -12,7 +12,7 @@ const career = {
   position: 'ATA',
   age: 21,
   clubId: 'manchester-city',
-  stats: { attacking: 78, creativity: 72, defending: 45, technical: 77, tactical: 68 },
+  stats: { attacking: 78, creativity: 72, defending: 45, technical: 77, tactical: 68, stamina: 60 },
   preferredFoot: 'Destro',
   height: 178,
   weeklySalary: 100000,
@@ -59,6 +59,45 @@ test('NPC match ratings are reproducible for the same fixture and player', () =>
   assert.deepEqual(first, second);
 });
 
+test('structured scorer IDs assign goals even when the broadcast text has no player name', () => {
+  const scorer = getCurrentSquadPlayers('arsenal').find((player) => player.position === 'ATA' || player.position === 'MEI');
+  assert.ok(scorer);
+  const structuredMatch = {
+    ...match,
+    playerGoals: 0,
+    homeGoals: 1,
+    awayGoals: 1,
+    events: [{
+      id: 'structured-goal', minute: 61, type: 'GOAL', team: 'AWAY',
+      text: 'GOL! A bola morre no fundo da rede.', scorerId: scorer.id, scorerName: scorer.name,
+    }],
+  } as unknown as LiveMatchState;
+  const report = buildPostMatchPlayerRatings(structuredMatch, career);
+  const scorerEntry = report.find((entry) => entry.id === scorer.id);
+  assert.equal(scorerEntry?.goals, 1);
+  assert.equal(report.filter((entry) => entry.clubId === 'arsenal').reduce((sum, entry) => sum + entry.goals, 0), 1);
+});
+
+test('own goals are recorded against the defending player and never credited to an opponent scorer', () => {
+  const ownGoalMatch = {
+    ...match,
+    playerGoals: 0,
+    playerAssists: 0,
+    homeGoals: 0,
+    awayGoals: 1,
+    events: [{
+      id: 'own-goal', minute: 74, type: 'GOAL', team: 'AWAY', playerInvolved: true,
+      text: 'GOL CONTRA DE Gabriel Costa! Desvio para a própria meta.',
+      ownGoal: true, ownGoalPlayerId: `career:${career.id}`, ownGoalPlayerName: career.playerName,
+    }],
+  } as unknown as LiveMatchState;
+  const report = buildPostMatchPlayerRatings(ownGoalMatch, career);
+  const user = report.find((entry) => entry.isCareerPlayer);
+  assert.equal(user?.ownGoals, 1);
+  assert.equal(report.filter((entry) => entry.clubId === 'arsenal').reduce((sum, entry) => sum + entry.goals, 0), 0);
+  assert.equal(report.filter((entry) => entry.clubId === 'arsenal').reduce((sum, entry) => sum + entry.ownGoals, 0), 0);
+});
+
 test('off-season simulation creates stable player profiles and evolves them by season', () => {
   const emptyFirst = simulateWorldPlayerOffseason({}, 2);
   const emptySecond = simulateWorldPlayerOffseason({}, 2);
@@ -75,6 +114,7 @@ test('off-season simulation creates stable player profiles and evolves them by s
     defending: 28,
     technical: 84,
     tactical: 69,
+    stamina: 60,
   };
   const withSnapshot = {
     mbappe: {
@@ -96,4 +136,27 @@ test('off-season simulation creates stable player profiles and evolves them by s
   const evolvedMadridProfile = getCurrentSquadPlayers('real-madrid', [], first).find((player) => player.id === 'mbappe');
   assert.deepEqual(evolvedMadridProfile?.playerAttributes, first.mbappe.playerAttributes);
   assert.deepEqual(first.mbappe.basePlayerAttributes, baseline, 'the initial profile remains preserved as a development reference');
+});
+
+test('Valencia and Athletic Bilbao use real 2026/27 squads for their post-match starting XIs', () => {
+  const spanishLeagueMatch = {
+    ...match,
+    fixtureId: 'valencia-athletic-2026-27',
+    homeClubId: 'valencia',
+    awayClubId: 'athletic-bilbao',
+    homeGoals: 0,
+    awayGoals: 0,
+    events: [],
+  } as unknown as LiveMatchState;
+  const valenciaCareer = { ...career, clubId: 'valencia' } as CareerState;
+  const report = buildPostMatchPlayerRatings(spanishLeagueMatch, valenciaCareer);
+
+  const valenciaStarters = report.filter((entry) => entry.clubId === 'valencia' && entry.isStarter);
+  const athleticStarters = report.filter((entry) => entry.clubId === 'athletic-bilbao' && entry.isStarter);
+  assert.equal(valenciaStarters.length, 11);
+  assert.equal(athleticStarters.length, 11);
+  assert.ok(valenciaStarters.every((entry) => !entry.isGenerated), 'Valencia starters must be real roster entries, not synthetic placeholders');
+  assert.ok(athleticStarters.every((entry) => !entry.isGenerated), 'Athletic starters must be real roster entries, not synthetic placeholders');
+  assert.ok(report.some((entry) => entry.clubId === 'valencia' && entry.name === 'Hugo Duro'));
+  assert.ok(report.some((entry) => entry.clubId === 'athletic-bilbao' && entry.name === 'Nico Williams'));
 });

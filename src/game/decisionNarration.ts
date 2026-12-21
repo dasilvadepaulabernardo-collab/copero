@@ -42,6 +42,7 @@ const ATTRIBUTE_VOICES: Record<keyof PlayerStats, string> = {
   defending: 'LEITURA DEFENSIVA',
   technical: 'TÉCNICA',
   tactical: 'LEITURA DE JOGO',
+  stamina: 'RESISTÊNCIA',
 };
 
 interface ActionOutcomeParts {
@@ -427,6 +428,11 @@ const VOICE_INSIGHTS: Record<keyof PlayerStats, string[]> = {
     'O ritmo da jogada mudou; insistir na mesma solução seria entregar a iniciativa.',
     'A posição dos companheiros e a distância entre as linhas contavam tanto quanto a bola.',
     'Você escolheu pensando no equilíbrio da equipe quando a jogada terminasse.',
+  ],
+  stamina: [
+    'Você manteve intensidade mesmo com o jogo avançando.',
+    'A resistência ajudou a repetir o esforço sem perder o tempo da jogada.',
+    'O fôlego sustentou a pressão até o fim do lance.',
   ],
 };
 

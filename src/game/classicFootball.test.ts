@@ -7,6 +7,7 @@ import {
   calculateTeamChemistryAfterMatch,
   getLiveMatchConditionRollBonus,
   getMatchConditionProfile,
+  getLateMatchStaminaModifier,
   getTeamworkRollAdjustment,
   recoverTeamChemistryForNewSeason,
   resetTeamChemistryForTransfer,
@@ -76,4 +77,20 @@ test('energy recovers automatically according to calendar rest without requiring
   assert.equal(calculateMatchEnergyCost(90), 14);
   assert.equal(calculateMatchEnergyCost(45), 7);
   assert.equal(calculateMatchEnergyCost(0), 0);
+});
+
+
+test('neutral stamina preserves the original energy rules while resistance changes fatigue and recovery', () => {
+  assert.equal(recoverEnergyBetweenMatches(72, 3, 60), 78);
+  assert.equal(calculateMatchEnergyCost(90, 60), 14);
+  assert.equal(calculateMatchEnergyCost(45, 60), 7);
+  assert.ok(calculateMatchEnergyCost(90, 90) < calculateMatchEnergyCost(90, 30));
+  assert.ok(recoverEnergyBetweenMatches(50, 3, 90) > recoverEnergyBetweenMatches(50, 3, 30));
+});
+
+test('stamina affects only late-match execution and remains neutral at the 60 baseline', () => {
+  assert.equal(getLateMatchStaminaModifier(60, 90), 0);
+  assert.equal(getLateMatchStaminaModifier(90, 55), 0);
+  assert.ok(getLateMatchStaminaModifier(90, 90) > 0);
+  assert.ok(getLateMatchStaminaModifier(30, 90) < 0);
 });

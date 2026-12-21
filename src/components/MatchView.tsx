@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { FastForward, Pause, Play, Trophy } from 'lucide-react';
+import { FastForward, Pause, Play, Sparkles, Trophy } from 'lucide-react';
 import { playActionTick, playGoalFanfare, playWhistle } from '../game/audio';
 import { getClubById } from '../game/clubs';
 import {
@@ -9,26 +9,30 @@ import {
   getPlayingTimeContext,
   getMatchRatingBreakdown,
   resolveDecisionMoment,
+  resolvePenaltyShootout,
   simulateRemainderOfMatch,
 } from '../game/engine';
 import { cryptoRandom } from '../game/rng';
 import { CareerState, LiveMatchState, PlayerStats, PlayerAttributeValues } from '../game/types';
-import { buildPostMatchPlayerRatings } from '../game/matchPlayerProfiles';
+import { buildPostMatchLineup, buildPostMatchPlayerRatings } from '../game/matchPlayerProfiles';
 import type { WorldPlayer } from '../game/worldFootball';
 import { ClubCrest } from './ClubCrest';
 import { MatchMomentumChart } from './MatchMomentumChart';
 import { getTeamAttackingDirection } from '../game/tacticalPositioning';
 import { PitchCanvas } from './PitchCanvas';
 import { PlayerProfileModal } from './PlayerProfileModal';
+import { PostMatchLineup } from './PostMatchLineup';
 import { getMatchConditionProfile } from '../game/classicFootball';
+import { getSpecialSkillDefinition } from '../game/specialSkills';
 import classicMatchdayBackground from '../assets/images/classic-matchday-tunnel.webp';
 
 const STAT_SHORT_LABELS: Record<keyof PlayerStats, string> = {
-  attacking: 'Ataque',
-  creativity: 'Criatividade',
-  defending: 'Defesa',
-  technical: 'Técnica',
-  tactical: 'Tática',
+  attacking: 'Shooting',
+  creativity: 'Passing',
+  defending: 'Defending',
+  technical: 'Dribbling',
+  tactical: 'Intensity',
+  stamina: 'Stamina',
 };
 
 interface MatchViewProps {
@@ -51,7 +55,6 @@ export const MatchView: React.FC<MatchViewProps> = ({
   const [showPreMatch, setShowPreMatch] = useState(true);
   const [speedMultiplier, setSpeedMultiplier] = useState<1 | 2>(1);
   const [recentGoalTeam, setRecentGoalTeam] = useState<'HOME' | 'AWAY' | null>(null);
-  const [ratingTeam, setRatingTeam] = useState<'HOME' | 'AWAY'>(initialMatch.playerIsHome ? 'HOME' : 'AWAY');
   const [selectedProfileId, setSelectedProfileId] = useState<string | null>(null);
   const prevGoalsRef = useRef({
     home: initialMatch.homeGoals,
@@ -65,6 +68,15 @@ export const MatchView: React.FC<MatchViewProps> = ({
     [match, career]
   );
   const selectedProfile = postMatchPlayers.find((entry) => entry.id === selectedProfileId) ?? null;
+  const postMatchLineup = useMemo(
+    () => (postMatchPlayers.length ? buildPostMatchLineup(postMatchPlayers, match) : null),
+    [postMatchPlayers, match]
+  );
+  const selectedProfileTeammates = selectedProfile
+    ? postMatchPlayers
+        .filter((entry) => entry.clubId === selectedProfile.clubId)
+        .sort((a, b) => Number(b.isStarter) - Number(a.isStarter) || b.rating - a.rating || a.name.localeCompare(b.name))
+    : [];
   const playerClub = match.playerIsHome ? homeClub : awayClub;
   const playerMinutesTarget = match.playerMinutesTarget ?? 90;
   const conditionProfile = getMatchConditionProfile(match.preMatchCondition);
@@ -116,11 +128,11 @@ export const MatchView: React.FC<MatchViewProps> = ({
   }, [match.homeGoals, match.awayGoals]);
 
   useEffect(() => {
-    if (paused || match.finished || match.pendingDecision) return;
+    if (paused || match.finished || match.pendingDecision || match.pendingPenaltyShootout) return;
     const intervalMs = speedMultiplier === 2 ? 105 : 210;
     const timer = window.setInterval(() => {
       setMatch((prev) => {
-        if (prev.finished || prev.pendingDecision) return prev;
+        if (prev.finished || prev.pendingDecision || prev.pendingPenaltyShootout) return prev;
         return advanceMatchMinute(prev, career, cryptoRandom, 1.5);
       });
     }, intervalMs);
@@ -134,24 +146,20 @@ export const MatchView: React.FC<MatchViewProps> = ({
     setMatch(resolveDecisionMoment(match, optionId, career));
   };
 
+  const handlePenaltyChoice = (takePenalty: boolean) => {
+    playActionTick();
+    setMatch((prev) => resolvePenaltyShootout(prev, career, takePenalty, cryptoRandom));
+  };
+
   const handleSimulateRest = () => {
     playWhistle();
-    setMatch((prev) => simulateRemainderOfMatch(prev, career));
+    setMatch((prev) => simulateRemainderOfMatch(prev, career, cryptoRandom, true));
   };
 
   const playerWon =
     (match.playerIsHome && match.homeGoals > match.awayGoals) ||
     (!match.playerIsHome && match.awayGoals > match.homeGoals) ||
     match.penaltiesResult?.winnerId === career.clubId;
-
-  const passAccuracy =
-    match.playerCreativity.passesAttempted > 0
-      ? Math.round(
-          (match.playerCreativity.passesCompleted /
-            match.playerCreativity.passesAttempted) *
-            100
-        )
-      : 0;
 
   return (
     <section className="space-y-4" aria-label="Simulador de Partida ao Vivo">
@@ -318,63 +326,6 @@ export const MatchView: React.FC<MatchViewProps> = ({
 
         {/* Live Telemetry & Controls */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/8">
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 font-mono tabular-nums">
-            <span>
-              Posse {match.homePossession}% / {100 - match.homePossession}%
-            </span>
-            <span data-testid="live-match-rating">
-              Rating:{' '}
-              {match.playerRatingReady ? (
-                <>
-                  <strong
-                    className={`text-sm ${
-                      match.playerRating >= 8.0
-                        ? 'text-emerald-400'
-                        : match.playerRating >= 6.5
-                        ? 'text-sky-300'
-                        : 'text-amber-400'
-                    }`}
-                  >
-                    {match.playerRating.toFixed(1)}
-                  </strong>{' '}
-                  <span className="text-slate-400 text-[11px]">
-                    ({match.finished ? '63 pós-jogo' : `${match.ratingUpdatesCount}/60`})
-                  </span>
-                </>
-              ) : (
-                <strong className="text-slate-400 text-xs font-sans font-medium">
-                  Aguardando 10&apos; (Base 6.5)
-                </strong>
-              )}
-              {match.playerRedCard && (
-                <span className="ml-2 text-red-400 font-semibold">· Expulso</span>
-              )}
-            </span>
-            <span>
-              Gols: {match.playerGoals} · Assist.: {match.playerAssists}
-            </span>
-            <span className="text-amber-300">
-              Ataque: {match.playerAttacking.shotsTotal ?? match.playerAttacking.shotsOnTarget} finaliz. ·{' '}
-              {match.playerAttacking.shotsOnTarget} no alvo ·{' '}
-              {match.playerAttacking.expectedGoals.toFixed(2)} xG ·{' '}
-              {match.playerAttacking.dribblesCompleted} dribles ·{' '}
-              {match.playerAttacking.touchesInBox} na área
-            </span>
-            <span className="text-emerald-300">
-              Criatividade: {match.playerCreativity.keyPasses} dec. ·{' '}
-              {match.playerCreativity.expectedAssists.toFixed(2)} xA ·{' '}
-              {passAccuracy}% passe ·{' '}
-              {match.playerCreativity.progressivePasses} prog. ·{' '}
-              {match.playerCreativity.crossesAndThroughBalls} cruz.
-            </span>
-            <span className="text-sky-300">
-              Defesa: {match.playerDefending.tacklesWon} des. ·{' '}
-              {match.playerDefending.interceptions} int. ·{' '}
-              {match.playerDefending.clearances} cort. ·{' '}
-              {match.playerDefending.aerialDuelsWon} aér. ·{' '}
-              {match.playerDefending.blocksAndRecoveries} bloq./rec.
-            </span>
-          </div>
 
           {!match.finished && (
             <div className="flex items-center gap-2 shrink-0">
@@ -449,7 +400,7 @@ export const MatchView: React.FC<MatchViewProps> = ({
               <span>VISÃO TÁTICA · AO VIVO</span>
               <span className={match.finished ? 'text-slate-300' : 'text-rose-300'}>
                 <span className={`realistic-live-dot ${match.finished ? 'realistic-live-dot-static' : ''}`} />
-                {match.finished ? 'APITO FINAL' : match.pendingDecision ? 'MOMENTO DECISIVO' : 'EM JOGO'}
+                {match.finished ? 'APITO FINAL' : match.pendingPenaltyShootout ? 'DISPUTA POR PÊNALTIS' : match.pendingDecision ? 'MOMENTO DECISIVO' : 'EM JOGO'}
               </span>
             </div>
             <PitchCanvas
@@ -462,7 +413,7 @@ export const MatchView: React.FC<MatchViewProps> = ({
               playerIsHome={match.playerIsHome}
               playerPosition={career.position}
               minute={match.minute}
-              isDecisionActive={Boolean(match.pendingDecision)}
+              isDecisionActive={Boolean(match.pendingDecision || match.pendingPenaltyShootout)}
               ballControlState={match.pendingDecision?.ballControlState ?? 'LOOSE'}
               recentGoalTeam={recentGoalTeam}
             />
@@ -595,6 +546,32 @@ export const MatchView: React.FC<MatchViewProps> = ({
                 </div>
               )}
 
+              {match.lastDecisionRoll?.specialSkillId && (
+                <div
+                  className="flex items-start gap-2 rounded-lg border border-[#D6BD83]/35 bg-[#D6BD83]/[0.08] px-3 py-2.5"
+                  data-testid="special-skill-applied-result"
+                  aria-live="polite"
+                >
+                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#E8D7AA]" />
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#E8D7AA]">
+                      {(match.lastDecisionRoll.specialSkillTargetReduction ?? 0) > 0
+                        ? `ESPECIALIDADE APLICADA · ${getSpecialSkillDefinition(match.lastDecisionRoll.specialSkillId).name}`
+                        : `ESPECIALIDADE RECONHECIDA · ${getSpecialSkillDefinition(match.lastDecisionRoll.specialSkillId).name}`}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                      {(match.lastDecisionRoll.specialSkillTargetReduction ?? 0) > 0 ? (
+                        <>O efeito reduziu o alvo do teste 2D6 de <strong className="text-white">{match.lastDecisionRoll.targetValue + (match.lastDecisionRoll.specialSkillTargetReduction ?? 0)}</strong> para <strong className="text-[#E8D7AA]">{match.lastDecisionRoll.targetValue}</strong>.{' '}{match.lastDecisionRoll.success
+                          ? 'A rolagem alcançou o alvo com a ajuda da especialidade.'
+                          : 'O bônus foi aplicado, mas a rolagem ainda não alcançou o alvo.'}</>
+                      ) : (
+                        <>A ação corresponde à especialidade, mas a dificuldade já estava no limite mínimo desta faixa. Nenhuma redução adicional era possível.</>
+                      )}
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <h3 className="text-base font-bold text-white">
                 {match.lastDecisionOutcome.headline}
               </h3>
@@ -606,6 +583,18 @@ export const MatchView: React.FC<MatchViewProps> = ({
                   “{match.lastDecisionOutcome.eventText}”
                 </p>
               )}
+            </section>
+          )}
+
+          {match.pendingPenaltyShootout && (
+            <section className="rounded-xl border border-amber-400/50 bg-[#18222B] p-4 space-y-3" data-testid="penalty-shootout-choice">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-300">Disputa por pênaltis</div>
+              <h3 className="text-lg font-bold text-white">Você quer bater uma cobrança?</h3>
+              <p className="text-sm text-slate-300">A partida terminou empatada. Você pode assumir a primeira cobrança do seu time ou deixar que um companheiro cobre. A disputa só será simulada depois da sua escolha.</p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <button type="button" onClick={() => handlePenaltyChoice(true)} className="rounded-lg border border-emerald-400/50 bg-emerald-500/15 px-4 py-3 text-sm font-bold text-emerald-100 hover:bg-emerald-500/25">Eu vou bater</button>
+                <button type="button" onClick={() => handlePenaltyChoice(false)} className="rounded-lg border border-white/15 bg-black/20 px-4 py-3 text-sm font-bold text-white hover:bg-white/10">Deixar um companheiro bater</button>
+              </div>
             </section>
           )}
 
@@ -652,6 +641,20 @@ export const MatchView: React.FC<MatchViewProps> = ({
                       <div className="text-xs text-slate-400 mt-0.5">
                         {opt.detail}
                       </div>
+                      {opt.specialSkillId && (
+                        <div
+                          className="mt-2 inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 rounded-md border border-[#D6BD83]/30 bg-[#D6BD83]/[0.08] px-2 py-1 text-[10px] font-semibold text-[#E8D7AA]"
+                          data-testid={`special-skill-option-${opt.specialSkillId}`}
+                        >
+                          <Sparkles className="h-3 w-3 shrink-0" />
+                          <span>{(opt.specialSkillTargetReduction ?? 0) > 0
+                            ? `Vai aplicar: ${getSpecialSkillDefinition(opt.specialSkillId).name}`
+                            : `Ação compatível: ${getSpecialSkillDefinition(opt.specialSkillId).name}`}</span>
+                          {(opt.specialSkillTargetReduction ?? 0) > 0
+                            ? <span className="font-mono text-[#F1E6C9]">· alvo 2D6 -{opt.specialSkillTargetReduction}</span>
+                            : <span className="font-mono text-[#C8B98E]">· sem redução extra (alvo mínimo)</span>}
+                        </div>
+                      )}
                       <div className="text-[11px] text-slate-400 mt-1">
                         <span className="text-sky-300 font-medium">
                           {STAT_SHORT_LABELS[opt.statKey]}
@@ -722,19 +725,7 @@ export const MatchView: React.FC<MatchViewProps> = ({
                 )}
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3 border-y border-white/8 font-mono tabular-nums">
-                <div>
-                  <div className="text-xs text-slate-400 font-sans">Nota Final</div>
-                  <div className="text-xl font-bold text-emerald-400">
-                    {match.playerRating.toFixed(1)}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-slate-400 font-sans">Participações</div>
-                  <div className="text-xl font-bold text-white">
-                    {match.playerGoals}G · {match.playerAssists}A
-                  </div>
-                </div>
+              <div className="grid grid-cols-2 gap-4 py-3 border-y border-white/8 font-mono tabular-nums">
                 <div>
                   <div className="text-xs text-slate-400 font-sans">Minutos em campo</div>
                   <div className="text-xl font-bold text-[#D6BD83]">
@@ -751,79 +742,6 @@ export const MatchView: React.FC<MatchViewProps> = ({
               <div className="text-xs text-slate-400">
                 XP adicional por lances e decisões: <strong className="text-amber-300">+{match.xpEarned} XP</strong>.
                 O XP de minutos também entra no desenvolvimento dos atributos, com o multiplicador da fase da carreira.
-              </div>
-
-              <div className="grid grid-cols-4 gap-2 text-xs font-mono tabular-nums text-slate-300">
-                <div>
-                  <span className="text-slate-400 font-sans block">Chutes Alvo</span>
-                  <strong className="text-white">{match.playerAttacking.shotsOnTarget}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-sans block">xG Gerado</span>
-                  <strong className="text-amber-300">
-                    {match.playerAttacking.expectedGoals.toFixed(2)}
-                  </strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-sans block">Dribles</span>
-                  <strong className="text-white">
-                    {match.playerAttacking.dribblesCompleted}
-                  </strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-sans block">Toques Área</span>
-                  <strong className="text-white">
-                    {match.playerAttacking.touchesInBox}
-                  </strong>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2 pt-2 border-t border-white/8 text-xs font-mono tabular-nums text-slate-300">
-                <div>
-                  <span className="text-slate-400 font-sans block">Passes Dec.</span>
-                  <strong className="text-white">{match.playerCreativity.keyPasses}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-sans block">xA Gerado</span>
-                  <strong className="text-emerald-300">
-                    {match.playerCreativity.expectedAssists.toFixed(2)}
-                  </strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-sans block">Acerto Passe</span>
-                  <strong className="text-white">{passAccuracy}%</strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-sans block">Prog. / Cruz.</span>
-                  <strong className="text-white">
-                    {match.playerCreativity.progressivePasses} /{' '}
-                    {match.playerCreativity.crossesAndThroughBalls}
-                  </strong>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2 pt-2 border-t border-white/8 text-xs font-mono tabular-nums text-slate-300">
-                <div>
-                  <span className="text-slate-400 font-sans block">Desarmes</span>
-                  <strong className="text-white">{match.playerDefending.tacklesWon}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-sans block">Intercept.</span>
-                  <strong className="text-white">{match.playerDefending.interceptions}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-sans block">Cortes / Aér.</span>
-                  <strong className="text-sky-300">
-                    {match.playerDefending.clearances} /{' '}
-                    {match.playerDefending.aerialDuelsWon}
-                  </strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 font-sans block">Bloq. / Rec.</span>
-                  <strong className="text-emerald-300">
-                    {match.playerDefending.blocksAndRecoveries}
-                  </strong>
-                </div>
               </div>
 
               {/* Match Rating Breakdown (Base 6.5 + Positive & Negative Factors) */}
@@ -878,52 +796,19 @@ export const MatchView: React.FC<MatchViewProps> = ({
               <section className="pt-3 border-t border-white/8 space-y-3" data-testid="post-match-player-ratings">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <h4 className="font-semibold text-white">Notas dos jogadores</h4>
+                    <h4 className="font-semibold text-white">Escalações e notas</h4>
                     <p className="text-[11px] text-slate-500">Avaliações simuladas pelo jogo com base no resultado e nos eventos registrados.</p>
                   </div>
-                  <span className="text-[10px] text-slate-500">Clique em um jogador para abrir o perfil</span>
+                  <span className="text-[10px] text-slate-500">Toque em um jogador para ver o detalhe da nota</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setRatingTeam('HOME')}
-                    className={`rounded-lg px-3 py-2 text-xs font-semibold border transition-colors ${ratingTeam === 'HOME' ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200' : 'bg-[#0A1116] border-white/10 text-slate-400 hover:text-white'}`}
-                  >
-                    {homeClub.name} · {match.homeGoals}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setRatingTeam('AWAY')}
-                    className={`rounded-lg px-3 py-2 text-xs font-semibold border transition-colors ${ratingTeam === 'AWAY' ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200' : 'bg-[#0A1116] border-white/10 text-slate-400 hover:text-white'}`}
-                  >
-                    {awayClub.name} · {match.awayGoals}
-                  </button>
-                </div>
-                <div className="space-y-1.5 max-h-[420px] overflow-y-auto pr-1">
-                  {postMatchPlayers
-                    .filter((entry) => entry.clubId === (ratingTeam === 'HOME' ? match.homeClubId : match.awayClubId))
-                    .map((entry) => (
-                      <button
-                        key={entry.id}
-                        type="button"
-                        onClick={() => setSelectedProfileId(entry.id)}
-                        className={`w-full flex items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors ${entry.isCareerPlayer ? 'border-emerald-400/30 bg-emerald-400/8 hover:bg-emerald-400/12' : 'border-white/8 bg-[#0A1116] hover:bg-white/5'}`}
-                      >
-                        <span className={`w-10 h-8 flex items-center justify-center rounded-md font-mono font-bold text-sm ${entry.rating >= 7.5 ? 'bg-emerald-400/15 text-emerald-300' : entry.rating < 6 ? 'bg-red-400/15 text-red-300' : 'bg-white/8 text-white'}`}>
-                          {entry.rating.toFixed(1)}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-1.5">
-                            <span className="truncate text-sm font-semibold text-slate-100">{entry.name}</span>
-                            {entry.isCareerPlayer && <span className="text-[9px] uppercase tracking-wide text-emerald-300">Você</span>}
-                          </span>
-                          <span className="block text-[10px] text-slate-500">{entry.position} · {entry.minutesPlayed === null ? (entry.isStarter ? 'XI de referência · minutos não registrados' : 'Participação no relato') : `${entry.minutesPlayed}'`} {entry.goals ? ` · ${entry.goals}G` : ''}{entry.assists ? ` · ${entry.assists}A` : ''}</span>
-                        </span>
-                        <span className="text-[10px] text-slate-500">Perfil ↗</span>
-                      </button>
-                    ))}
-                </div>
-                <p className="text-[10px] leading-relaxed text-slate-600">O simulador ainda não armazena escalações reais ou minutagem individual de NPCs; por isso, os titulares são um XI de referência formado pelo elenco ativo e as notas são avaliações próprias desta carreira. Jogadores gerados são identificados como fictícios.</p>
+                {postMatchLineup && (
+                  <PostMatchLineup
+                    lineup={postMatchLineup}
+                    homeClub={homeClub}
+                    awayClub={awayClub}
+                    onSelectPlayer={setSelectedProfileId}
+                  />
+                )}
               </section>
 
               <button
@@ -966,6 +851,9 @@ export const MatchView: React.FC<MatchViewProps> = ({
           key={selectedProfile.id}
           entry={selectedProfile}
           career={career}
+          match={{ homeName: homeClub.name, awayName: awayClub.name, homeGoals: match.homeGoals, awayGoals: match.awayGoals, fixtureId: match.fixtureId }}
+          teammates={selectedProfileTeammates}
+          onSelectPlayer={setSelectedProfileId}
           onPlayerAttributesGenerated={onPlayerAttributesGenerated}
           onClose={() => setSelectedProfileId(null)}
         />

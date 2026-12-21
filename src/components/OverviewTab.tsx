@@ -79,36 +79,42 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
   }> = [
     {
       key: 'attacking',
-      label: '1. Ataque (Attacking)',
+      label: '1. Shooting',
       value: career.stats.attacking,
-      subtitle: 'Gols, Chutes no Alvo, xG, Dribles e Toques na Área',
+      subtitle: 'Gols, finalizações, precisão dos chutes e gols esperados (xG)',
       selectable: true,
     },
     {
       key: 'creativity',
-      label: '2. Criatividade (Creativity)',
+      label: '2. Passing',
       value: career.stats.creativity,
       subtitle: 'Passes decisivos, Assistências, xA, Acerto %, Progressivos e Enfiadas',
       selectable: true,
     },
     {
+      key: 'technical',
+      label: '3. Dribbling',
+      value: career.stats.technical,
+      subtitle: 'Dribles completos, conduções e ações no um contra um',
+    },
+    {
       key: 'defending',
-      label: '3. Defesa (Defending)',
+      label: '4. Defending',
       value: career.stats.defending,
       subtitle: 'Desarmes, Interceptações, Cortes, Duelos Aéreos e Bloqueios',
       selectable: true,
     },
     {
-      key: 'technical',
-      label: '4. Técnica',
-      value: career.stats.technical,
-      subtitle: 'Controle de bola, condução e precisão de execução',
+      key: 'stamina',
+      label: '5. Stamina',
+      value: career.stats.stamina,
+      subtitle: 'Consumo de energia, recuperação e rendimento físico no fim da partida',
     },
     {
       key: 'tactical',
-      label: '5. Tática',
+      label: '6. Intensity',
       value: career.stats.tactical,
-      subtitle: 'Posicionamento e leitura geral do jogo',
+      subtitle: 'Pressão, disputas e intensidade das ações sem bola',
     },
   ];
 
@@ -452,10 +458,10 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 className="text-xl font-bold text-white"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
-                5 Atributos do Jogador
+                6 Atributos do Jogador
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                Cinco pilares de desempenho para {getPositionLabel(career.position)}
+                Seis atributos de desempenho para {getPositionLabel(career.position)}
               </p>
             </div>
             <span className="text-xs font-mono tabular-nums text-slate-400">
@@ -468,8 +474,8 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
               <AttributePentagon stats={career.stats} highlightedKey={selectedPillar} />
             </div>
 
-            <div className="sm:col-span-6 space-y-2.5" data-testid="player-5-attributes">
-              {statRows.map((row) => {
+            <div className="sm:col-span-6 space-y-2.5" data-testid="player-6-attributes">
+              {[...statRows].sort((a, b) => Number(a.label.match(/^\d+/)?.[0] ?? 0) - Number(b.label.match(/^\d+/)?.[0] ?? 0)).map((row) => {
                 const isActive = row.key === selectedPillar;
                 const tier = getAttributeColorTier(row.value);
                 if (row.selectable) {
@@ -564,7 +570,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
           </div>
         </div>
 
-        {/* Active Pillar Factor Breakdown (1. Attacking, 2. Creativity, or 3. Defending) */}
+        {/* Active performance breakdown (Shooting, Passing or Defending) */}
         <div
           className="lg:col-span-6 bg-[#121A21] border border-amber-400/25 rounded-xl p-6 space-y-4"
           data-testid={
@@ -579,10 +585,10 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             <div>
               <div className="text-xs font-semibold text-amber-400">
                 {selectedPillar === 'attacking'
-                  ? '1. Ataque (Attacking) · 5 Fatores de Desempenho'
+                  ? '1. Shooting · Fatores de Desempenho'
                   : selectedPillar === 'creativity'
-                  ? '2. Criatividade (Creativity) · 6 Fatores de Desempenho'
-                  : '3. Defesa (Defending) · 5 Fatores de Desempenho'}
+                  ? '2. Passing · Fatores de Desempenho'
+                  : '4. Defending · Fatores de Desempenho'}
               </div>
               <h3
                 className="text-xl font-bold text-white mt-0.5"
@@ -611,7 +617,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  Ataque
+                  Shooting
                 </button>
                 <button
                   type="button"
@@ -622,7 +628,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  Criatividade
+                  Passing
                 </button>
                 <button
                   type="button"
@@ -633,7 +639,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  Defesa
+                  Defending
                 </button>
               </div>
 

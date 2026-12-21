@@ -2,7 +2,8 @@ import { getClubById, getDivisionName } from './clubs';
 import { getCurrentSquadPlayers } from './worldFootball';
 import { calculate2d6SuccessRate } from './matchMechanics';
 import { cryptoRandom, pickRandom, randInt, shuffleWithRng } from './rng';
-import { getSpecialSkillRollAdjustment } from './specialSkills';
+import { getMatchingSpecialSkillId } from './specialSkills';
+import { getLateMatchStaminaModifier } from './classicFootball';
 import { getControlledPlayerDistanceToBallMeters, getNearestOpponentDistanceFromPointMeters, getNearestOpponentDistanceMeters, getOpponentGoalDistanceMeters, getTeamTerritoryX } from './tacticalPositioning';
 import type {
   CareerLore,
@@ -1098,7 +1099,13 @@ function selectDiverseActions(
       const normalizedAttribute = clamp(career.stats[action.statKey], 0, 100) / 100;
       const attributeFit = 0.7 + Math.pow(normalizedAttribute, 1.7) * 0.95;
       let contextFit = 1;
-      if (signals.scoreState === 'TRAILING' && signals.isLate && ['finish', 'long-shot', 'dribble', 'through-pass'].includes(action.key)) contextFit *= 1.32;
+      // Give the player's learned PES-style specialties a visible opportunity
+      // to appear when a compatible and context-valid action exists.
+      if (getMatchingSpecialSkillId(career.specialSkills, action.key, {
+        opponentGoalDistanceMeters: signals.opponentGoalDistanceMeters,
+        lane: signals.lane,
+      })) contextFit *= 2.25;
+      if (signals.scoreState === 'TRAILING' && signals.isLate && ['finish', 'long-shot', 'dribble', 'through-pass', 'through-ball'].includes(action.key)) contextFit *= 1.32;
       if (signals.scoreState === 'LEADING' && signals.isLate && ['hold-up', 'clearance', 'block', 'intercept', 'switch-play'].includes(action.key)) contextFit *= 1.28;
       if (signals.energy < 35 && action.riskLevel === 'SEGURA') contextFit *= 1.22;
       if (signals.energy < 28 && action.riskLevel === 'OUSADA') contextFit *= 0.68;
@@ -1159,6 +1166,29 @@ function selectDiverseActions(
       !selected.some((chosen) => chosen.statKey === candidate.statKey)
     );
     removeSelected(chooseWeightedAction(unusedAttributes.length > 0 ? unusedAttributes : approachPool));
+  }
+
+  // If at least one currently eligible action matches a learned specialty,
+  // guarantee one such option in the menu. Keep the risk mix whenever the
+  // matching action shares a risk level with an existing option.
+  // Prefer fresh actions so specialties do not defeat the match engine's
+  // anti-repetition system. When at least one fresh action can use a learned
+  // specialty, guarantee it in the menu.
+  const compatibleSkillActions = eligibleCandidates.filter((action) => getMatchingSpecialSkillId(
+    career.specialSkills,
+    action.key,
+    { opponentGoalDistanceMeters: signals.opponentGoalDistanceMeters, lane: signals.lane },
+  ));
+  const selectedHasSkill = selected.some((action) => getMatchingSpecialSkillId(
+    career.specialSkills,
+    action.key,
+    { opponentGoalDistanceMeters: signals.opponentGoalDistanceMeters, lane: signals.lane },
+  ));
+  if (compatibleSkillActions.length > 0 && !selectedHasSkill) {
+    const chosenSkillAction = chooseWeightedAction(compatibleSkillActions);
+    const sameRiskIndex = selected.findIndex((action) => action.riskLevel === chosenSkillAction.riskLevel);
+    const replacementIndex = sameRiskIndex >= 0 ? sameRiskIndex : selected.length - 1;
+    selected[replacementIndex] = chosenSkillAction;
   }
 
   return selected;
@@ -1326,7 +1356,8 @@ function buildOption(
   rng: () => number,
   reservedLabels: Set<string>
 ): DecisionOption {
-  const statValue = career.stats[action.statKey];
+  const staminaAdjustment = getLateMatchStaminaModifier(career.stats.stamina, signals.minute);
+  const statValue = clamp(career.stats[action.statKey] + staminaAdjustment, 1, 100);
 
   // 2D6 checks now account for both the action's risk and the player's actual
   // attribute. Previously, requiredRoll depended almost entirely on risk, so a
@@ -1380,7 +1411,7 @@ function buildOption(
     ? signals.teamChemistry >= 82 ? -1 : signals.teamChemistry <= 28 ? 1 : 0
     : 0;
   const classicAdjustment = clamp(conditionAdjustment + chemistryAdjustment, -2, 2);
-  const specialSkillAdjustment = getSpecialSkillRollAdjustment(career.specialSkills, action.key, {
+  const matchingSpecialSkillId = getMatchingSpecialSkillId(career.specialSkills, action.key, {
     opponentGoalDistanceMeters: signals.opponentGoalDistanceMeters,
     lane: signals.lane,
   });
@@ -1389,11 +1420,19 @@ function buildOption(
   // produce a decisive reward, so it must respect the same risk band as any
   // other OUSADA action; the 2D6 roll, not a special-case modifier, decides it.
   const [minimumRoll, maximumRoll] = rollRangeByRisk[action.riskLevel];
-  const requiredRoll = clamp(
-    baseRollByRisk[action.riskLevel] + skillAdjustment + actionAdjustment + contextAdjustment + positionalAdjustment + spatialAdjustment + classicAdjustment + specialSkillAdjustment + liveVariance,
+  const requiredRollBeforeSpecialSkill = clamp(
+    baseRollByRisk[action.riskLevel] + skillAdjustment + actionAdjustment + contextAdjustment + positionalAdjustment + spatialAdjustment + classicAdjustment + liveVariance,
     minimumRoll,
     maximumRoll
   );
+  const requiredRoll = clamp(
+    baseRollByRisk[action.riskLevel] + skillAdjustment + actionAdjustment + contextAdjustment + positionalAdjustment + spatialAdjustment + classicAdjustment + (matchingSpecialSkillId ? -1 : 0) + liveVariance,
+    minimumRoll,
+    maximumRoll
+  );
+  // Keep the matching specialty on the option even when the target is already
+  // at the risk-band floor. The UI can then explain whether it changed the roll.
+  const specialSkillTargetReduction = Math.max(0, requiredRollBeforeSpecialSkill - requiredRoll);
   const targetValue = statValue + requiredRoll;
   const xpVariation = randInt(-2, 4, rng);
   const copy = getDynamicActionCopy(action, family, signals, rng, reservedLabels);
@@ -1424,6 +1463,7 @@ function buildOption(
     outcomeTag: action.outcomeTag,
     riskLevel: action.riskLevel,
     xpGain: Math.max(12, Math.round(action.xp * 0.55) + xpVariation),
+    ...(matchingSpecialSkillId ? { specialSkillId: matchingSpecialSkillId, specialSkillTargetReduction } : {}),
   };
 }
 
@@ -1552,6 +1592,7 @@ export function createProceduralDecisionRng(
     Math.round(match.ballY),
     Math.round(match.homePossession),
     Math.round(career.energy),
+    career.stats.stamina,
     career.position,
     career.archetype,
     career.stats.attacking,
@@ -1812,6 +1853,15 @@ export function buildProceduralCareerChapter(
   const paragraphs: string[] = [
     `${match.stageLabel ? `Na ${competitionContext}` : `Em partida ${competitionContext}`}, ${resultPhrase}.`,
   ];
+  if (match.competition === 'CONTINENTAL') {
+    paragraphs.push(
+      `A campanha na ${match.competitionName} tem peso próprio na temporada: cada resultado aproxima o ${ownClub.name} de uma conquista internacional e amplia a dimensão desta passagem de ${playerName} pelo clube.`,
+    );
+  } else if (match.competition === 'COPA') {
+    paragraphs.push(
+      `O mata-mata da ${match.competitionName} representa uma rota paralela de conquista, com cada fase aumentando a pressão por uma resposta decisiva.`,
+    );
+  }
 
   // Give goal-related decisions narrative priority: they are the match's key
   // turning points, while routine choices are grouped into a compact passage.
@@ -1826,7 +1876,7 @@ export function buildProceduralCareerChapter(
   const otherGoalDescriptions = goalEvents
     .filter((event) => !pivotalMinutes.has(event.minute))
     .map((event) => {
-      const scorer = goalScorer(event.text);
+      const scorer = event.scorerName?.trim() || goalScorer(event.text);
       const teamName = clubForGoalEvent(event);
       return scorer
         ? `aos ${event.minute} minutos, ${scorer} marcou para o ${teamName}`
@@ -1850,6 +1900,7 @@ export function buildProceduralCareerChapter(
     paragraphs.push(`${leadIn}: ${decisionSegments.join('; ')}.`);
   }
 
+  const performanceStartIndex = paragraphs.length;
   if (match.minutesPlayed > 0) {
     const minutesDescription = match.playerSubstituted
       ? `${playerName} esteve em campo por ${match.minutesPlayed} minutos, até deixar o gramado na substituição.`
@@ -1874,6 +1925,7 @@ export function buildProceduralCareerChapter(
   if (match.playerRedCard) {
     paragraphs.push(`A expulsão de ${playerName} encerrou sua participação antes do previsto e marcou o andamento da partida.`);
   }
+  const careerImpactStartIndex = paragraphs.length;
   if (match.penaltiesResult) {
     const penaltyWinner = getClubById(match.penaltiesResult.winnerId);
     paragraphs.push(`A classificação foi definida nos pênaltis: ${match.penaltiesResult.homeScore} a ${match.penaltiesResult.awayScore}, com avanço do ${penaltyWinner.name}.`);
@@ -1911,6 +1963,12 @@ export function buildProceduralCareerChapter(
     age: career.age,
     title: pickRandom(uniqueTitlePool.length > 0 ? uniqueTitlePool : titlePool, rng),
     body: paragraphs.join('\n\n'),
+    sections: [
+      { heading: match.competition === 'CONTINENTAL' ? 'A campanha continental' : match.competition === 'COPA' ? 'A campanha na copa' : 'A partida', body: paragraphs.slice(0, match.competition === 'LIGA' ? 1 : 2).join('\n\n') },
+      { heading: 'Momentos decisivos', body: paragraphs.slice(match.competition === 'LIGA' ? 1 : 2, performanceStartIndex).join('\n\n') },
+      { heading: 'Desempenho individual', body: paragraphs.slice(performanceStartIndex, careerImpactStartIndex).join('\n\n') },
+      { heading: 'Impacto na trajetória', body: paragraphs.slice(careerImpactStartIndex).join('\n\n') },
+    ].filter((section) => Boolean(section.body.trim())),
     source: 'TACTICAL',
   };
   const summary = buildLocalCareerArcSummary(career);

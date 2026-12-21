@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CLUBS, CONTINENTAL_RIVALS } from './clubs';
+import { CLUBS, CONTINENTAL_RIVALS, DERIVED_COMPETITIONS, getDerivedCompetitionsForLeague } from './clubs';
 import { getSportsDbSearchProfile, getStaticClubCrestUrl, hasDynamicClubCrestLookup } from './clubLogos';
 
 test('every playable club has a real badge source or a resolvable dynamic badge lookup', () => {
@@ -56,4 +56,14 @@ test('Barra-SC and Operário-PR use explicit crest URLs instead of badge-less Th
     getStaticClubCrestUrl('operario-pr'),
     'https://www.footylogos.com/dls/logo/operario-ferroviario.png'
   );
+});
+
+
+test('derived competition catalogue includes the requested domestic, continental and international cups', () => {
+  const names = new Set(DERIVED_COMPETITIONS.map((competition) => competition.name));
+  for (const name of ['Copa do Brasil', 'Copa do Mundo', 'UEFA Champions League', 'Copa Libertadores', 'Coupe de France', 'Copa del Rey', 'Coppa Italia', 'Mundial de Clubes', 'Supercopa do Brasil', 'UEFA Europa League', 'UEFA Conference League', 'UEFA Super Cup', 'UEFA Nations League', 'International Friendly Games']) {
+    assert.ok(names.has(name), `Missing competition ${name}`);
+  }
+  assert.ok(getDerivedCompetitionsForLeague('BRASILEIRAO_A').some((competition) => competition.id === 'SUPERCOPA_DO_BRASIL'));
+  assert.ok(getDerivedCompetitionsForLeague('LIGUE_1').some((competition) => competition.id === 'COUPE_DE_FRANCE'));
 });

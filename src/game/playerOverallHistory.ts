@@ -13,12 +13,21 @@ export interface PlayerOverallHistoryResult {
   missingSnapshotCount: number;
 }
 
-function hasPlayerStatsSnapshot(value: unknown): value is PlayerStats {
-  if (!value || typeof value !== 'object') return false;
-  const stats = value as Partial<PlayerStats>;
-  return (
-    ['attacking', 'creativity', 'defending', 'technical', 'tactical'] as const
-  ).every((key) => typeof stats[key] === 'number' && Number.isFinite(stats[key]));
+function normalizeHistoricalPlayerStats(value: unknown): PlayerStats | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const stats = value as Record<string, unknown>;
+  const read = (current: string, legacy: string): number | null => {
+    const candidate = stats[current] ?? stats[legacy];
+    return typeof candidate === 'number' && Number.isFinite(candidate) ? candidate : null;
+  };
+  const attacking = read('shooting', 'attacking');
+  const creativity = read('passing', 'creativity');
+  const defending = read('defending', 'defending');
+  const technical = read('dribbling', 'technical');
+  const tactical = read('intensity', 'tactical');
+  if ([attacking, creativity, defending, technical, tactical].some((entry) => entry === null)) return null;
+  const stamina = read('stamina', 'stamina') ?? 60;
+  return { attacking: attacking!, creativity: creativity!, defending: defending!, technical: technical!, tactical: tactical!, stamina };
 }
 
 /**
@@ -51,13 +60,14 @@ export function buildPlayerOverallHistory(
   const orderedRecords = [...completedSeasons.values()].sort(
     (a, b) => a.season - b.season
   );
-  const points: PlayerOverallHistoryPoint[] = orderedRecords.map((record) => ({
-    season: record.season,
-    seasonLabel: `T${record.season}`,
-    overall: hasPlayerStatsSnapshot(record.attributes)
-      ? getPlayerLevel(record.attributes, position)
-      : null,
-  }));
+  const points: PlayerOverallHistoryPoint[] = orderedRecords.map((record) => {
+    const attributes = normalizeHistoricalPlayerStats(record.attributes);
+    return {
+      season: record.season,
+      seasonLabel: `T${record.season}`,
+      overall: attributes ? getPlayerLevel(attributes, position) : null,
+    };
+  });
 
   points.push({
     season: currentSeason,

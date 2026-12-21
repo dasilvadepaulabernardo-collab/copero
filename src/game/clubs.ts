@@ -957,3 +957,37 @@ export function getDivisionName(leagueIdOrDiv: LeagueId | 1 | 2 | 3, division?: 
   if (leagueIdOrDiv === 1) return 'Elite Nacional';
   return leagueIdOrDiv === 2 ? 'Divisão de Acesso' : 'Divisão de Desenvolvimento';
 }
+
+/** Additional cup and international competition catalogue associated with the
+ * playable domestic leagues and national-team calendar. The career scheduler
+ * assigns the main continental tier from the player's final league position. */
+export interface DerivedCompetitionMeta {
+  id: string;
+  name: string;
+  region: 'BRASIL' | 'EUROPA' | 'MUNDIAL' | 'SELECOES';
+  leagueIds?: LeagueId[];
+}
+
+export const DERIVED_COMPETITIONS: DerivedCompetitionMeta[] = [
+  { id: 'COPA_DO_BRASIL', name: 'Copa do Brasil', region: 'BRASIL', leagueIds: ['BRASILEIRAO_A'] },
+  { id: 'SUPERCOPA_DO_BRASIL', name: 'Supercopa do Brasil', region: 'BRASIL', leagueIds: ['BRASILEIRAO_A'] },
+  { id: 'COPA_DO_MUNDO', name: 'Copa do Mundo', region: 'SELECOES' },
+  { id: 'UEFA_CHAMPIONS_LEAGUE', name: 'UEFA Champions League', region: 'EUROPA' },
+  { id: 'LIBERTADORES', name: 'Copa Libertadores', region: 'BRASIL', leagueIds: ['BRASILEIRAO_A'] },
+  { id: 'COPA_SUL_AMERICANA', name: 'Copa Sul-Americana', region: 'BRASIL', leagueIds: ['BRASILEIRAO_A'] },
+  { id: 'COUPE_DE_FRANCE', name: 'Coupe de France', region: 'EUROPA', leagueIds: ['LIGUE_1'] },
+  { id: 'COPA_DEL_REY', name: 'Copa del Rey', region: 'EUROPA', leagueIds: ['LALIGA'] },
+  { id: 'COPPA_ITALIA', name: 'Coppa Italia', region: 'EUROPA', leagueIds: ['SERIE_A'] },
+  { id: 'MUNDIAL_DE_CLUBES', name: 'Mundial de Clubes', region: 'MUNDIAL' },
+  { id: 'UEFA_EUROPA_LEAGUE', name: 'UEFA Europa League', region: 'EUROPA' },
+  { id: 'UEFA_CONFERENCE_LEAGUE', name: 'UEFA Conference League', region: 'EUROPA' },
+  { id: 'UEFA_SUPER_CUP', name: 'UEFA Super Cup', region: 'EUROPA' },
+  { id: 'UEFA_NATIONS_LEAGUE', name: 'UEFA Nations League', region: 'SELECOES' },
+  { id: 'INTERNATIONAL_FRIENDLIES', name: 'International Friendly Games', region: 'SELECOES' },
+];
+
+export function getDerivedCompetitionsForLeague(leagueId: LeagueId): DerivedCompetitionMeta[] {
+  return DERIVED_COMPETITIONS.filter((competition) =>
+    !competition.leagueIds || competition.leagueIds.includes(leagueId)
+  );
+}

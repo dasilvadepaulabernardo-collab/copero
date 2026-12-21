@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceMatchMinute, createInitialCareer, createMatchSession, getNextPlayableFixture } from './engine';
+import { advanceMatchMinute, createInitialCareer, createMatchSession, getNextPlayableFixture, simulateRemainderOfMatch } from './engine';
 import { buildLocalCareerArcSummary, buildProceduralCareerChapter, buildProceduralDecisionMoment } from './proceduralMatchEngine';
 import { getControlledPlayerDistanceToBallMeters, getNearestOpponentDistanceMeters, getOpponentGoalDistanceMeters, getTacticalFormationPositions, getTacticalPlayerPosition, getTeamAttackingDirection, getTeamAttackingThirdX, getTeamTerritoryX } from './tacticalPositioning';
 
@@ -177,6 +177,34 @@ test('when the tactical player is the carrier, the menu uses on-ball actions and
   assert.ok(playerControlledDecision!.options.every((option) => !['attack-space', 'offer-support', 'create-lane'].includes(option.actionKey ?? '')));
 });
 
+test('a learned special skill is surfaced in the decision menu when a compatible action is available', () => {
+  const { career, match } = setup('ATA');
+  const skilledCareer = { ...career, specialSkills: ['DRIBBLING'] as ['DRIBBLING'] };
+  let ballX = getTeamAttackingThirdX(match.playerIsHome, 40);
+  let ballY = 50;
+  for (let iteration = 0; iteration < 8; iteration += 1) {
+    const point = getTacticalPlayerPosition('ATA', match.playerIsHome, ballX, ballY, 40);
+    ballX = point.x;
+    ballY = point.y;
+  }
+  const state = {
+    ...match,
+    minute: 40,
+    ballX,
+    ballY,
+    homePossession: match.playerIsHome ? 62 : 38,
+  };
+  let decision: ReturnType<typeof buildProceduralDecisionMoment> | undefined;
+  for (let seed = 1; seed <= 500 && !decision; seed += 1) {
+    const candidate = buildProceduralDecisionMoment(40, skilledCareer, state, makeSeededRng(seed));
+    if (candidate.options.some((option) => option.specialSkillId === 'DRIBBLING')) decision = candidate;
+  }
+  assert.ok(decision, 'at least one compatible dribble choice should appear when the player owns Drible');
+  assert.ok(decision!.options.some((option) =>
+    option.specialSkillId === 'DRIBBLING' && ['dribble', 'carry', 'solo-sprint', 'dribble-keeper'].includes(option.actionKey ?? '')
+  ));
+});
+
 test('local career story condenses season totals into a biography instead of a fixture ledger', () => {
   const { career } = setup('ATA');
   const storyCareer = {
@@ -273,11 +301,11 @@ test('higher attributes improve odds and attacking checks are no longer locked t
   };
   const midCareer = {
     ...career,
-    stats: { attacking: 60, creativity: 60, defending: 60, technical: 60, tactical: 60 },
+    stats: { attacking: 60, creativity: 60, defending: 60, technical: 60, tactical: 60, stamina: 60 },
   };
   const strongCareer = {
     ...career,
-    stats: { attacking: 80, creativity: 80, defending: 80, technical: 80, tactical: 80 },
+    stats: { attacking: 80, creativity: 80, defending: 80, technical: 80, tactical: 80, stamina: 60 },
   };
 
   let compared = false;
@@ -426,7 +454,7 @@ test('keeps meaningful probability bands for a player around attribute 71', () =
   const { career, match } = setup('ATA');
   const midLevelCareer = {
     ...career,
-    stats: { attacking: 71, creativity: 71, defending: 71, technical: 71, tactical: 71 },
+    stats: { attacking: 71, creativity: 71, defending: 71, technical: 71, tactical: 71, stamina: 60 },
   };
   const menu = buildProceduralDecisionMoment(51, midLevelCareer, {
     ...match,
@@ -1268,7 +1296,7 @@ test('wide-attack situations only appear when the ball is actually on a flank', 
 
   for (let seed = 1; seed <= 240; seed += 1) {
     const decision = buildProceduralDecisionMoment(28, career, centralLaneMatch, makeSeededRng(seed));
-    assert.ok(!wideLabels.has(decision.scenarioLabel),
+    assert.ok(!wideLabels.has(decision.scenarioLabel ?? ''),
       `a wide-attack label must not be used with a central ball lane (seed ${seed})`);
   }
 });
@@ -1288,7 +1316,7 @@ test('a transition menu does not offer dribbling and carrying as two versions of
 
   for (let seed = 1; seed <= 360; seed += 1) {
     const decision = buildProceduralDecisionMoment(40, career, defensiveTransition, makeSeededRng(seed));
-    if (!transitionLabels.has(decision.scenarioLabel)) continue;
+    if (!transitionLabels.has(decision.scenarioLabel ?? '')) continue;
     sawTransition = true;
     const actionKeys = new Set(decision.options.map((option) => option.actionKey));
     assert.ok(!(actionKeys.has('dribble') && actionKeys.has('carry')),
@@ -1363,4 +1391,46 @@ test('the nearest opponent distance uses the same mirrored tactical geometry for
   assert.ok(Number.isFinite(awayDistance) && awayDistance > 0);
   assert.ok(Math.abs(homeDistance - awayDistance) < 0.01,
     'mirrored ball states should produce the same opponent pressure estimate');
+});
+
+
+test('career chapters give continental matches their own section', () => {
+  const { career, match } = setup('ATA');
+  const finalMatch = simulateRemainderOfMatch({
+    ...match,
+    competition: 'CONTINENTAL',
+    competitionName: 'UEFA Conference League',
+    stageLabel: 'Semifinal',
+  }, career, makeSeededRng(951));
+  const initialLore = {
+    origin: 'Brasília, Brasil', personality: 'Criativo', ambition: 'Crescer no futebol',
+    summary: 'Início da trajetória.', chapters: [], openThreads: [], lastUpdatedMatch: 0, generatedByAI: false,
+  };
+  const lore = buildProceduralCareerChapter(career, finalMatch, initialLore);
+  const chapter = lore.chapters.at(-1)!;
+  assert.equal(chapter.sections?.[0]?.heading, 'A campanha continental');
+  assert.match(chapter.sections?.[0]?.body ?? '', /UEFA Conference League/);
+  assert.ok(chapter.sections && chapter.sections.length >= 3);
+});
+
+
+test('career chapter sections never repeat the same paragraph between match overview and key moments', () => {
+  const { career, match } = setup('ATA');
+  const finalMatch = {
+    ...match, minute: 90, homeGoals: 0, awayGoals: 2, playerRating: 7.2, minutesPlayed: 90,
+    events: [
+      ...match.events,
+      { id: 'goal-nice-24', minute: 24, type: 'GOAL' as const, team: 'AWAY' as const, text: 'Guilherme Costa marcou para o Nice.', scorerName: 'Guilherme Costa' },
+      { id: 'goal-nice-30', minute: 30, type: 'GOAL' as const, team: 'AWAY' as const, text: 'Matheus Carvalho marcou para o Nice.', scorerName: 'Matheus Carvalho' },
+    ],
+    tacticalLog: [],
+  };
+  const lore = { origin: '', personality: '', ambition: '', summary: '', chapters: [], openThreads: [], lastUpdatedMatch: 0, generatedByAI: false };
+  const updated = buildProceduralCareerChapter({ ...career, careerMatches: 3, season: 4, age: 20 }, finalMatch, lore, undefined, makeSeededRng(42));
+  const chapter = updated.chapters.at(-1)!;
+  const overview = chapter.sections?.[0]?.body ?? '';
+  const moments = chapter.sections?.find((section) => section.heading === 'Momentos decisivos')?.body ?? '';
+  assert.doesNotMatch(overview, /Guilherme Costa marcou/);
+  assert.match(moments, /Guilherme Costa marcou/);
+  assert.equal(chapter.sections?.filter((section) => section.body.includes('Guilherme Costa marcou')).length, 1);
 });

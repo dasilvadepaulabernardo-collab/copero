@@ -31,11 +31,12 @@ export interface TrainingFocusDefinition {
 }
 
 const A = {
-  attacking: 'Ataque',
-  creativity: 'Criatividade',
-  defending: 'Defesa',
-  technical: 'Técnica',
-  tactical: 'Tática',
+  attacking: 'Shooting',
+  creativity: 'Passing',
+  defending: 'Defending',
+  technical: 'Dribbling',
+  tactical: 'Intensity',
+  stamina: 'Stamina',
 } as const;
 
 function defineRole(
@@ -87,11 +88,11 @@ export const TRAINING_FOCI: TrainingFocusDefinition[] = [
   defineRole('ZAG_DEFESA', 'Defesa', 'ZAG', 'ZAGUEIRO',
     'Mantenha a linha defensiva organizada e proteja a zona central da área.',
     'Ganhar ações defensivas, cortar cruzamentos e impedir finalizações perigosas.',
-    'Cortes · bloqueios · duelos aéreos · desarmes e interceptações', 'defending', 'tactical', 4),
+    'Cortes · bloqueios · duelos aéreos · desarmes e interceptações', 'defending', 'stamina', 4),
   defineRole('ZAG_MARCADOR', 'Marcador', 'ZAG', 'ZAGUEIRO',
     'Acompanhe o atacante de perto e seja forte nos duelos individuais.',
     'Vencer disputas, antecipar movimentos e impedir que o adversário gire ou progrida.',
-    'Desarmes ganhos · duelos vencidos · interceptações · decisões defensivas', 'defending', 'technical', 5),
+    'Desarmes ganhos · duelos vencidos · interceptações · decisões defensivas', 'defending', 'stamina', 5),
   defineRole('ZAG_SAI_JOGANDO', 'Sai jogando', 'ZAG', 'ZAGUEIRO',
     'Ajude a iniciar as jogadas com passes limpos e condução responsável.',
     'Quebrar a primeira linha de pressão sem perder a posse.',
@@ -99,7 +100,7 @@ export const TRAINING_FOCI: TrainingFocusDefinition[] = [
   defineRole('ZAG_ABERTO', 'Zagueiro Aberto', 'ZAG', 'ZAGUEIRO',
     'Defenda os espaços laterais e ofereça apoio quando a equipe construir por fora.',
     'Proteger o corredor, vencer duelos e ajudar a equipe a progredir pelos lados.',
-    'Desarmes · interceptações · dribles · passes progressivos · cruzamentos', 'defending', 'technical', 5),
+    'Desarmes · interceptações · dribles · passes progressivos · cruzamentos', 'defending', 'stamina', 5),
 
   // DEFENSIVE MIDFIELDERS
   defineRole('VOL_CONTENCAO', 'Contenção', 'VOL', 'VOLANTE',
@@ -109,7 +110,7 @@ export const TRAINING_FOCI: TrainingFocusDefinition[] = [
   defineRole('VOL_ZAGA', 'Zaga', 'VOL', 'VOLANTE',
     'Reforce a linha defensiva quando necessário e proteja a área em situações de pressão.',
     'Cobrir os zagueiros, afastar o perigo e vencer disputas próximas à área.',
-    'Cortes · duelos aéreos · bloqueios · interceptações · desarmes', 'defending', 'tactical', 5),
+    'Cortes · duelos aéreos · bloqueios · interceptações · desarmes', 'defending', 'stamina', 5),
   defineRole('VOL_ARMADOR_RECUADO', 'Armador recuado', 'VOL', 'VOLANTE',
     'Organize a saída de trás e dite o ritmo com passes que encontrem os setores avançados.',
     'Distribuir com precisão, superar linhas e criar progressão desde a base da jogada.',
@@ -127,7 +128,7 @@ export const TRAINING_FOCI: TrainingFocusDefinition[] = [
   defineRole('MEI_PELAS_PONTAS', 'Meia pelas pontas', 'MEI', 'MEIA OFENSIVO',
     'Explore os espaços laterais para receber, combinar e servir a área.',
     'Progredir pelos lados, superar a marcação e criar perigo com passes e cruzamentos.',
-    'Dribles completos · cruzamentos · passes decisivos · progressão', 'technical', 'creativity', 5),
+    'Dribles completos · cruzamentos · passes decisivos · progressão', 'technical', 'stamina', 5),
   defineRole('MEI_ATACANTE_SOMBRA', 'Atacante sombra', 'MEI', 'MEIA OFENSIVO',
     'Ataque os espaços próximos ao centroavante e entre na área no momento certo.',
     'Chegar de surpresa à área, finalizar e aproveitar as segundas bolas.',
@@ -160,7 +161,7 @@ export const TRAINING_FOCI: TrainingFocusDefinition[] = [
 const LEGACY_TRAINING_FOCI: TrainingFocusDefinition[] = [
   { id: 'FINISHER', name: 'Finalizador', role: 'Ataque', description: 'Foco legado de finalização.', matchObjective: 'Gerar xG, acertar o alvo e transformar chances em gols.', trackedMetrics: 'Gols · xG · finalizações no alvo · toques na área', primaryAttribute: 'attacking', secondaryAttribute: 'technical', primaryLabel: A.attacking, secondaryLabel: A.technical },
   { id: 'PLAYMAKER', name: 'Armador', role: 'Criação', description: 'Foco legado de criação.', matchObjective: 'Criar chances com passes decisivos, progressivos e assistências.', trackedMetrics: 'Assistências · xA · passes decisivos · passes progressivos', primaryAttribute: 'creativity', secondaryAttribute: 'tactical', primaryLabel: A.creativity, secondaryLabel: A.tactical },
-  { id: 'DRIBBLER', name: 'Condutor', role: 'Técnica', description: 'Foco legado de condução.', matchObjective: 'Completar dribles e avançar com a bola sob pressão.', trackedMetrics: 'Dribles completos · tentativas · toques na área · decisões técnicas', primaryAttribute: 'technical', secondaryAttribute: 'creativity', primaryLabel: A.technical, secondaryLabel: A.creativity },
+  { id: 'DRIBBLER', name: 'Condutor', role: 'Dribbling', description: 'Foco legado de condução.', matchObjective: 'Completar dribles e avançar com a bola sob pressão.', trackedMetrics: 'Dribles completos · tentativas · toques na área · decisões técnicas', primaryAttribute: 'technical', secondaryAttribute: 'creativity', primaryLabel: A.technical, secondaryLabel: A.creativity },
   { id: 'BALL_WINNER', name: 'Recuperador', role: 'Defesa', description: 'Foco legado de recuperação.', matchObjective: 'Somar desarmes, interceptações, duelos e recuperações.', trackedMetrics: 'Desarmes · interceptações · cortes · duelos · bloqueios e recuperações', primaryAttribute: 'defending', secondaryAttribute: 'tactical', primaryLabel: A.defending, secondaryLabel: A.tactical },
   { id: 'TACTICIAN', name: 'Organizador', role: 'Leitura de jogo', description: 'Foco legado de leitura de jogo.', matchObjective: 'Tomar boas decisões e manter a equipe conectada em campo.', trackedMetrics: 'Decisões táticas · precisão de passe · passes progressivos · nota', primaryAttribute: 'tactical', secondaryAttribute: 'creativity', primaryLabel: A.tactical, secondaryLabel: A.creativity },
   { id: 'SHOT_STOPPER', name: 'Guardião', role: 'Goleiro', description: 'Foco legado de defesa de finalizações.', matchObjective: 'Defender finalizações, controlar a área e evitar gols esperados.', trackedMetrics: 'Defesas · xGOT evitado · bolas aéreas · nota', primaryAttribute: 'defending', secondaryAttribute: 'tactical', primaryLabel: A.defending, secondaryLabel: A.tactical },
@@ -603,6 +604,7 @@ export function applyTrainingMatch(
     averageScore,
     grade,
     completed,
+    specialSkillPointsEarned: completed ? 1 : 0,
     rewards,
   };
   const completionsByFocus = { ...current.completionsByFocus };

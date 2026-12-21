@@ -64,11 +64,12 @@ const POSITION_LABELS: Record<Position, string> = {
 
 
 const ATTRIBUTE_LABELS: Record<keyof PlayerStats, string> = {
-  attacking: 'Ataque',
-  creativity: 'Criatividade',
-  defending: 'Defesa',
-  technical: 'Técnica',
-  tactical: 'Tática',
+  attacking: 'Shooting',
+  creativity: 'Passing',
+  defending: 'Defending',
+  technical: 'Dribbling',
+  tactical: 'Intensity',
+  stamina: 'Stamina',
 };
 
 function formatReward(amount: number): string {
@@ -109,10 +110,14 @@ export const TrainingTab: React.FC<TrainingTabProps> = ({ career, onStartFocus }
               Escolha uma função tática compatível com sua posição. Cada ciclo equivale a três partidas oficiais, e o desempenho nessas partidas determina quais atributos evoluem.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-2 min-w-[190px]">
+          <div className="grid grid-cols-3 gap-2 w-full md:min-w-[270px] md:w-auto">
             <div className="rounded-lg border border-white/8 bg-black/15 px-3 py-2.5">
               <div className="text-[10px] uppercase tracking-wider text-slate-500">Ciclos concluídos</div>
               <div className="mt-1 text-2xl font-bold font-mono tabular-nums text-white">{training.completedCycles}</div>
+            </div>
+            <div className="rounded-lg border border-[#D6BD83]/20 bg-[#D6BD83]/[0.06] px-3 py-2.5">
+              <div className="text-[10px] uppercase tracking-wider text-[#D6BD83]">Pontos especiais</div>
+              <div className="mt-1 text-2xl font-bold font-mono tabular-nums text-[#E8D7AA]">{career.specialSkillPoints ?? 0}</div>
             </div>
             <div className="rounded-lg border border-white/8 bg-black/15 px-3 py-2.5">
               <div className="text-[10px] uppercase tracking-wider text-slate-500">Partidas por ciclo</div>
@@ -212,6 +217,19 @@ export const TrainingTab: React.FC<TrainingTabProps> = ({ career, onStartFocus }
               <span className="text-xs text-amber-200">Nenhum atributo recebido desta vez.</span>
             )}
           </div>
+          {training.lastResult.completed ? (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#D6BD83]/25 bg-[#D6BD83]/[0.08] px-3 py-2.5" data-testid="training-special-skill-point-award">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#E8D7AA]">
+                <Sparkles className="h-4 w-4" />
+                +{training.lastResult.specialSkillPointsEarned ?? 1} ponto de especialidade recebido
+              </div>
+              <span className="text-xs text-slate-300">Saldo atual: <strong className="text-white">{career.specialSkillPoints ?? 0}</strong></span>
+            </div>
+          ) : (
+            <div className="mt-4 rounded-lg border border-amber-400/20 bg-amber-400/[0.05] px-3 py-2.5 text-xs text-amber-100" data-testid="training-special-skill-point-not-awarded">
+              Ciclo não aprovado: média abaixo de 60. Nenhum ponto de especialidade foi concedido.
+            </div>
+          )}
         </section>
       )}
 
