@@ -54,6 +54,8 @@ const FOOTBALL_DATA_TEAM_IDS: Record<string, number> = {
  * Operário crest uses the site's direct high-resolution crest endpoint.
  */
 const STATIC_CLUB_CREST_URLS: Record<string, string> = {
+  // Official Premier League crest asset for Nottingham Forest (club ID 17).
+  'nottingham-forest': 'https://resources.premierleague.com/premierleague25/badges-alt/17.svg',
   'barra-sc': 'https://www.footylogos.com/dls/logo/barra.png',
   'operario-pr': 'https://www.footylogos.com/dls/logo/operario-ferroviario.png',
 };

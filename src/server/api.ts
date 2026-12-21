@@ -1,6 +1,7 @@
+import { getKnownPlayerPortraitUrl } from '../game/knownPlayerPortraits';
 import dotenv from 'dotenv';
 import express from 'express';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 
 // Load server secrets in both Express and Vite middleware runtimes.
 dotenv.config({ path: '.env.local' });
@@ -140,15 +141,6 @@ export function createApiRouter(runtime = 'express'): ReturnType<typeof express.
   const normalizePlayerName = (value: string) => value
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLocaleLowerCase('en-US').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-
-  // Exact verified images for Sunderland players whose generic provider lookup returned no result.
-  // Wikimedia Commons files are used because each file page identifies the depicted player.
-  const CURATED_PLAYER_PORTRAITS: Readonly<Record<string, string>> = {
-    'dan ballard': 'https://upload.wikimedia.org/wikipedia/commons/4/40/Daniel_Ballard_Leeds_v_Sunderland_30_July_2026-141_%28cropped%29.jpg',
-    'archie lightfoot': 'https://upload.wikimedia.org/wikipedia/commons/c/cb/Archie_Lightfoot_Leeds_v_Sunderland_30_July_2026-016.jpg',
-    'jenson jones': 'https://upload.wikimedia.org/wikipedia/commons/5/58/Jenson_Jones_Leeds_v_Sunderland_30_July_2026-191.jpg',
-  };
-
   const safePortraitUrl = (value: unknown): string | null => {
     if (typeof value !== 'string' || !value.trim()) return null;
     try {
@@ -197,20 +189,23 @@ export function createApiRouter(runtime = 'express'): ReturnType<typeof express.
       return;
     }
     const key = normalizePlayerName(name);
-    const curatedPortraitUrl = safePortraitUrl(CURATED_PLAYER_PORTRAITS[key]);
-    if (curatedPortraitUrl) {
-      // Prefer this exact player-specific result over ambiguous generic searches or stale negative cache entries.
-      portraitCache.set(key, { url: curatedPortraitUrl, expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000 });
-      res.setHeader('Cache-Control', 'public, max-age=86400');
-      res.json({ imageUrl: curatedPortraitUrl, cached: false });
-      return;
-    }
     const forceRefresh = req.query.refresh === '1';
     const excludedImageUrl = safePortraitUrl(req.query.exclude);
     const usablePortraitUrl = (value: unknown): string | null => {
       const candidate = safePortraitUrl(value);
       return candidate && candidate !== excludedImageUrl ? candidate : null;
     };
+
+    // Prefer a curated exact-player source over a name-only search. This avoids
+    // a homonym being selected by a broad provider query.
+    const curatedPortrait = usablePortraitUrl(getKnownPlayerPortraitUrl(name));
+    if (curatedPortrait) {
+      portraitCache.set(key, { url: curatedPortrait, expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000 });
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.json({ imageUrl: curatedPortrait, cached: true, source: 'curated-exact-player' });
+      return;
+    }
+
     const cached = portraitCache.get(key);
     if (!forceRefresh && cached && cached.expiresAt > Date.now()) {
       res.setHeader('Cache-Control', cached.url ? 'public, max-age=86400' : 'no-store, max-age=0');
@@ -571,6 +566,7 @@ export function createApiRouter(runtime = 'express'): ReturnType<typeof express.
           maxOutputTokens: 900,
           responseMimeType: 'application/json',
           responseSchema: careerLoreOriginSchema,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },	
         },
       }), 'origem da carreira');
       const generated = parseModelJson(response.text);

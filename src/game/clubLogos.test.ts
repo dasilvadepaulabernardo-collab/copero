@@ -67,3 +67,11 @@ test('derived competition catalogue includes the requested domestic, continental
   assert.ok(getDerivedCompetitionsForLeague('BRASILEIRAO_A').some((competition) => competition.id === 'SUPERCOPA_DO_BRASIL'));
   assert.ok(getDerivedCompetitionsForLeague('LIGUE_1').some((competition) => competition.id === 'COUPE_DE_FRANCE'));
 });
+
+
+test('Nottingham Forest uses the explicit official Premier League crest asset', () => {
+  assert.equal(
+    getStaticClubCrestUrl('nottingham-forest'),
+    'https://resources.premierleague.com/premierleague25/badges-alt/17.svg'
+  );
+});
