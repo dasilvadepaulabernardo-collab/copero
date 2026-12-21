@@ -6,7 +6,7 @@ import process from 'node:process';
 import { PLAYER_PORTRAIT_ASSETS } from './playerPortraitAssets';
 
 test('every registered real-world player has a local PNG portrait asset', () => {
-  assert.equal(Object.keys(PLAYER_PORTRAIT_ASSETS).length, 302);
+  assert.equal(Object.keys(PLAYER_PORTRAIT_ASSETS).length, 809);
   for (const [name, publicPath] of Object.entries(PLAYER_PORTRAIT_ASSETS)) {
     const filePath = resolve(process.cwd(), 'public', publicPath.replace(/^\//, ''));
     assert.ok(existsSync(filePath), `${name} is missing ${publicPath}`);

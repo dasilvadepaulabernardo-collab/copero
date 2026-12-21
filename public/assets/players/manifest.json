@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "PNG de avatar provisório por jogador do cadastro real. O script de download substitui pelos retratos reais encontrados.",
-  "playerCount": 302,
+  "playerCount": 809,
   "players": [
     {
       "id": "haaland",
@@ -2678,8 +2678,4064 @@
       "asset": "/assets/players/mauricio-morelli-botafogo-sp.png",
       "imageStatus": "real",
       "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Guarani_0x2_Botafogo-SP_-_Campeonato_Paulista_-_07-02-2026_02_-_Morelli.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "pl-arsenal-kepa-arrizabalaga",
+      "name": "Kepa Arrizabalaga",
+      "clubId": "arsenal",
+      "position": "GOL",
+      "asset": "/assets/players/kepa-arrizabalaga-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-illan-meslier",
+      "name": "Illan Meslier",
+      "clubId": "arsenal",
+      "position": "GOL",
+      "asset": "/assets/players/illan-meslier-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-jack-porter",
+      "name": "Jack Porter",
+      "clubId": "arsenal",
+      "position": "GOL",
+      "asset": "/assets/players/jack-porter-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-cristhian-mosquera",
+      "name": "Cristhian Mosquera",
+      "clubId": "arsenal",
+      "position": "ZAG",
+      "asset": "/assets/players/cristhian-mosquera-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-ezri-konsa",
+      "name": "Ezri Konsa",
+      "clubId": "arsenal",
+      "position": "ZAG",
+      "asset": "/assets/players/ezri-konsa-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-myles-lewis-skelly",
+      "name": "Myles Lewis-Skelly",
+      "clubId": "arsenal",
+      "position": "ZAG",
+      "asset": "/assets/players/myles-lewis-skelly-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-marcell-washington",
+      "name": "Marcell Washington",
+      "clubId": "arsenal",
+      "position": "ZAG",
+      "asset": "/assets/players/marcell-washington-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-marli-salmon",
+      "name": "Marli Salmon",
+      "clubId": "arsenal",
+      "position": "ZAG",
+      "asset": "/assets/players/marli-salmon-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-josh-ogunnaike",
+      "name": "Josh Ogunnaike",
+      "clubId": "arsenal",
+      "position": "ZAG",
+      "asset": "/assets/players/josh-ogunnaike-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-bruno-guimaraes",
+      "name": "Bruno Guimarães",
+      "clubId": "arsenal",
+      "position": "VOL",
+      "asset": "/assets/players/bruno-guimaraes-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-mikel-merino",
+      "name": "Mikel Merino",
+      "clubId": "arsenal",
+      "position": "MEI",
+      "asset": "/assets/players/mikel-merino-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-ife-ibrahim",
+      "name": "Ife Ibrahim",
+      "clubId": "arsenal",
+      "position": "MEI",
+      "asset": "/assets/players/ife-ibrahim-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-theo-julienne",
+      "name": "Theo Julienne",
+      "clubId": "arsenal",
+      "position": "MEI",
+      "asset": "/assets/players/theo-julienne-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-maalik-hashi",
+      "name": "Maalik Hashi",
+      "clubId": "arsenal",
+      "position": "MEI",
+      "asset": "/assets/players/maalik-hashi-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-christos-tzolis",
+      "name": "Christos Tzolis",
+      "clubId": "arsenal",
+      "position": "ATA",
+      "asset": "/assets/players/christos-tzolis-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-noni-madueke",
+      "name": "Noni Madueke",
+      "clubId": "arsenal",
+      "position": "ATA",
+      "asset": "/assets/players/noni-madueke-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-andre-harriman-annous",
+      "name": "Andre Harriman-Annous",
+      "clubId": "arsenal",
+      "position": "ATA",
+      "asset": "/assets/players/andre-harriman-annous-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-ceadach-o-neill",
+      "name": "Ceadach O’Neill",
+      "clubId": "arsenal",
+      "position": "ATA",
+      "asset": "/assets/players/ceadach-o-neill-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-arsenal-max-dowman",
+      "name": "Max Dowman",
+      "clubId": "arsenal",
+      "position": "ATA",
+      "asset": "/assets/players/max-dowman-arsenal.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-marco-bizot",
+      "name": "Marco Bizot",
+      "clubId": "aston-villa",
+      "position": "GOL",
+      "asset": "/assets/players/marco-bizot-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-james-wright",
+      "name": "James Wright",
+      "clubId": "aston-villa",
+      "position": "GOL",
+      "asset": "/assets/players/james-wright-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-owen-asemota",
+      "name": "Owen Asemota",
+      "clubId": "aston-villa",
+      "position": "GOL",
+      "asset": "/assets/players/owen-asemota-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-taylor-harwood-bellis",
+      "name": "Taylor Harwood-Bellis",
+      "clubId": "aston-villa",
+      "position": "ZAG",
+      "asset": "/assets/players/taylor-harwood-bellis-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-matteo-ruggeri",
+      "name": "Matteo Ruggeri",
+      "clubId": "aston-villa",
+      "position": "ZAG",
+      "asset": "/assets/players/matteo-ruggeri-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-ian-maatsen",
+      "name": "Ian Maatsen",
+      "clubId": "aston-villa",
+      "position": "ZAG",
+      "asset": "/assets/players/ian-maatsen-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-aaron-wan-bissaka",
+      "name": "Aaron Wan-Bissaka",
+      "clubId": "aston-villa",
+      "position": "ZAG",
+      "asset": "/assets/players/aaron-wan-bissaka-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-modou-keba-cisse",
+      "name": "Modou Keba Cissé",
+      "clubId": "aston-villa",
+      "position": "ZAG",
+      "asset": "/assets/players/modou-keba-cisse-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-amadou-onana",
+      "name": "Amadou Onana",
+      "clubId": "aston-villa",
+      "position": "VOL",
+      "asset": "/assets/players/amadou-onana-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-lamare-bogarde",
+      "name": "Lamare Bogarde",
+      "clubId": "aston-villa",
+      "position": "VOL",
+      "asset": "/assets/players/lamare-bogarde-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-emiliano-buendia",
+      "name": "Emiliano Buendía",
+      "clubId": "aston-villa",
+      "position": "MEI",
+      "asset": "/assets/players/emiliano-buendia-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-johan-manzambi",
+      "name": "Johan Manzambi",
+      "clubId": "aston-villa",
+      "position": "MEI",
+      "asset": "/assets/players/johan-manzambi-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-george-hemmings",
+      "name": "George Hemmings",
+      "clubId": "aston-villa",
+      "position": "MEI",
+      "asset": "/assets/players/george-hemmings-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-ibrahim-mbaye",
+      "name": "Ibrahim Mbaye",
+      "clubId": "aston-villa",
+      "position": "ATA",
+      "asset": "/assets/players/ibrahim-mbaye-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-brian-madjo",
+      "name": "Brian Madjo",
+      "clubId": "aston-villa",
+      "position": "ATA",
+      "asset": "/assets/players/brian-madjo-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-aston-villa-alysson",
+      "name": "Alysson",
+      "clubId": "aston-villa",
+      "position": "ATA",
+      "asset": "/assets/players/alysson-aston-villa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-djordje-petrovic",
+      "name": "Djordje Petrović",
+      "clubId": "bournemouth",
+      "position": "GOL",
+      "asset": "/assets/players/djordje-petrovic-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-fraser-forster",
+      "name": "Fraser Forster",
+      "clubId": "bournemouth",
+      "position": "GOL",
+      "asset": "/assets/players/fraser-forster-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-michele-di-gregorio",
+      "name": "Michele Di Gregorio",
+      "clubId": "bournemouth",
+      "position": "GOL",
+      "asset": "/assets/players/michele-di-gregorio-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-mack-allan",
+      "name": "Mack Allan",
+      "clubId": "bournemouth",
+      "position": "GOL",
+      "asset": "/assets/players/mack-allan-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-julian-araujo",
+      "name": "Julián Araujo",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/julian-araujo-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-adrien-truffert",
+      "name": "Adrien Truffert",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/adrien-truffert-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-james-hill",
+      "name": "James Hill",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/james-hill-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-julio-soler",
+      "name": "Julio Soler",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/julio-soler-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-antonio-silva",
+      "name": "António Silva",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/antonio-silva-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-adam-smith",
+      "name": "Adam Smith",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/adam-smith-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-bafode-diakite",
+      "name": "Bafodé Diakité",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/bafode-diakite-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-max-aarons",
+      "name": "Max Aarons",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/max-aarons-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-veljko-milosavljevic",
+      "name": "Veljko Milosavljević",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/veljko-milosavljevic-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-harold-william",
+      "name": "Harold William",
+      "clubId": "bournemouth",
+      "position": "ZAG",
+      "asset": "/assets/players/harold-william-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-lewis-cook",
+      "name": "Lewis Cook",
+      "clubId": "bournemouth",
+      "position": "VOL",
+      "asset": "/assets/players/lewis-cook-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-tyler-adams",
+      "name": "Tyler Adams",
+      "clubId": "bournemouth",
+      "position": "VOL",
+      "asset": "/assets/players/tyler-adams-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-ryan-christie",
+      "name": "Ryan Christie",
+      "clubId": "bournemouth",
+      "position": "VOL",
+      "asset": "/assets/players/ryan-christie-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-david-brooks",
+      "name": "David Brooks",
+      "clubId": "bournemouth",
+      "position": "MEI",
+      "asset": "/assets/players/david-brooks-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-alex-scott",
+      "name": "Alex Scott",
+      "clubId": "bournemouth",
+      "position": "MEI",
+      "asset": "/assets/players/alex-scott-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-marcus-tavernier",
+      "name": "Marcus Tavernier",
+      "clubId": "bournemouth",
+      "position": "MEI",
+      "asset": "/assets/players/marcus-tavernier-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-juanlu-sanchez",
+      "name": "Juanlu Sánchez",
+      "clubId": "bournemouth",
+      "position": "MEI",
+      "asset": "/assets/players/juanlu-sanchez-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-alex-toth",
+      "name": "Alex Tóth",
+      "clubId": "bournemouth",
+      "position": "MEI",
+      "asset": "/assets/players/alex-toth-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-malcom-dacosta",
+      "name": "Malcom DaCosta",
+      "clubId": "bournemouth",
+      "position": "MEI",
+      "asset": "/assets/players/malcom-dacosta-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-charlie-stevens",
+      "name": "Charlie Stevens",
+      "clubId": "bournemouth",
+      "position": "MEI",
+      "asset": "/assets/players/charlie-stevens-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-evanilson",
+      "name": "Evanilson",
+      "clubId": "bournemouth",
+      "position": "ATA",
+      "asset": "/assets/players/evanilson-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-ben-gannon-doak",
+      "name": "Ben Gannon-Doak",
+      "clubId": "bournemouth",
+      "position": "ATA",
+      "asset": "/assets/players/ben-gannon-doak-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-justin-kluivert",
+      "name": "Justin Kluivert",
+      "clubId": "bournemouth",
+      "position": "ATA",
+      "asset": "/assets/players/justin-kluivert-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-amine-adli",
+      "name": "Amine Adli",
+      "clubId": "bournemouth",
+      "position": "ATA",
+      "asset": "/assets/players/amine-adli-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-junior-kroupi",
+      "name": "Junior Kroupi",
+      "clubId": "bournemouth",
+      "position": "ATA",
+      "asset": "/assets/players/junior-kroupi-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-daniel-jebbison",
+      "name": "Daniel Jebbison",
+      "clubId": "bournemouth",
+      "position": "ATA",
+      "asset": "/assets/players/daniel-jebbison-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-alvaro-rodriguez",
+      "name": "Álvaro Rodríguez",
+      "clubId": "bournemouth",
+      "position": "ATA",
+      "asset": "/assets/players/alvaro-rodriguez-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-bournemouth-rayan",
+      "name": "Rayan",
+      "clubId": "bournemouth",
+      "position": "ATA",
+      "asset": "/assets/players/rayan-bournemouth.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-caoimhin-kelleher",
+      "name": "Caoimhín Kelleher",
+      "clubId": "brentford",
+      "position": "GOL",
+      "asset": "/assets/players/caoimhin-kelleher-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-hakon-valdimarsson",
+      "name": "Hákon Valdimarsson",
+      "clubId": "brentford",
+      "position": "GOL",
+      "asset": "/assets/players/hakon-valdimarsson-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-ellery-balcombe",
+      "name": "Ellery Balcombe",
+      "clubId": "brentford",
+      "position": "GOL",
+      "asset": "/assets/players/ellery-balcombe-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-aaron-hickey",
+      "name": "Aaron Hickey",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/aaron-hickey-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-rico-henry",
+      "name": "Rico Henry",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/rico-henry-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-sepp-van-den-berg",
+      "name": "Sepp van den Berg",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/sepp-van-den-berg-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-kristoffer-ajer",
+      "name": "Kristoffer Ajer",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/kristoffer-ajer-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-nathan-collins",
+      "name": "Nathan Collins",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/nathan-collins-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-el-hadji-malick-diouf",
+      "name": "El Hadji Malick Diouf",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/el-hadji-malick-diouf-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-michael-kayode",
+      "name": "Michael Kayode",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/michael-kayode-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-kim-ji-soo",
+      "name": "Kim Ji-Soo",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/kim-ji-soo-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-jannik-schuster",
+      "name": "Jannik Schuster",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/jannik-schuster-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-benjamin-fredrick",
+      "name": "Benjamin Fredrick",
+      "clubId": "brentford",
+      "position": "ZAG",
+      "asset": "/assets/players/benjamin-fredrick-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-yehor-yarmoliuk",
+      "name": "Yehor Yarmoliuk",
+      "clubId": "brentford",
+      "position": "VOL",
+      "asset": "/assets/players/yehor-yarmoliuk-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-mathias-jensen",
+      "name": "Mathias Jensen",
+      "clubId": "brentford",
+      "position": "VOL",
+      "asset": "/assets/players/mathias-jensen-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-antoni-milambo",
+      "name": "Antoni Milambo",
+      "clubId": "brentford",
+      "position": "VOL",
+      "asset": "/assets/players/antoni-milambo-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-mamadou-sangare",
+      "name": "Mamadou Sangaré",
+      "clubId": "brentford",
+      "position": "VOL",
+      "asset": "/assets/players/mamadou-sangare-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-vitaly-janelt",
+      "name": "Vitaly Janelt",
+      "clubId": "brentford",
+      "position": "VOL",
+      "asset": "/assets/players/vitaly-janelt-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-kevin-schade",
+      "name": "Kevin Schade",
+      "clubId": "brentford",
+      "position": "MEI",
+      "asset": "/assets/players/kevin-schade-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-josh-dasilva",
+      "name": "Josh Dasilva",
+      "clubId": "brentford",
+      "position": "MEI",
+      "asset": "/assets/players/josh-dasilva-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-fabio-carvalho",
+      "name": "Fábio Carvalho",
+      "clubId": "brentford",
+      "position": "MEI",
+      "asset": "/assets/players/fabio-carvalho-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-mikkel-damsgaard",
+      "name": "Mikkel Damsgaard",
+      "clubId": "brentford",
+      "position": "MEI",
+      "asset": "/assets/players/mikkel-damsgaard-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-igor-thiago",
+      "name": "Igor Thiago",
+      "clubId": "brentford",
+      "position": "ATA",
+      "asset": "/assets/players/igor-thiago-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-dango-ouattara",
+      "name": "Dango Ouattara",
+      "clubId": "brentford",
+      "position": "ATA",
+      "asset": "/assets/players/dango-ouattara-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-callum-wilson",
+      "name": "Callum Wilson",
+      "clubId": "brentford",
+      "position": "ATA",
+      "asset": "/assets/players/callum-wilson-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-jaidon-anthony",
+      "name": "Jaidon Anthony",
+      "clubId": "brentford",
+      "position": "ATA",
+      "asset": "/assets/players/jaidon-anthony-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-keane-lewis-potter",
+      "name": "Keane Lewis-Potter",
+      "clubId": "brentford",
+      "position": "ATA",
+      "asset": "/assets/players/keane-lewis-potter-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-gustavo-nunes",
+      "name": "Gustavo Nunes",
+      "clubId": "brentford",
+      "position": "ATA",
+      "asset": "/assets/players/gustavo-nunes-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brentford-kaye-furo",
+      "name": "Kaye Furo",
+      "clubId": "brentford",
+      "position": "ATA",
+      "asset": "/assets/players/kaye-furo-brentford.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-bart-verbruggen",
+      "name": "Bart Verbruggen",
+      "clubId": "brighton",
+      "position": "GOL",
+      "asset": "/assets/players/bart-verbruggen-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-jason-steele",
+      "name": "Jason Steele",
+      "clubId": "brighton",
+      "position": "GOL",
+      "asset": "/assets/players/jason-steele-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-tom-mcgill",
+      "name": "Tom McGill",
+      "clubId": "brighton",
+      "position": "GOL",
+      "asset": "/assets/players/tom-mcgill-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-steven-hall",
+      "name": "Steven Hall",
+      "clubId": "brighton",
+      "position": "GOL",
+      "asset": "/assets/players/steven-hall-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-jaouen-hadjam",
+      "name": "Jaouen Hadjam",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/jaouen-hadjam-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-pascal-struijk",
+      "name": "Pascal Struijk",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/pascal-struijk-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-lewis-dunk",
+      "name": "Lewis Dunk",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/lewis-dunk-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-costinha",
+      "name": "Costinha",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/costinha-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-olivier-boscagli",
+      "name": "Olivier Boscagli",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/olivier-boscagli-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-ferdi-kad-oglu",
+      "name": "Ferdi Kadıoğlu",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/ferdi-kad-oglu-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-maxim-de-cuyper",
+      "name": "Maxim De Cuyper",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/maxim-de-cuyper-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-michael-svoboda",
+      "name": "Michael Svoboda",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/michael-svoboda-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-luka-vuskovic",
+      "name": "Luka Vušković",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/luka-vuskovic-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-tate-ferdinand",
+      "name": "Tate Ferdinand",
+      "clubId": "brighton",
+      "position": "ZAG",
+      "asset": "/assets/players/tate-ferdinand-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-jack-hinshelwood",
+      "name": "Jack Hinshelwood",
+      "clubId": "brighton",
+      "position": "VOL",
+      "asset": "/assets/players/jack-hinshelwood-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-chema-andres",
+      "name": "Chema Andrés",
+      "clubId": "brighton",
+      "position": "VOL",
+      "asset": "/assets/players/chema-andres-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-yasin-ayari",
+      "name": "Yasin Ayari",
+      "clubId": "brighton",
+      "position": "VOL",
+      "asset": "/assets/players/yasin-ayari-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-mats-wieffer",
+      "name": "Mats Wieffer",
+      "clubId": "brighton",
+      "position": "VOL",
+      "asset": "/assets/players/mats-wieffer-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-malick-yalcouye",
+      "name": "Malick Yalcouyé",
+      "clubId": "brighton",
+      "position": "VOL",
+      "asset": "/assets/players/malick-yalcouye-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-kaoru-mitoma",
+      "name": "Kaoru Mitoma",
+      "clubId": "brighton",
+      "position": "MEI",
+      "asset": "/assets/players/kaoru-mitoma-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-pascal-gro",
+      "name": "Pascal Groß",
+      "clubId": "brighton",
+      "position": "MEI",
+      "asset": "/assets/players/pascal-gro-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-diego-gomez",
+      "name": "Diego Gómez",
+      "clubId": "brighton",
+      "position": "MEI",
+      "asset": "/assets/players/diego-gomez-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-matt-o-riley",
+      "name": "Matt O’Riley",
+      "clubId": "brighton",
+      "position": "MEI",
+      "asset": "/assets/players/matt-o-riley-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-nehemiah-oriola",
+      "name": "Nehemiah Oriola",
+      "clubId": "brighton",
+      "position": "MEI",
+      "asset": "/assets/players/nehemiah-oriola-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-shane-nti",
+      "name": "Shane Nti",
+      "clubId": "brighton",
+      "position": "MEI",
+      "asset": "/assets/players/shane-nti-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-younes-ibrahim",
+      "name": "Younes Ibrahim",
+      "clubId": "brighton",
+      "position": "MEI",
+      "asset": "/assets/players/younes-ibrahim-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-stefanos-tzimas",
+      "name": "Stefanos Tzimas",
+      "clubId": "brighton",
+      "position": "ATA",
+      "asset": "/assets/players/stefanos-tzimas-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-georginio-rutter",
+      "name": "Georginio Rutter",
+      "clubId": "brighton",
+      "position": "ATA",
+      "asset": "/assets/players/georginio-rutter-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-yankuba-minteh",
+      "name": "Yankuba Minteh",
+      "clubId": "brighton",
+      "position": "ATA",
+      "asset": "/assets/players/yankuba-minteh-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-promise-david",
+      "name": "Promise David",
+      "clubId": "brighton",
+      "position": "ATA",
+      "asset": "/assets/players/promise-david-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-ibrahim-osman",
+      "name": "Ibrahim Osman",
+      "clubId": "brighton",
+      "position": "ATA",
+      "asset": "/assets/players/ibrahim-osman-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-charalampos-kostoulas",
+      "name": "Charalampos Kostoulas",
+      "clubId": "brighton",
+      "position": "ATA",
+      "asset": "/assets/players/charalampos-kostoulas-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-evan-ferguson",
+      "name": "Evan Ferguson",
+      "clubId": "brighton",
+      "position": "ATA",
+      "asset": "/assets/players/evan-ferguson-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-zadok-yohanna",
+      "name": "Zadok Yohanna",
+      "clubId": "brighton",
+      "position": "ATA",
+      "asset": "/assets/players/zadok-yohanna-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-brighton-femi-azeez",
+      "name": "Femi Azeez",
+      "clubId": "brighton",
+      "position": "ATA",
+      "asset": "/assets/players/femi-azeez-brighton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-teddy-sharman-lowe",
+      "name": "Teddy Sharman-Lowe",
+      "clubId": "chelsea",
+      "position": "GOL",
+      "asset": "/assets/players/teddy-sharman-lowe-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-mike-penders",
+      "name": "Mike Penders",
+      "clubId": "chelsea",
+      "position": "GOL",
+      "asset": "/assets/players/mike-penders-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-gabriel-slonina",
+      "name": "Gabriel Slonina",
+      "clubId": "chelsea",
+      "position": "GOL",
+      "asset": "/assets/players/gabriel-slonina-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-marco-palestra",
+      "name": "Marco Palestra",
+      "clubId": "chelsea",
+      "position": "ZAG",
+      "asset": "/assets/players/marco-palestra-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-maxence-lacroix",
+      "name": "Maxence Lacroix",
+      "clubId": "chelsea",
+      "position": "ZAG",
+      "asset": "/assets/players/maxence-lacroix-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-levi-colwill",
+      "name": "Levi Colwill",
+      "clubId": "chelsea",
+      "position": "ZAG",
+      "asset": "/assets/players/levi-colwill-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-jorrel-hato",
+      "name": "Jorrel Hato",
+      "clubId": "chelsea",
+      "position": "ZAG",
+      "asset": "/assets/players/jorrel-hato-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-pep-chavarria",
+      "name": "Pep Chavarría",
+      "clubId": "chelsea",
+      "position": "ZAG",
+      "asset": "/assets/players/pep-chavarria-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-aaron-anselmino",
+      "name": "Aaron Anselmino",
+      "clubId": "chelsea",
+      "position": "ZAG",
+      "asset": "/assets/players/aaron-anselmino-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-josh-acheampong",
+      "name": "Josh Acheampong",
+      "clubId": "chelsea",
+      "position": "ZAG",
+      "asset": "/assets/players/josh-acheampong-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-olutayo-subuloye",
+      "name": "Olutayo Subuloye",
+      "clubId": "chelsea",
+      "position": "ZAG",
+      "asset": "/assets/players/olutayo-subuloye-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-jordan-henderson",
+      "name": "Jordan Henderson",
+      "clubId": "chelsea",
+      "position": "VOL",
+      "asset": "/assets/players/jordan-henderson-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-valentin-barco",
+      "name": "Valentín Barco",
+      "clubId": "chelsea",
+      "position": "VOL",
+      "asset": "/assets/players/valentin-barco-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-morgan-rogers",
+      "name": "Morgan Rogers",
+      "clubId": "chelsea",
+      "position": "MEI",
+      "asset": "/assets/players/morgan-rogers-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-geovany-quenda",
+      "name": "Geovany Quenda",
+      "clubId": "chelsea",
+      "position": "MEI",
+      "asset": "/assets/players/geovany-quenda-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-reggie-watson",
+      "name": "Reggie Watson",
+      "clubId": "chelsea",
+      "position": "MEI",
+      "asset": "/assets/players/reggie-watson-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-mahdi-nicoll-jazuli",
+      "name": "Mahdi Nicoll-Jazuli",
+      "clubId": "chelsea",
+      "position": "MEI",
+      "asset": "/assets/players/mahdi-nicoll-jazuli-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-jamie-gittens",
+      "name": "Jamie Gittens",
+      "clubId": "chelsea",
+      "position": "ATA",
+      "asset": "/assets/players/jamie-gittens-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-chelsea-danny-welbeck",
+      "name": "Danny Welbeck",
+      "clubId": "chelsea",
+      "position": "ATA",
+      "asset": "/assets/players/danny-welbeck-chelsea.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-ben-wilson",
+      "name": "Ben Wilson",
+      "clubId": "coventry-city",
+      "position": "GOL",
+      "asset": "/assets/players/ben-wilson-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-carl-rushworth",
+      "name": "Carl Rushworth",
+      "clubId": "coventry-city",
+      "position": "GOL",
+      "asset": "/assets/players/carl-rushworth-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-dan-bentley",
+      "name": "Dan Bentley",
+      "clubId": "coventry-city",
+      "position": "GOL",
+      "asset": "/assets/players/dan-bentley-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-ethan-pinnock",
+      "name": "Ethan Pinnock",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/ethan-pinnock-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-jay-dasilva",
+      "name": "Jay Dasilva",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/jay-dasilva-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-bobby-thomas",
+      "name": "Bobby Thomas",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/bobby-thomas-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-stephen-mfuni",
+      "name": "Stephen Mfuni",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/stephen-mfuni-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-kaine-kesler-hayden",
+      "name": "Kaine Kesler-Hayden",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/kaine-kesler-hayden-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-jake-bidwell",
+      "name": "Jake Bidwell",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/jake-bidwell-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-joel-latibeaudiere",
+      "name": "Joël Latibeaudiere",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/joel-latibeaudiere-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-aurele-amenda",
+      "name": "Aurèle Amenda",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/aurele-amenda-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-luke-woolfenden",
+      "name": "Luke Woolfenden",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/luke-woolfenden-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-milan-van-ewijk",
+      "name": "Milan van Ewijk",
+      "clubId": "coventry-city",
+      "position": "ZAG",
+      "asset": "/assets/players/milan-van-ewijk-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-matt-grimes",
+      "name": "Matt Grimes",
+      "clubId": "coventry-city",
+      "position": "VOL",
+      "asset": "/assets/players/matt-grimes-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-frank-onyeka",
+      "name": "Frank Onyeka",
+      "clubId": "coventry-city",
+      "position": "VOL",
+      "asset": "/assets/players/frank-onyeka-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-josh-eccles",
+      "name": "Josh Eccles",
+      "clubId": "coventry-city",
+      "position": "VOL",
+      "asset": "/assets/players/josh-eccles-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-jack-rudoni",
+      "name": "Jack Rudoni",
+      "clubId": "coventry-city",
+      "position": "MEI",
+      "asset": "/assets/players/jack-rudoni-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-tatsuhiro-sakamoto",
+      "name": "Tatsuhiro Sakamoto",
+      "clubId": "coventry-city",
+      "position": "MEI",
+      "asset": "/assets/players/tatsuhiro-sakamoto-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-caleb-yirenkyi",
+      "name": "Caleb Yirenkyi",
+      "clubId": "coventry-city",
+      "position": "MEI",
+      "asset": "/assets/players/caleb-yirenkyi-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-ephron-mason-clark",
+      "name": "Ephron Mason-Clark",
+      "clubId": "coventry-city",
+      "position": "MEI",
+      "asset": "/assets/players/ephron-mason-clark-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-victor-torp",
+      "name": "Victor Torp",
+      "clubId": "coventry-city",
+      "position": "MEI",
+      "asset": "/assets/players/victor-torp-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-gustavo-hamer",
+      "name": "Gustavo Hamer",
+      "clubId": "coventry-city",
+      "position": "MEI",
+      "asset": "/assets/players/gustavo-hamer-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-ellis-simms",
+      "name": "Ellis Simms",
+      "clubId": "coventry-city",
+      "position": "ATA",
+      "asset": "/assets/players/ellis-simms-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-haji-wright",
+      "name": "Haji Wright",
+      "clubId": "coventry-city",
+      "position": "ATA",
+      "asset": "/assets/players/haji-wright-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-taiwo-awoniyi",
+      "name": "Taiwo Awoniyi",
+      "clubId": "coventry-city",
+      "position": "ATA",
+      "asset": "/assets/players/taiwo-awoniyi-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-loum-tchaouna",
+      "name": "Loum Tchaouna",
+      "clubId": "coventry-city",
+      "position": "ATA",
+      "asset": "/assets/players/loum-tchaouna-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-brandon-thomas-asante",
+      "name": "Brandon Thomas-Asante",
+      "clubId": "coventry-city",
+      "position": "ATA",
+      "asset": "/assets/players/brandon-thomas-asante-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-yann-gboho",
+      "name": "Yann Gboho",
+      "clubId": "coventry-city",
+      "position": "ATA",
+      "asset": "/assets/players/yann-gboho-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-coventry-city-sidiki-cherif",
+      "name": "Sidiki Chérif",
+      "clubId": "coventry-city",
+      "position": "ATA",
+      "asset": "/assets/players/sidiki-cherif-coventry-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-dean-henderson",
+      "name": "Dean Henderson",
+      "clubId": "crystal-palace",
+      "position": "GOL",
+      "asset": "/assets/players/dean-henderson-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-remi-matthews",
+      "name": "Remi Matthews",
+      "clubId": "crystal-palace",
+      "position": "GOL",
+      "asset": "/assets/players/remi-matthews-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-walter-benitez",
+      "name": "Walter Benítez",
+      "clubId": "crystal-palace",
+      "position": "GOL",
+      "asset": "/assets/players/walter-benitez-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-lucca-benetton",
+      "name": "Lucca Benetton",
+      "clubId": "crystal-palace",
+      "position": "GOL",
+      "asset": "/assets/players/lucca-benetton-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-tyrick-mitchell",
+      "name": "Tyrick Mitchell",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/tyrick-mitchell-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-chadi-riad",
+      "name": "Chadi Riad",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/chadi-riad-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-axel-disasi",
+      "name": "Axel Disasi",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/axel-disasi-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-jaydee-canvot",
+      "name": "Jaydee Canvot",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/jaydee-canvot-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-takehiro-tomiyasu",
+      "name": "Takehiro Tomiyasu",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/takehiro-tomiyasu-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-honest-ahanor",
+      "name": "Honest Ahanor",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/honest-ahanor-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-anan-khalaili",
+      "name": "Anan Khalaili",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/anan-khalaili-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-chris-richards",
+      "name": "Chris Richards",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/chris-richards-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-oscar-mingueza",
+      "name": "Óscar Mingueza",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/oscar-mingueza-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-ben-chilwell",
+      "name": "Ben Chilwell",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/ben-chilwell-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-caleb-kporha",
+      "name": "Caleb Kporha",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/caleb-kporha-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-dean-benamar",
+      "name": "Dean Benamar",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/dean-benamar-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-charlie-walker-smith",
+      "name": "Charlie Walker-Smith",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/charlie-walker-smith-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-george-king",
+      "name": "George King",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/george-king-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-nathanael-james-kalembo",
+      "name": "Nathanael James Kalembo",
+      "clubId": "crystal-palace",
+      "position": "ZAG",
+      "asset": "/assets/players/nathanael-james-kalembo-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-jefferson-lerma",
+      "name": "Jefferson Lerma",
+      "clubId": "crystal-palace",
+      "position": "VOL",
+      "asset": "/assets/players/jefferson-lerma-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-will-hughes",
+      "name": "Will Hughes",
+      "clubId": "crystal-palace",
+      "position": "VOL",
+      "asset": "/assets/players/will-hughes-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-adam-wharton",
+      "name": "Adam Wharton",
+      "clubId": "crystal-palace",
+      "position": "VOL",
+      "asset": "/assets/players/adam-wharton-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-quinten-timber",
+      "name": "Quinten Timber",
+      "clubId": "crystal-palace",
+      "position": "VOL",
+      "asset": "/assets/players/quinten-timber-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-cheick-doucoure",
+      "name": "Cheick Doucouré",
+      "clubId": "crystal-palace",
+      "position": "VOL",
+      "asset": "/assets/players/cheick-doucoure-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-yeremy-pino",
+      "name": "Yéremy Pino",
+      "clubId": "crystal-palace",
+      "position": "MEI",
+      "asset": "/assets/players/yeremy-pino-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-daichi-kamada",
+      "name": "Daichi Kamada",
+      "clubId": "crystal-palace",
+      "position": "MEI",
+      "asset": "/assets/players/daichi-kamada-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-dario-osorio",
+      "name": "Darío Osorio",
+      "clubId": "crystal-palace",
+      "position": "MEI",
+      "asset": "/assets/players/dario-osorio-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-sebastian-williams",
+      "name": "Sebastian Williams",
+      "clubId": "crystal-palace",
+      "position": "MEI",
+      "asset": "/assets/players/sebastian-williams-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-ismaila-sarr",
+      "name": "Ismaïla Sarr",
+      "clubId": "crystal-palace",
+      "position": "ATA",
+      "asset": "/assets/players/ismaila-sarr-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-eddie-nketiah",
+      "name": "Eddie Nketiah",
+      "clubId": "crystal-palace",
+      "position": "ATA",
+      "asset": "/assets/players/eddie-nketiah-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-dwight-mcneil",
+      "name": "Dwight McNeil",
+      "clubId": "crystal-palace",
+      "position": "ATA",
+      "asset": "/assets/players/dwight-mcneil-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-zavier-gozo",
+      "name": "Zavier Gozo",
+      "clubId": "crystal-palace",
+      "position": "ATA",
+      "asset": "/assets/players/zavier-gozo-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-jean-philippe-mateta",
+      "name": "Jean-Philippe Mateta",
+      "clubId": "crystal-palace",
+      "position": "ATA",
+      "asset": "/assets/players/jean-philippe-mateta-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-j-rgen-strand-larsen",
+      "name": "Jørgen Strand Larsen",
+      "clubId": "crystal-palace",
+      "position": "ATA",
+      "asset": "/assets/players/j-rgen-strand-larsen-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-crystal-palace-evann-guessand",
+      "name": "Evann Guessand",
+      "clubId": "crystal-palace",
+      "position": "ATA",
+      "asset": "/assets/players/evann-guessand-crystal-palace.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-jordan-pickford",
+      "name": "Jordan Pickford",
+      "clubId": "everton",
+      "position": "GOL",
+      "asset": "/assets/players/jordan-pickford-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-mark-travers",
+      "name": "Mark Travers",
+      "clubId": "everton",
+      "position": "GOL",
+      "asset": "/assets/players/mark-travers-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-tom-king",
+      "name": "Tom King",
+      "clubId": "everton",
+      "position": "GOL",
+      "asset": "/assets/players/tom-king-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-jarrad-branthwaite",
+      "name": "Jarrad Branthwaite",
+      "clubId": "everton",
+      "position": "ZAG",
+      "asset": "/assets/players/jarrad-branthwaite-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-michael-keane",
+      "name": "Michael Keane",
+      "clubId": "everton",
+      "position": "ZAG",
+      "asset": "/assets/players/michael-keane-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-james-tarkowski",
+      "name": "James Tarkowski",
+      "clubId": "everton",
+      "position": "ZAG",
+      "asset": "/assets/players/james-tarkowski-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-jake-o-brien",
+      "name": "Jake O’Brien",
+      "clubId": "everton",
+      "position": "ZAG",
+      "asset": "/assets/players/jake-o-brien-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-vitalii-mykolenko",
+      "name": "Vitalii Mykolenko",
+      "clubId": "everton",
+      "position": "ZAG",
+      "asset": "/assets/players/vitalii-mykolenko-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-ainsley-maitland-niles",
+      "name": "Ainsley Maitland-Niles",
+      "clubId": "everton",
+      "position": "VOL",
+      "asset": "/assets/players/ainsley-maitland-niles-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-christian-n-rgaard",
+      "name": "Christian Nørgaard",
+      "clubId": "everton",
+      "position": "VOL",
+      "asset": "/assets/players/christian-n-rgaard-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-james-garner",
+      "name": "James Garner",
+      "clubId": "everton",
+      "position": "VOL",
+      "asset": "/assets/players/james-garner-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-harrison-armstrong",
+      "name": "Harrison Armstrong",
+      "clubId": "everton",
+      "position": "VOL",
+      "asset": "/assets/players/harrison-armstrong-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-merlin-rohl",
+      "name": "Merlin Röhl",
+      "clubId": "everton",
+      "position": "VOL",
+      "asset": "/assets/players/merlin-rohl-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-kiernan-dewsbury-hall",
+      "name": "Kiernan Dewsbury-Hall",
+      "clubId": "everton",
+      "position": "MEI",
+      "asset": "/assets/players/kiernan-dewsbury-hall-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-jack-grealish",
+      "name": "Jack Grealish",
+      "clubId": "everton",
+      "position": "MEI",
+      "asset": "/assets/players/jack-grealish-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-charly-alcaraz",
+      "name": "Charly Alcaraz",
+      "clubId": "everton",
+      "position": "MEI",
+      "asset": "/assets/players/charly-alcaraz-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-hayden-hackney",
+      "name": "Hayden Hackney",
+      "clubId": "everton",
+      "position": "MEI",
+      "asset": "/assets/players/hayden-hackney-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-malik-olayiwola",
+      "name": "Malik Olayiwola",
+      "clubId": "everton",
+      "position": "MEI",
+      "asset": "/assets/players/malik-olayiwola-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-harvey-foster",
+      "name": "Harvey Foster",
+      "clubId": "everton",
+      "position": "MEI",
+      "asset": "/assets/players/harvey-foster-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-thierno-barry",
+      "name": "Thierno Barry",
+      "clubId": "everton",
+      "position": "ATA",
+      "asset": "/assets/players/thierno-barry-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-tyrique-george",
+      "name": "Tyrique George",
+      "clubId": "everton",
+      "position": "ATA",
+      "asset": "/assets/players/tyrique-george-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-tyler-dibling",
+      "name": "Tyler Dibling",
+      "clubId": "everton",
+      "position": "ATA",
+      "asset": "/assets/players/tyler-dibling-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-brennan-johnson",
+      "name": "Brennan Johnson",
+      "clubId": "everton",
+      "position": "ATA",
+      "asset": "/assets/players/brennan-johnson-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-everton-braiden-graham",
+      "name": "Braiden Graham",
+      "clubId": "everton",
+      "position": "ATA",
+      "asset": "/assets/players/braiden-graham-everton.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-bernd-leno",
+      "name": "Bernd Leno",
+      "clubId": "fulham",
+      "position": "GOL",
+      "asset": "/assets/players/bernd-leno-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-benjamin-lecomte",
+      "name": "Benjamin Lecomte",
+      "clubId": "fulham",
+      "position": "GOL",
+      "asset": "/assets/players/benjamin-lecomte-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-alex-borto",
+      "name": "Alex Borto",
+      "clubId": "fulham",
+      "position": "GOL",
+      "asset": "/assets/players/alex-borto-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-dino-kaiser",
+      "name": "Dino Kaiser",
+      "clubId": "fulham",
+      "position": "GOL",
+      "asset": "/assets/players/dino-kaiser-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-kenny-tete",
+      "name": "Kenny Tete",
+      "clubId": "fulham",
+      "position": "ZAG",
+      "asset": "/assets/players/kenny-tete-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-calvin-bassey",
+      "name": "Calvin Bassey",
+      "clubId": "fulham",
+      "position": "ZAG",
+      "asset": "/assets/players/calvin-bassey-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-jorge-cuenca",
+      "name": "Jorge Cuenca",
+      "clubId": "fulham",
+      "position": "ZAG",
+      "asset": "/assets/players/jorge-cuenca-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-joachim-andersen",
+      "name": "Joachim Andersen",
+      "clubId": "fulham",
+      "position": "ZAG",
+      "asset": "/assets/players/joachim-andersen-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-timothy-castagne",
+      "name": "Timothy Castagne",
+      "clubId": "fulham",
+      "position": "ZAG",
+      "asset": "/assets/players/timothy-castagne-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-david-affengruber",
+      "name": "David Affengruber",
+      "clubId": "fulham",
+      "position": "ZAG",
+      "asset": "/assets/players/david-affengruber-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-antonee-robinson",
+      "name": "Antonee Robinson",
+      "clubId": "fulham",
+      "position": "ZAG",
+      "asset": "/assets/players/antonee-robinson-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-harrison-reed",
+      "name": "Harrison Reed",
+      "clubId": "fulham",
+      "position": "VOL",
+      "asset": "/assets/players/harrison-reed-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-hugo-larsson",
+      "name": "Hugo Larsson",
+      "clubId": "fulham",
+      "position": "VOL",
+      "asset": "/assets/players/hugo-larsson-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-sander-berge",
+      "name": "Sander Berge",
+      "clubId": "fulham",
+      "position": "VOL",
+      "asset": "/assets/players/sander-berge-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-shea-charles",
+      "name": "Shea Charles",
+      "clubId": "fulham",
+      "position": "VOL",
+      "asset": "/assets/players/shea-charles-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-manuel-angel",
+      "name": "Manuel Ángel",
+      "clubId": "fulham",
+      "position": "VOL",
+      "asset": "/assets/players/manuel-angel-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-cesar-palacios",
+      "name": "César Palacios",
+      "clubId": "fulham",
+      "position": "MEI",
+      "asset": "/assets/players/cesar-palacios-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-tom-cairney",
+      "name": "Tom Cairney",
+      "clubId": "fulham",
+      "position": "MEI",
+      "asset": "/assets/players/tom-cairney-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-oscar-bobb",
+      "name": "Oscar Bobb",
+      "clubId": "fulham",
+      "position": "MEI",
+      "asset": "/assets/players/oscar-bobb-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-josh-king",
+      "name": "Josh King",
+      "clubId": "fulham",
+      "position": "MEI",
+      "asset": "/assets/players/josh-king-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-ryan-sessegnon",
+      "name": "Ryan Sessegnon",
+      "clubId": "fulham",
+      "position": "MEI",
+      "asset": "/assets/players/ryan-sessegnon-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-emile-smith-rowe",
+      "name": "Emile Smith Rowe",
+      "clubId": "fulham",
+      "position": "MEI",
+      "asset": "/assets/players/emile-smith-rowe-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-chibby-nwoko",
+      "name": "Chibby Nwoko",
+      "clubId": "fulham",
+      "position": "MEI",
+      "asset": "/assets/players/chibby-nwoko-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-dan-casey",
+      "name": "Dan Casey",
+      "clubId": "fulham",
+      "position": "MEI",
+      "asset": "/assets/players/dan-casey-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-gonzalo-garcia",
+      "name": "Gonzalo García",
+      "clubId": "fulham",
+      "position": "ATA",
+      "asset": "/assets/players/gonzalo-garcia-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-rodrigo-muniz",
+      "name": "Rodrigo Muniz",
+      "clubId": "fulham",
+      "position": "ATA",
+      "asset": "/assets/players/rodrigo-muniz-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-kevin",
+      "name": "Kevin",
+      "clubId": "fulham",
+      "position": "ATA",
+      "asset": "/assets/players/kevin-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-alex-iwobi",
+      "name": "Alex Iwobi",
+      "clubId": "fulham",
+      "position": "ATA",
+      "asset": "/assets/players/alex-iwobi-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-jonah-kusi-asare",
+      "name": "Jonah Kusi-Asare",
+      "clubId": "fulham",
+      "position": "ATA",
+      "asset": "/assets/players/jonah-kusi-asare-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-fulham-macaulay-zepa",
+      "name": "Macaulay Zepa",
+      "clubId": "fulham",
+      "position": "ATA",
+      "asset": "/assets/players/macaulay-zepa-fulham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-jack-butland",
+      "name": "Jack Butland",
+      "clubId": "hull-city",
+      "position": "GOL",
+      "asset": "/assets/players/jack-butland-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-dillon-phillips",
+      "name": "Dillon Phillips",
+      "clubId": "hull-city",
+      "position": "GOL",
+      "asset": "/assets/players/dillon-phillips-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-konstantinos-tzolakis",
+      "name": "Konstantinos Tzolakis",
+      "clubId": "hull-city",
+      "position": "GOL",
+      "asset": "/assets/players/konstantinos-tzolakis-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-archie-howard",
+      "name": "Archie Howard",
+      "clubId": "hull-city",
+      "position": "GOL",
+      "asset": "/assets/players/archie-howard-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-lewie-coyle",
+      "name": "Lewie Coyle",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/lewie-coyle-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-ryan-giles",
+      "name": "Ryan Giles",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/ryan-giles-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-charlie-hughes",
+      "name": "Charlie Hughes",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/charlie-hughes-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-semi-ajayi",
+      "name": "Semi Ajayi",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/semi-ajayi-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-john-egan",
+      "name": "John Egan",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/john-egan-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-paddy-mcnair",
+      "name": "Paddy McNair",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/paddy-mcnair-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-brooke-norton-cuffy",
+      "name": "Brooke Norton-Cuffy",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/brooke-norton-cuffy-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-lucas-herrington",
+      "name": "Lucas Herrington",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/lucas-herrington-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-matt-targett",
+      "name": "Matt Targett",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/matt-targett-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-nobel-mendy",
+      "name": "Nobel Mendy",
+      "clubId": "hull-city",
+      "position": "ZAG",
+      "asset": "/assets/players/nobel-mendy-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-hidemasa-morita",
+      "name": "Hidemasa Morita",
+      "clubId": "hull-city",
+      "position": "VOL",
+      "asset": "/assets/players/hidemasa-morita-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-eliot-matazo",
+      "name": "Eliot Matazo",
+      "clubId": "hull-city",
+      "position": "VOL",
+      "asset": "/assets/players/eliot-matazo-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-jens-hjert-dahl",
+      "name": "Jens Hjertø-Dahl",
+      "clubId": "hull-city",
+      "position": "VOL",
+      "asset": "/assets/players/jens-hjert-dahl-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-darko-gyabi",
+      "name": "Darko Gyabi",
+      "clubId": "hull-city",
+      "position": "VOL",
+      "asset": "/assets/players/darko-gyabi-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-regan-slater",
+      "name": "Regan Slater",
+      "clubId": "hull-city",
+      "position": "VOL",
+      "asset": "/assets/players/regan-slater-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-lucas-gourna-douath",
+      "name": "Lucas Gourna-Douath",
+      "clubId": "hull-city",
+      "position": "VOL",
+      "asset": "/assets/players/lucas-gourna-douath-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-tim-iroegbunam",
+      "name": "Tim Iroegbunam",
+      "clubId": "hull-city",
+      "position": "VOL",
+      "asset": "/assets/players/tim-iroegbunam-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-oscar-zambrano",
+      "name": "Oscar Zambrano",
+      "clubId": "hull-city",
+      "position": "MEI",
+      "asset": "/assets/players/oscar-zambrano-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-elliot-stroud",
+      "name": "Elliot Stroud",
+      "clubId": "hull-city",
+      "position": "MEI",
+      "asset": "/assets/players/elliot-stroud-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-matt-crooks",
+      "name": "Matt Crooks",
+      "clubId": "hull-city",
+      "position": "MEI",
+      "asset": "/assets/players/matt-crooks-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-kieran-dowell",
+      "name": "Kieran Dowell",
+      "clubId": "hull-city",
+      "position": "MEI",
+      "asset": "/assets/players/kieran-dowell-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-abdulkadir-omur",
+      "name": "Abdulkadir Ömür",
+      "clubId": "hull-city",
+      "position": "MEI",
+      "asset": "/assets/players/abdulkadir-omur-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-christos-mouzakitis",
+      "name": "Christos Mouzakitis",
+      "clubId": "hull-city",
+      "position": "MEI",
+      "asset": "/assets/players/christos-mouzakitis-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-sorba-thomas",
+      "name": "Sorba Thomas",
+      "clubId": "hull-city",
+      "position": "ATA",
+      "asset": "/assets/players/sorba-thomas-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-oliver-mcburnie",
+      "name": "Oliver McBurnie",
+      "clubId": "hull-city",
+      "position": "ATA",
+      "asset": "/assets/players/oliver-mcburnie-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-mohamed-belloumi",
+      "name": "Mohamed Belloumi",
+      "clubId": "hull-city",
+      "position": "ATA",
+      "asset": "/assets/players/mohamed-belloumi-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-joe-gelhardt",
+      "name": "Joe Gelhardt",
+      "clubId": "hull-city",
+      "position": "ATA",
+      "asset": "/assets/players/joe-gelhardt-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-ilyas-ansah",
+      "name": "Ilyas Ansah",
+      "clubId": "hull-city",
+      "position": "ATA",
+      "asset": "/assets/players/ilyas-ansah-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-robinio-vaz",
+      "name": "Robinio Vaz",
+      "clubId": "hull-city",
+      "position": "ATA",
+      "asset": "/assets/players/robinio-vaz-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-hull-city-mohamed-ali-cho",
+      "name": "Mohamed-Ali Cho",
+      "clubId": "hull-city",
+      "position": "ATA",
+      "asset": "/assets/players/mohamed-ali-cho-hull-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-alex-palmer",
+      "name": "Alex Palmer",
+      "clubId": "ipswich-town",
+      "position": "GOL",
+      "asset": "/assets/players/alex-palmer-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-david-button",
+      "name": "David Button",
+      "clubId": "ipswich-town",
+      "position": "GOL",
+      "asset": "/assets/players/david-button-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-christian-walton",
+      "name": "Christian Walton",
+      "clubId": "ipswich-town",
+      "position": "GOL",
+      "asset": "/assets/players/christian-walton-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-kjell-scherpen",
+      "name": "Kjell Scherpen",
+      "clubId": "ipswich-town",
+      "position": "GOL",
+      "asset": "/assets/players/kjell-scherpen-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-darnell-furlong",
+      "name": "Darnell Furlong",
+      "clubId": "ipswich-town",
+      "position": "ZAG",
+      "asset": "/assets/players/darnell-furlong-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-leif-davis",
+      "name": "Leif Davis",
+      "clubId": "ipswich-town",
+      "position": "ZAG",
+      "asset": "/assets/players/leif-davis-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-cedric-kipre",
+      "name": "Cédric Kipré",
+      "clubId": "ipswich-town",
+      "position": "ZAG",
+      "asset": "/assets/players/cedric-kipre-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-issa-diop",
+      "name": "Issa Diop",
+      "clubId": "ipswich-town",
+      "position": "ZAG",
+      "asset": "/assets/players/issa-diop-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-jacob-greaves",
+      "name": "Jacob Greaves",
+      "clubId": "ipswich-town",
+      "position": "ZAG",
+      "asset": "/assets/players/jacob-greaves-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-dara-o-shea",
+      "name": "Dara O’Shea",
+      "clubId": "ipswich-town",
+      "position": "ZAG",
+      "asset": "/assets/players/dara-o-shea-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-abdoul-ouattara",
+      "name": "Abdoul Ouattara",
+      "clubId": "ipswich-town",
+      "position": "ZAG",
+      "asset": "/assets/players/abdoul-ouattara-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-azor-matusiwa",
+      "name": "Azor Matusiwa",
+      "clubId": "ipswich-town",
+      "position": "VOL",
+      "asset": "/assets/players/azor-matusiwa-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-florentino",
+      "name": "Florentino",
+      "clubId": "ipswich-town",
+      "position": "VOL",
+      "asset": "/assets/players/florentino-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-sasa-lukic",
+      "name": "Sasa Lukic",
+      "clubId": "ipswich-town",
+      "position": "VOL",
+      "asset": "/assets/players/sasa-lukic-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-exequiel-palacios",
+      "name": "Exequiel Palacios",
+      "clubId": "ipswich-town",
+      "position": "VOL",
+      "asset": "/assets/players/exequiel-palacios-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-julio-enciso",
+      "name": "Julio Enciso",
+      "clubId": "ipswich-town",
+      "position": "MEI",
+      "asset": "/assets/players/julio-enciso-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-jack-taylor",
+      "name": "Jack Taylor",
+      "clubId": "ipswich-town",
+      "position": "MEI",
+      "asset": "/assets/players/jack-taylor-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-kasey-mcateer",
+      "name": "Kasey McAteer",
+      "clubId": "ipswich-town",
+      "position": "MEI",
+      "asset": "/assets/players/kasey-mcateer-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-marcelino-nunez",
+      "name": "Marcelino Núñez",
+      "clubId": "ipswich-town",
+      "position": "MEI",
+      "asset": "/assets/players/marcelino-nunez-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-anis-mehmeti",
+      "name": "Anis Mehmeti",
+      "clubId": "ipswich-town",
+      "position": "MEI",
+      "asset": "/assets/players/anis-mehmeti-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-charlie-compton",
+      "name": "Charlie Compton",
+      "clubId": "ipswich-town",
+      "position": "MEI",
+      "asset": "/assets/players/charlie-compton-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-abdul-fatawu",
+      "name": "Abdul Fatawu",
+      "clubId": "ipswich-town",
+      "position": "ATA",
+      "asset": "/assets/players/abdul-fatawu-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-sindre-egeli",
+      "name": "Sindre Egeli",
+      "clubId": "ipswich-town",
+      "position": "ATA",
+      "asset": "/assets/players/sindre-egeli-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-zian-flemming",
+      "name": "Zian Flemming",
+      "clubId": "ipswich-town",
+      "position": "ATA",
+      "asset": "/assets/players/zian-flemming-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-jaden-philogene",
+      "name": "Jaden Philogene",
+      "clubId": "ipswich-town",
+      "position": "ATA",
+      "asset": "/assets/players/jaden-philogene-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-emersonn",
+      "name": "Emersonn",
+      "clubId": "ipswich-town",
+      "position": "ATA",
+      "asset": "/assets/players/emersonn-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-chuba-akpom",
+      "name": "Chuba Akpom",
+      "clubId": "ipswich-town",
+      "position": "ATA",
+      "asset": "/assets/players/chuba-akpom-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-daizen-maeda",
+      "name": "Daizen Maeda",
+      "clubId": "ipswich-town",
+      "position": "ATA",
+      "asset": "/assets/players/daizen-maeda-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-ipswich-town-jack-clarke",
+      "name": "Jack Clarke",
+      "clubId": "ipswich-town",
+      "position": "ATA",
+      "asset": "/assets/players/jack-clarke-ipswich-town.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-james-trafford",
+      "name": "James Trafford",
+      "clubId": "leeds-united",
+      "position": "GOL",
+      "asset": "/assets/players/james-trafford-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-michael-zetterer",
+      "name": "Michael Zetterer",
+      "clubId": "leeds-united",
+      "position": "GOL",
+      "asset": "/assets/players/michael-zetterer-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-alex-cairns",
+      "name": "Alex Cairns",
+      "clubId": "leeds-united",
+      "position": "GOL",
+      "asset": "/assets/players/alex-cairns-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-rory-mahady",
+      "name": "Rory Mahady",
+      "clubId": "leeds-united",
+      "position": "GOL",
+      "asset": "/assets/players/rory-mahady-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-darryl-ombang",
+      "name": "Darryl Ombang",
+      "clubId": "leeds-united",
+      "position": "GOL",
+      "asset": "/assets/players/darryl-ombang-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-jayden-bogle",
+      "name": "Jayden Bogle",
+      "clubId": "leeds-united",
+      "position": "ZAG",
+      "asset": "/assets/players/jayden-bogle-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-gabriel-gudmundsson",
+      "name": "Gabriel Gudmundsson",
+      "clubId": "leeds-united",
+      "position": "ZAG",
+      "asset": "/assets/players/gabriel-gudmundsson-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-tarik-muharemovic",
+      "name": "Tarik Muharemović",
+      "clubId": "leeds-united",
+      "position": "ZAG",
+      "asset": "/assets/players/tarik-muharemovic-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-joe-rodon",
+      "name": "Joe Rodon",
+      "clubId": "leeds-united",
+      "position": "ZAG",
+      "asset": "/assets/players/joe-rodon-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-jaka-bijol",
+      "name": "Jaka Bijol",
+      "clubId": "leeds-united",
+      "position": "ZAG",
+      "asset": "/assets/players/jaka-bijol-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-james-justin",
+      "name": "James Justin",
+      "clubId": "leeds-united",
+      "position": "ZAG",
+      "asset": "/assets/players/james-justin-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-melvin-bard",
+      "name": "Melvin Bard",
+      "clubId": "leeds-united",
+      "position": "ZAG",
+      "asset": "/assets/players/melvin-bard-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-nico-elvedi",
+      "name": "Nico Elvedi",
+      "clubId": "leeds-united",
+      "position": "ZAG",
+      "asset": "/assets/players/nico-elvedi-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-jayden-lienou",
+      "name": "Jayden Lienou",
+      "clubId": "leeds-united",
+      "position": "ZAG",
+      "asset": "/assets/players/jayden-lienou-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-ethan-ampadu",
+      "name": "Ethan Ampadu",
+      "clubId": "leeds-united",
+      "position": "VOL",
+      "asset": "/assets/players/ethan-ampadu-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-sean-longstaff",
+      "name": "Sean Longstaff",
+      "clubId": "leeds-united",
+      "position": "VOL",
+      "asset": "/assets/players/sean-longstaff-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-ao-tanaka",
+      "name": "Ao Tanaka",
+      "clubId": "leeds-united",
+      "position": "VOL",
+      "asset": "/assets/players/ao-tanaka-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-ilia-gruev",
+      "name": "Ilia Gruev",
+      "clubId": "leeds-united",
+      "position": "VOL",
+      "asset": "/assets/players/ilia-gruev-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-brenden-aaronson",
+      "name": "Brenden Aaronson",
+      "clubId": "leeds-united",
+      "position": "MEI",
+      "asset": "/assets/players/brenden-aaronson-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-anton-stach",
+      "name": "Anton Stach",
+      "clubId": "leeds-united",
+      "position": "MEI",
+      "asset": "/assets/players/anton-stach-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-rhys-chadwick",
+      "name": "Rhys Chadwick",
+      "clubId": "leeds-united",
+      "position": "MEI",
+      "asset": "/assets/players/rhys-chadwick-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-alfie-cresswell",
+      "name": "Alfie Cresswell",
+      "clubId": "leeds-united",
+      "position": "MEI",
+      "asset": "/assets/players/alfie-cresswell-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-callum-mills",
+      "name": "Callum Mills",
+      "clubId": "leeds-united",
+      "position": "MEI",
+      "asset": "/assets/players/callum-mills-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-daniel-james",
+      "name": "Daniel James",
+      "clubId": "leeds-united",
+      "position": "ATA",
+      "asset": "/assets/players/daniel-james-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-dominic-calvert-lewin",
+      "name": "Dominic Calvert-Lewin",
+      "clubId": "leeds-united",
+      "position": "ATA",
+      "asset": "/assets/players/dominic-calvert-lewin-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-harry-wilson",
+      "name": "Harry Wilson",
+      "clubId": "leeds-united",
+      "position": "ATA",
+      "asset": "/assets/players/harry-wilson-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-lukas-nmecha",
+      "name": "Lukas Nmecha",
+      "clubId": "leeds-united",
+      "position": "ATA",
+      "asset": "/assets/players/lukas-nmecha-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-noah-okafor",
+      "name": "Noah Okafor",
+      "clubId": "leeds-united",
+      "position": "ATA",
+      "asset": "/assets/players/noah-okafor-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-leeds-united-jean-matteo-bahoya",
+      "name": "Jean-Matteo Bahoya",
+      "clubId": "leeds-united",
+      "position": "ATA",
+      "asset": "/assets/players/jean-matteo-bahoya-leeds-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-freddie-woodman",
+      "name": "Freddie Woodman",
+      "clubId": "liverpool",
+      "position": "GOL",
+      "asset": "/assets/players/freddie-woodman-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-vitezslav-jaros",
+      "name": "Vítězslav Jaroš",
+      "clubId": "liverpool",
+      "position": "GOL",
+      "asset": "/assets/players/vitezslav-jaros-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-harvey-davies",
+      "name": "Harvey Davies",
+      "clubId": "liverpool",
+      "position": "GOL",
+      "asset": "/assets/players/harvey-davies-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-joe-gomez",
+      "name": "Joe Gomez",
+      "clubId": "liverpool",
+      "position": "ZAG",
+      "asset": "/assets/players/joe-gomez-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-jeremy-jacquet",
+      "name": "Jérémy Jacquet",
+      "clubId": "liverpool",
+      "position": "ZAG",
+      "asset": "/assets/players/jeremy-jacquet-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-giovanni-leoni",
+      "name": "Giovanni Leoni",
+      "clubId": "liverpool",
+      "position": "ZAG",
+      "asset": "/assets/players/giovanni-leoni-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-kostas-tsimikas",
+      "name": "Kostas Tsimikas",
+      "clubId": "liverpool",
+      "position": "ZAG",
+      "asset": "/assets/players/kostas-tsimikas-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-luke-chambers",
+      "name": "Luke Chambers",
+      "clubId": "liverpool",
+      "position": "ZAG",
+      "asset": "/assets/players/luke-chambers-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-talla-ndiaye",
+      "name": "Talla Ndiaye",
+      "clubId": "liverpool",
+      "position": "ZAG",
+      "asset": "/assets/players/talla-ndiaye-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-wellity-lucky",
+      "name": "Wellity Lucky",
+      "clubId": "liverpool",
+      "position": "ZAG",
+      "asset": "/assets/players/wellity-lucky-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-james-mcconnell",
+      "name": "James McConnell",
+      "clubId": "liverpool",
+      "position": "VOL",
+      "asset": "/assets/players/james-mcconnell-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-trey-nyoni",
+      "name": "Trey Nyoni",
+      "clubId": "liverpool",
+      "position": "MEI",
+      "asset": "/assets/players/trey-nyoni-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-michael-laffey",
+      "name": "Michael Laffey",
+      "clubId": "liverpool",
+      "position": "MEI",
+      "asset": "/assets/players/michael-laffey-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-victor-munoz",
+      "name": "Victor Muñoz",
+      "clubId": "liverpool",
+      "position": "ATA",
+      "asset": "/assets/players/victor-munoz-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-bradley-barcola",
+      "name": "Bradley Barcola",
+      "clubId": "liverpool",
+      "position": "ATA",
+      "asset": "/assets/players/bradley-barcola-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-lewis-koumas",
+      "name": "Lewis Koumas",
+      "clubId": "liverpool",
+      "position": "ATA",
+      "asset": "/assets/players/lewis-koumas-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-rio-ngumoha",
+      "name": "Rio Ngumoha",
+      "clubId": "liverpool",
+      "position": "ATA",
+      "asset": "/assets/players/rio-ngumoha-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-jayden-danns",
+      "name": "Jayden Danns",
+      "clubId": "liverpool",
+      "position": "ATA",
+      "asset": "/assets/players/jayden-danns-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-liverpool-joshua-sonni-lambie",
+      "name": "Joshua Sonni-Lambie",
+      "clubId": "liverpool",
+      "position": "ATA",
+      "asset": "/assets/players/joshua-sonni-lambie-liverpool.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-marcus-bettinelli",
+      "name": "Marcus Bettinelli",
+      "clubId": "manchester-city",
+      "position": "GOL",
+      "asset": "/assets/players/marcus-bettinelli-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-geronimo-rulli",
+      "name": "Gerónimo Rulli",
+      "clubId": "manchester-city",
+      "position": "GOL",
+      "asset": "/assets/players/geronimo-rulli-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-max-edgar-chabot",
+      "name": "Max-Edgar Chabot",
+      "clubId": "manchester-city",
+      "position": "GOL",
+      "asset": "/assets/players/max-edgar-chabot-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-kaden-braithwaite",
+      "name": "Kaden Braithwaite",
+      "clubId": "manchester-city",
+      "position": "ZAG",
+      "asset": "/assets/players/kaden-braithwaite-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-ayyoub-bouaddi",
+      "name": "Ayyoub Bouaddi",
+      "clubId": "manchester-city",
+      "position": "VOL",
+      "asset": "/assets/players/ayyoub-bouaddi-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-floyd-samba",
+      "name": "Floyd Samba",
+      "clubId": "manchester-city",
+      "position": "MEI",
+      "asset": "/assets/players/floyd-samba-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-dexter-oliver",
+      "name": "Dexter Oliver",
+      "clubId": "manchester-city",
+      "position": "MEI",
+      "asset": "/assets/players/dexter-oliver-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-iliman-ndiaye",
+      "name": "Iliman Ndiaye",
+      "clubId": "manchester-city",
+      "position": "ATA",
+      "asset": "/assets/players/iliman-ndiaye-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-allan",
+      "name": "Allan",
+      "clubId": "manchester-city",
+      "position": "ATA",
+      "asset": "/assets/players/allan-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-city-ryan-mcaidoo",
+      "name": "Ryan McAidoo",
+      "clubId": "manchester-city",
+      "position": "ATA",
+      "asset": "/assets/players/ryan-mcaidoo-manchester-city.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-karl-darlow",
+      "name": "Karl Darlow",
+      "clubId": "manchester-united",
+      "position": "GOL",
+      "asset": "/assets/players/karl-darlow-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-tom-heaton",
+      "name": "Tom Heaton",
+      "clubId": "manchester-united",
+      "position": "GOL",
+      "asset": "/assets/players/tom-heaton-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-dermot-mee",
+      "name": "Dermot Mee",
+      "clubId": "manchester-united",
+      "position": "GOL",
+      "asset": "/assets/players/dermot-mee-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-luke-shaw",
+      "name": "Luke Shaw",
+      "clubId": "manchester-united",
+      "position": "ZAG",
+      "asset": "/assets/players/luke-shaw-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-ayden-heaven",
+      "name": "Ayden Heaven",
+      "clubId": "manchester-united",
+      "position": "ZAG",
+      "asset": "/assets/players/ayden-heaven-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-harry-amass",
+      "name": "Harry Amass",
+      "clubId": "manchester-united",
+      "position": "ZAG",
+      "asset": "/assets/players/harry-amass-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-jaydan-kamason",
+      "name": "Jaydan Kamason",
+      "clubId": "manchester-united",
+      "position": "ZAG",
+      "asset": "/assets/players/jaydan-kamason-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-daniel-armer",
+      "name": "Daniel Armer",
+      "clubId": "manchester-united",
+      "position": "ZAG",
+      "asset": "/assets/players/daniel-armer-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-reece-munro",
+      "name": "Reece Munro",
+      "clubId": "manchester-united",
+      "position": "ZAG",
+      "asset": "/assets/players/reece-munro-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-richard-eckersley",
+      "name": "Richard Eckersley",
+      "clubId": "manchester-united",
+      "position": "ZAG",
+      "asset": "/assets/players/richard-eckersley-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-andrey-santos",
+      "name": "Andrey Santos",
+      "clubId": "manchester-united",
+      "position": "VOL",
+      "asset": "/assets/players/andrey-santos-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-carlos-baleba",
+      "name": "Carlos Baleba",
+      "clubId": "manchester-united",
+      "position": "VOL",
+      "asset": "/assets/players/carlos-baleba-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-manuel-ugarte",
+      "name": "Manuel Ugarte",
+      "clubId": "manchester-united",
+      "position": "VOL",
+      "asset": "/assets/players/manuel-ugarte-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-youri-tielemans",
+      "name": "Youri Tielemans",
+      "clubId": "manchester-united",
+      "position": "MEI",
+      "asset": "/assets/players/youri-tielemans-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-jack-fletcher",
+      "name": "Jack Fletcher",
+      "clubId": "manchester-united",
+      "position": "MEI",
+      "asset": "/assets/players/jack-fletcher-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-tyler-fletcher",
+      "name": "Tyler Fletcher",
+      "clubId": "manchester-united",
+      "position": "MEI",
+      "asset": "/assets/players/tyler-fletcher-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-jim-thwaites",
+      "name": "Jim Thwaites",
+      "clubId": "manchester-united",
+      "position": "MEI",
+      "asset": "/assets/players/jim-thwaites-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-tynan-thompson",
+      "name": "Tynan Thompson",
+      "clubId": "manchester-united",
+      "position": "ATA",
+      "asset": "/assets/players/tynan-thompson-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-manchester-united-shea-lacey",
+      "name": "Shea Lacey",
+      "clubId": "manchester-united",
+      "position": "ATA",
+      "asset": "/assets/players/shea-lacey-manchester-united.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-lukas-hornicek",
+      "name": "Lukáš Horníček",
+      "clubId": "newcastle",
+      "position": "GOL",
+      "asset": "/assets/players/lukas-hornicek-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-ewen-jaouen",
+      "name": "Ewen Jaouen",
+      "clubId": "newcastle",
+      "position": "GOL",
+      "asset": "/assets/players/ewen-jaouen-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-mark-gillespie",
+      "name": "Mark Gillespie",
+      "clubId": "newcastle",
+      "position": "GOL",
+      "asset": "/assets/players/mark-gillespie-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-malick-thiaw",
+      "name": "Malick Thiaw",
+      "clubId": "newcastle",
+      "position": "ZAG",
+      "asset": "/assets/players/malick-thiaw-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-amar-dedic",
+      "name": "Amar Dedić",
+      "clubId": "newcastle",
+      "position": "ZAG",
+      "asset": "/assets/players/amar-dedic-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-miodrag-pivas",
+      "name": "Miodrag Pivas",
+      "clubId": "newcastle",
+      "position": "ZAG",
+      "asset": "/assets/players/miodrag-pivas-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-nico-gonzalez",
+      "name": "Nico González",
+      "clubId": "newcastle",
+      "position": "VOL",
+      "asset": "/assets/players/nico-gonzalez-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-sean-steur",
+      "name": "Sean Steur",
+      "clubId": "newcastle",
+      "position": "VOL",
+      "asset": "/assets/players/sean-steur-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-joe-willock",
+      "name": "Joe Willock",
+      "clubId": "newcastle",
+      "position": "VOL",
+      "asset": "/assets/players/joe-willock-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-lewis-miley",
+      "name": "Lewis Miley",
+      "clubId": "newcastle",
+      "position": "VOL",
+      "asset": "/assets/players/lewis-miley-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-aladji-bamba",
+      "name": "Aladji Bamba",
+      "clubId": "newcastle",
+      "position": "MEI",
+      "asset": "/assets/players/aladji-bamba-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-jacob-murphy",
+      "name": "Jacob Murphy",
+      "clubId": "newcastle",
+      "position": "MEI",
+      "asset": "/assets/players/jacob-murphy-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-jacob-ramsey",
+      "name": "Jacob Ramsey",
+      "clubId": "newcastle",
+      "position": "MEI",
+      "asset": "/assets/players/jacob-ramsey-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-mason-miley",
+      "name": "Mason Miley",
+      "clubId": "newcastle",
+      "position": "MEI",
+      "asset": "/assets/players/mason-miley-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-bazoumana-toure",
+      "name": "Bazoumana Touré",
+      "clubId": "newcastle",
+      "position": "ATA",
+      "asset": "/assets/players/bazoumana-toure-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-matias-fernandez-pardo",
+      "name": "Matías Fernández-Pardo",
+      "clubId": "newcastle",
+      "position": "ATA",
+      "asset": "/assets/players/matias-fernandez-pardo-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-kyran-thompson",
+      "name": "Kyran Thompson",
+      "clubId": "newcastle",
+      "position": "ATA",
+      "asset": "/assets/players/kyran-thompson-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-vakhtang-salia",
+      "name": "Vakhtang Salia",
+      "clubId": "newcastle",
+      "position": "ATA",
+      "asset": "/assets/players/vakhtang-salia-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-afner-ca",
+      "name": "Afner Ca",
+      "clubId": "newcastle",
+      "position": "ATA",
+      "asset": "/assets/players/afner-ca-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-newcastle-michael-mills",
+      "name": "Michael Mills",
+      "clubId": "newcastle",
+      "position": "ATA",
+      "asset": "/assets/players/michael-mills-newcastle.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-john-victor",
+      "name": "John Victor",
+      "clubId": "nottingham-forest",
+      "position": "GOL",
+      "asset": "/assets/players/john-victor-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-matz-sels",
+      "name": "Matz Sels",
+      "clubId": "nottingham-forest",
+      "position": "GOL",
+      "asset": "/assets/players/matz-sels-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-steven-benda",
+      "name": "Steven Benda",
+      "clubId": "nottingham-forest",
+      "position": "GOL",
+      "asset": "/assets/players/steven-benda-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-ousmane-diomande",
+      "name": "Ousmane Diomande",
+      "clubId": "nottingham-forest",
+      "position": "ZAG",
+      "asset": "/assets/players/ousmane-diomande-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-neco-williams",
+      "name": "Neco Williams",
+      "clubId": "nottingham-forest",
+      "position": "ZAG",
+      "asset": "/assets/players/neco-williams-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-murillo",
+      "name": "Murillo",
+      "clubId": "nottingham-forest",
+      "position": "ZAG",
+      "asset": "/assets/players/murillo-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-jair-cunha",
+      "name": "Jair Cunha",
+      "clubId": "nottingham-forest",
+      "position": "ZAG",
+      "asset": "/assets/players/jair-cunha-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-luca-netz",
+      "name": "Luca Netz",
+      "clubId": "nottingham-forest",
+      "position": "ZAG",
+      "asset": "/assets/players/luca-netz-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-daniel-munoz",
+      "name": "Daniel Muñoz",
+      "clubId": "nottingham-forest",
+      "position": "ZAG",
+      "asset": "/assets/players/daniel-munoz-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-nikola-milenkovic",
+      "name": "Nikola Milenković",
+      "clubId": "nottingham-forest",
+      "position": "ZAG",
+      "asset": "/assets/players/nikola-milenkovic-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-ola-aina",
+      "name": "Ola Aina",
+      "clubId": "nottingham-forest",
+      "position": "ZAG",
+      "asset": "/assets/players/ola-aina-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-nicolo-savona",
+      "name": "Nicolò Savona",
+      "clubId": "nottingham-forest",
+      "position": "ZAG",
+      "asset": "/assets/players/nicolo-savona-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-ibrahim-sangare",
+      "name": "Ibrahim Sangaré",
+      "clubId": "nottingham-forest",
+      "position": "VOL",
+      "asset": "/assets/players/ibrahim-sangare-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-nicolas-dominguez",
+      "name": "Nicolás Domínguez",
+      "clubId": "nottingham-forest",
+      "position": "VOL",
+      "asset": "/assets/players/nicolas-dominguez-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-xaver-schlager",
+      "name": "Xaver Schlager",
+      "clubId": "nottingham-forest",
+      "position": "VOL",
+      "asset": "/assets/players/xaver-schlager-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-ryan-yates",
+      "name": "Ryan Yates",
+      "clubId": "nottingham-forest",
+      "position": "VOL",
+      "asset": "/assets/players/ryan-yates-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-morgan-gibbs-white",
+      "name": "Morgan Gibbs-White",
+      "clubId": "nottingham-forest",
+      "position": "MEI",
+      "asset": "/assets/players/morgan-gibbs-white-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-james-mcatee",
+      "name": "James McAtee",
+      "clubId": "nottingham-forest",
+      "position": "MEI",
+      "asset": "/assets/players/james-mcatee-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-grady-mcdonnell",
+      "name": "Grady McDonnell",
+      "clubId": "nottingham-forest",
+      "position": "MEI",
+      "asset": "/assets/players/grady-mcdonnell-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-callum-hudson-odoi",
+      "name": "Callum Hudson-Odoi",
+      "clubId": "nottingham-forest",
+      "position": "ATA",
+      "asset": "/assets/players/callum-hudson-odoi-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-chris-wood",
+      "name": "Chris Wood",
+      "clubId": "nottingham-forest",
+      "position": "ATA",
+      "asset": "/assets/players/chris-wood-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-igor-jesus",
+      "name": "Igor Jesus",
+      "clubId": "nottingham-forest",
+      "position": "ATA",
+      "asset": "/assets/players/igor-jesus-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-dan-ndoye",
+      "name": "Dan Ndoye",
+      "clubId": "nottingham-forest",
+      "position": "ATA",
+      "asset": "/assets/players/dan-ndoye-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-arnaud-kalimuendo",
+      "name": "Arnaud Kalimuendo",
+      "clubId": "nottingham-forest",
+      "position": "ATA",
+      "asset": "/assets/players/arnaud-kalimuendo-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-nottingham-forest-liam-delap",
+      "name": "Liam Delap",
+      "clubId": "nottingham-forest",
+      "position": "ATA",
+      "asset": "/assets/players/liam-delap-nottingham-forest.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-antonin-kinsky",
+      "name": "Antonín Kinský",
+      "clubId": "tottenham",
+      "position": "GOL",
+      "asset": "/assets/players/antonin-kinsky-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-martin-dubravka",
+      "name": "Martin Dúbravka",
+      "clubId": "tottenham",
+      "position": "GOL",
+      "asset": "/assets/players/martin-dubravka-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-brandon-austin",
+      "name": "Brandon Austin",
+      "clubId": "tottenham",
+      "position": "GOL",
+      "asset": "/assets/players/brandon-austin-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-luca-gunter",
+      "name": "Luca Gunter",
+      "clubId": "tottenham",
+      "position": "GOL",
+      "asset": "/assets/players/luca-gunter-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-andy-robertson",
+      "name": "Andy Robertson",
+      "clubId": "tottenham",
+      "position": "ZAG",
+      "asset": "/assets/players/andy-robertson-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-tosin-adarabioyo",
+      "name": "Tosin Adarabioyo",
+      "clubId": "tottenham",
+      "position": "ZAG",
+      "asset": "/assets/players/tosin-adarabioyo-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-marcos-senesi",
+      "name": "Marcos Senesi",
+      "clubId": "tottenham",
+      "position": "ZAG",
+      "asset": "/assets/players/marcos-senesi-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-jan-paul-van-hecke",
+      "name": "Jan Paul van Hecke",
+      "clubId": "tottenham",
+      "position": "ZAG",
+      "asset": "/assets/players/jan-paul-van-hecke-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-destiny-udogie",
+      "name": "Destiny Udogie",
+      "clubId": "tottenham",
+      "position": "ZAG",
+      "asset": "/assets/players/destiny-udogie-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-ben-davies",
+      "name": "Ben Davies",
+      "clubId": "tottenham",
+      "position": "ZAG",
+      "asset": "/assets/players/ben-davies-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-archie-gray",
+      "name": "Archie Gray",
+      "clubId": "tottenham",
+      "position": "VOL",
+      "asset": "/assets/players/archie-gray-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-lucas-bergvall",
+      "name": "Lucas Bergvall",
+      "clubId": "tottenham",
+      "position": "VOL",
+      "asset": "/assets/players/lucas-bergvall-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-mateus-fernandes",
+      "name": "Mateus Fernandes",
+      "clubId": "tottenham",
+      "position": "VOL",
+      "asset": "/assets/players/mateus-fernandes-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-mykhailo-mudryk",
+      "name": "Mykhailo Mudryk",
+      "clubId": "tottenham",
+      "position": "MEI",
+      "asset": "/assets/players/mykhailo-mudryk-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-callum-olusesi",
+      "name": "Callum Olusesi",
+      "clubId": "tottenham",
+      "position": "MEI",
+      "asset": "/assets/players/callum-olusesi-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-luca-williams-barnett",
+      "name": "Luca Williams-Barnett",
+      "clubId": "tottenham",
+      "position": "MEI",
+      "asset": "/assets/players/luca-williams-barnett-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-richarlison",
+      "name": "Richarlison",
+      "clubId": "tottenham",
+      "position": "ATA",
+      "asset": "/assets/players/richarlison-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-mathys-tel",
+      "name": "Mathys Tel",
+      "clubId": "tottenham",
+      "position": "ATA",
+      "asset": "/assets/players/mathys-tel-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-tottenham-wilson-odobert",
+      "name": "Wilson Odobert",
+      "clubId": "tottenham",
+      "position": "ATA",
+      "asset": "/assets/players/wilson-odobert-tottenham.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-simon-moore",
+      "name": "Simon Moore",
+      "clubId": "sunderland",
+      "position": "GOL",
+      "asset": "/assets/players/simon-moore-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-robin-roefs",
+      "name": "Robin Roefs",
+      "clubId": "sunderland",
+      "position": "GOL",
+      "asset": "/assets/players/robin-roefs-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-melker-ellborg",
+      "name": "Melker Ellborg",
+      "clubId": "sunderland",
+      "position": "GOL",
+      "asset": "/assets/players/melker-ellborg-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-joe-cowan",
+      "name": "Joe Cowan",
+      "clubId": "sunderland",
+      "position": "GOL",
+      "asset": "/assets/players/joe-cowan-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-kevin-danso",
+      "name": "Kevin Danso",
+      "clubId": "sunderland",
+      "position": "ZAG",
+      "asset": "/assets/players/kevin-danso-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-dan-ballard",
+      "name": "Dan Ballard",
+      "clubId": "sunderland",
+      "position": "ZAG",
+      "asset": "/assets/players/dan-ballard-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-dayann-methalie",
+      "name": "Dayann Méthalie",
+      "clubId": "sunderland",
+      "position": "ZAG",
+      "asset": "/assets/players/dayann-methalie-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-thomas-meunier",
+      "name": "Thomas Meunier",
+      "clubId": "sunderland",
+      "position": "ZAG",
+      "asset": "/assets/players/thomas-meunier-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-omar-alderete",
+      "name": "Omar Alderete",
+      "clubId": "sunderland",
+      "position": "ZAG",
+      "asset": "/assets/players/omar-alderete-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-reinildo-mandava",
+      "name": "Reinildo Mandava",
+      "clubId": "sunderland",
+      "position": "ZAG",
+      "asset": "/assets/players/reinildo-mandava-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-nordi-mukiele",
+      "name": "Nordi Mukiele",
+      "clubId": "sunderland",
+      "position": "ZAG",
+      "asset": "/assets/players/nordi-mukiele-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-trai-hume",
+      "name": "Trai Hume",
+      "clubId": "sunderland",
+      "position": "ZAG",
+      "asset": "/assets/players/trai-hume-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-jenson-jones",
+      "name": "Jenson Jones",
+      "clubId": "sunderland",
+      "position": "ZAG",
+      "asset": "/assets/players/jenson-jones-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-alan-browne",
+      "name": "Alan Browne",
+      "clubId": "sunderland",
+      "position": "VOL",
+      "asset": "/assets/players/alan-browne-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-luke-o-nien",
+      "name": "Luke O’Nien",
+      "clubId": "sunderland",
+      "position": "VOL",
+      "asset": "/assets/players/luke-o-nien-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-habib-diarra",
+      "name": "Habib Diarra",
+      "clubId": "sunderland",
+      "position": "VOL",
+      "asset": "/assets/players/habib-diarra-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-noah-sadiki",
+      "name": "Noah Sadiki",
+      "clubId": "sunderland",
+      "position": "VOL",
+      "asset": "/assets/players/noah-sadiki-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-granit-xhaka",
+      "name": "Granit Xhaka",
+      "clubId": "sunderland",
+      "position": "VOL",
+      "asset": "/assets/players/granit-xhaka-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-chris-rigg",
+      "name": "Chris Rigg",
+      "clubId": "sunderland",
+      "position": "MEI",
+      "asset": "/assets/players/chris-rigg-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-enzo-le-fee",
+      "name": "Enzo Le Fée",
+      "clubId": "sunderland",
+      "position": "MEI",
+      "asset": "/assets/players/enzo-le-fee-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-jules-ahoka",
+      "name": "Jules Ahoka",
+      "clubId": "sunderland",
+      "position": "MEI",
+      "asset": "/assets/players/jules-ahoka-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-jack-whittaker",
+      "name": "Jack Whittaker",
+      "clubId": "sunderland",
+      "position": "MEI",
+      "asset": "/assets/players/jack-whittaker-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-archie-lightfoot",
+      "name": "Archie Lightfoot",
+      "clubId": "sunderland",
+      "position": "MEI",
+      "asset": "/assets/players/archie-lightfoot-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-tom-proctor",
+      "name": "Tom Proctor",
+      "clubId": "sunderland",
+      "position": "MEI",
+      "asset": "/assets/players/tom-proctor-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-chemsdine-talbi",
+      "name": "Chemsdine Talbi",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/chemsdine-talbi-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-brian-brobbey",
+      "name": "Brian Brobbey",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/brian-brobbey-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-nilson-angulo",
+      "name": "Nilson Angulo",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/nilson-angulo-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-romaine-mundle",
+      "name": "Romaine Mundle",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/romaine-mundle-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-wilson-isidor",
+      "name": "Wilson Isidor",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/wilson-isidor-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-jocelin-ta-bi",
+      "name": "Jocelin Ta Bi",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/jocelin-ta-bi-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-malick-fofana",
+      "name": "Malick Fofana",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/malick-fofana-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-trey-samuel-ogunsuyi",
+      "name": "Trey Samuel-Ogunsuyi",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/trey-samuel-ogunsuyi-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-felix-scott",
+      "name": "Felix Scott",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/felix-scott-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-juan-angulo",
+      "name": "Juan Angulo",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/juan-angulo-sunderland.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pl-sunderland-tymur-tutierov",
+      "name": "Tymur Tutierov",
+      "clubId": "sunderland",
+      "position": "ATA",
+      "asset": "/assets/players/tymur-tutierov-sunderland.png",
+      "imageStatus": "placeholder"
     }
   ],
-  "updatedAt": "2026-12-20T23:55:21-0300",
+  "updatedAt": "2026-12-21T01:08:38-0300",
   "realPortraitCount": 260
 }

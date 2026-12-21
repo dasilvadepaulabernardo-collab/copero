@@ -1,6 +1,7 @@
 import { CLUBS, getClubById } from './clubs';
 import { generatePlayerAttributes, normalizePlayerAttributes } from './playerAttributes';
 import { Club, LeagueId, Position, PlayerAttributeValues, GoalkeeperPlayerAttributes, OutfieldPlayerAttributes, TransferOffer, WorldPlayerDevelopment } from './types';
+import { PREMIER_LEAGUE_SQUAD_2026_27 } from './premierLeagueSquads2026_27';
 
 export interface WorldPlayer {
   id: string;
@@ -29,7 +30,7 @@ export interface WorldTransferRecord {
   reason: string;
 }
 
-const realPlayers: WorldPlayer[] = [
+const legacyPlayers: WorldPlayer[] = [
   // Premier League 2026/27 squads. Internal overall values are game estimates, not official ratings.
   { id: 'haaland', name: 'Erling Haaland', clubId: 'manchester-city', position: 'ATA', age: 26, overall: 96, nationality: 'Noruega', weeklySalaryBRL: 3500000, source: 'official-squad-2026-27' },
   { id: 'donnarumma', name: 'Gianluigi Donnarumma', clubId: 'manchester-city', position: 'GOL', age: 27, overall: 91, nationality: 'Itália', source: 'official-squad-2026-27' },
@@ -356,6 +357,46 @@ const realPlayers: WorldPlayer[] = [
   { id: 'mauricio-morelli-botafogo-sp', name: 'Everton Morelli', clubId: 'botafogo-sp', position: 'VOL', age: 28, overall: 74, nationality: 'Brasil', source: 'cbf-2026' },
 ];
 
+// Rebuild the Premier League roster from the official 2026/27 club squad pages.
+// Keep established IDs, ages, internal Overall estimates and nationality for existing
+// Copero records; new entries receive neutral age/rating defaults until individually
+// calibrated. Names and broad positions are the official roster data.
+const PREMIER_LEAGUE_CLUB_IDS = new Set(CLUBS.filter((club) => club.leagueId === 'PREMIER_LEAGUE').map((club) => club.id));
+const legacyPremierLeaguePlayers = legacyPlayers.filter((player) => PREMIER_LEAGUE_CLUB_IDS.has(player.clubId));
+const legacyPremierLeagueByName = new Map(legacyPremierLeaguePlayers.map((player) => [
+  player.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(),
+  player,
+]));
+function playerSlug(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function stableRosterVariation(value: string): number {
+  return (hashString(value) % 5) - 2;
+}
+const premierLeaguePlayers: WorldPlayer[] = PREMIER_LEAGUE_SQUAD_2026_27.map((entry) => {
+  const normalizedName = entry.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const previous = legacyPremierLeagueByName.get(normalizedName);
+  const club = getClubById(entry.clubId);
+  const clubLevel = Math.round((club.prestige + club.attack + club.defense) / 3);
+  const id = previous?.id ?? `pl-${entry.clubId}-${playerSlug(entry.name)}`;
+  return {
+    id,
+    name: entry.name,
+    clubId: entry.clubId,
+    position: entry.position,
+    age: previous?.age ?? 24,
+    overall: previous?.overall ?? Math.max(55, Math.min(86, clubLevel - 3 + stableRosterVariation(id))),
+    nationality: previous?.nationality ?? entry.nationality ?? '',
+    weeklySalaryBRL: previous?.weeklySalaryBRL,
+    salarySource: previous?.salarySource,
+    source: 'official-squad-2026-27',
+  };
+});
+const realPlayers: WorldPlayer[] = [
+  ...legacyPlayers.filter((player) => !PREMIER_LEAGUE_CLUB_IDS.has(player.clubId)),
+  ...premierLeaguePlayers,
+];
+
 // Player attributes are generated locally from the player's position, age and squad level.
 for (const player of realPlayers) {
   if (player.weeklySalaryBRL) {
@@ -377,6 +418,9 @@ function hashString(value: string): number {
 }
 
 function generatedSquadMembers(club: Club, existingPlayers: readonly WorldPlayer[] = []): WorldPlayer[] {
+  // Premier League squads are fully populated from the official 2026/27 roster list.
+  // Never append synthetic names to these clubs (e.g. random 'Guilherme Ferreira').
+  if (club.leagueId === 'PREMIER_LEAGUE') return [];
   // Reserve players should provide realistic squad depth without out-rating the
   // club's established starters just because the club has high prestige.
   const baseLevel = Math.round((club.prestige + club.attack + club.defense) / 3) - 6;

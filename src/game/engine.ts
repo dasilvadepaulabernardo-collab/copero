@@ -5171,7 +5171,7 @@ export function buildWorldTransferPressCopy(
     `${displayName} inicia novo ciclo após saída do ${fromClub.shortName}`,
   ]);
   const salaryText = pick([
-    `O salário semanal estimado no novo vínculo é de R$ ${move.weeklySalaryBRL.toLocaleString('pt-BR')}.`,
+    `O salário semanal estimado no novo vínculo é de R$ ${move.weeklySalaryBRL.toLocaleString('pt-BR')} por semana.`,
     `A remuneração prevista é de aproximadamente R$ ${move.weeklySalaryBRL.toLocaleString('pt-BR')} por semana.`,
     `O acordo foi projetado em R$ ${move.weeklySalaryBRL.toLocaleString('pt-BR')} semanais.`,
   ]);
