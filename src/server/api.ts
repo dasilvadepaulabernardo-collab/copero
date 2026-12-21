@@ -140,6 +140,15 @@ export function createApiRouter(runtime = 'express'): ReturnType<typeof express.
   const normalizePlayerName = (value: string) => value
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLocaleLowerCase('en-US').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  // Exact verified images for Sunderland players whose generic provider lookup returned no result.
+  // Wikimedia Commons files are used because each file page identifies the depicted player.
+  const CURATED_PLAYER_PORTRAITS: Readonly<Record<string, string>> = {
+    'dan ballard': 'https://upload.wikimedia.org/wikipedia/commons/4/40/Daniel_Ballard_Leeds_v_Sunderland_30_July_2026-141_%28cropped%29.jpg',
+    'archie lightfoot': 'https://upload.wikimedia.org/wikipedia/commons/c/cb/Archie_Lightfoot_Leeds_v_Sunderland_30_July_2026-016.jpg',
+    'jenson jones': 'https://upload.wikimedia.org/wikipedia/commons/5/58/Jenson_Jones_Leeds_v_Sunderland_30_July_2026-191.jpg',
+  };
+
   const safePortraitUrl = (value: unknown): string | null => {
     if (typeof value !== 'string' || !value.trim()) return null;
     try {
@@ -188,6 +197,14 @@ export function createApiRouter(runtime = 'express'): ReturnType<typeof express.
       return;
     }
     const key = normalizePlayerName(name);
+    const curatedPortraitUrl = safePortraitUrl(CURATED_PLAYER_PORTRAITS[key]);
+    if (curatedPortraitUrl) {
+      // Prefer this exact player-specific result over ambiguous generic searches or stale negative cache entries.
+      portraitCache.set(key, { url: curatedPortraitUrl, expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000 });
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.json({ imageUrl: curatedPortraitUrl, cached: false });
+      return;
+    }
     const forceRefresh = req.query.refresh === '1';
     const excludedImageUrl = safePortraitUrl(req.query.exclude);
     const usablePortraitUrl = (value: unknown): string | null => {
