@@ -1,0 +1,2685 @@
+{
+  "version": 1,
+  "description": "PNG de avatar provisório por jogador do cadastro real. O script de download substitui pelos retratos reais encontrados.",
+  "playerCount": 302,
+  "players": [
+    {
+      "id": "haaland",
+      "name": "Erling Haaland",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/haaland.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/e8cart1789115621.png"
+    },
+    {
+      "id": "donnarumma",
+      "name": "Gianluigi Donnarumma",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/donnarumma.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/f5rne61789053799.png"
+    },
+    {
+      "id": "ruben-dias",
+      "name": "Rúben Dias",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/ruben-dias.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/tmtas31789117560.png"
+    },
+    {
+      "id": "gvardiol",
+      "name": "Joško Gvardiol",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/gvardiol.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/jizw6i1789117808.png"
+    },
+    {
+      "id": "foden",
+      "name": "Phil Foden",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/foden.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/acp1s31789117935.png"
+    },
+    {
+      "id": "rodri",
+      "name": "Rodri",
+      "clubId": "barcelona",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/rodri.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Rodri_Argentina_v_Spain_19_July_2026-187_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "cherki",
+      "name": "Rayan Cherki",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/cherki.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/wqaxi41789117883.png"
+    },
+    {
+      "id": "doku",
+      "name": "Jérémy Doku",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/doku.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/90zxt31789118332.png"
+    },
+    {
+      "id": "semenyo",
+      "name": "Antoine Semenyo",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/semenyo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/cx612n1789117038.png"
+    },
+    {
+      "id": "enzo-city",
+      "name": "Enzo Fernández",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/enzo-city.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/d49y2d1789054180.png"
+    },
+    {
+      "id": "raya",
+      "name": "David Raya",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/raya.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/esy9341788606559.png"
+    },
+    {
+      "id": "saliba",
+      "name": "William Saliba",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/saliba.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/pnctap1788606629.png"
+    },
+    {
+      "id": "gabriel-mag",
+      "name": "Gabriel Magalhães",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/gabriel-mag.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Gabriel_Magalhaes_Brazil_V_Morocco_13_June_2026-132_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "rice",
+      "name": "Declan Rice",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/rice.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/v1ijg61788607059.png"
+    },
+    {
+      "id": "odegaard",
+      "name": "Martin Ødegaard",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/odegaard.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/0dp1xj1788606745.png"
+    },
+    {
+      "id": "saka",
+      "name": "Bukayo Saka",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/saka.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/7np7651788606735.png"
+    },
+    {
+      "id": "gyokeres",
+      "name": "Viktor Gyökeres",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/gyokeres.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/teyanm1788606898.png"
+    },
+    {
+      "id": "zubimendi",
+      "name": "Martín Zubimendi",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/zubimendi.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/to278z1788607039.png"
+    },
+    {
+      "id": "alisson",
+      "name": "Alisson Becker",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/alisson.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/xj6j4o1788592263.png"
+    },
+    {
+      "id": "van-dijk",
+      "name": "Virgil van Dijk",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/van-dijk.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/0yunf31788550981.png"
+    },
+    {
+      "id": "konate",
+      "name": "Ibrahima Konaté",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/konate.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ffno6e1788113224.png"
+    },
+    {
+      "id": "mac-allister",
+      "name": "Alexis Mac Allister",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mac-allister.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/t0d3bt1788551187.png"
+    },
+    {
+      "id": "szoboszlai",
+      "name": "Dominik Szoboszlai",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/szoboszlai.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ummq671788551244.png"
+    },
+    {
+      "id": "wirtz",
+      "name": "Florian Wirtz",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/wirtz.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/njg95e1788551216.png"
+    },
+    {
+      "id": "isak",
+      "name": "Alexander Isak",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/isak.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/x5czue1788551058.png"
+    },
+    {
+      "id": "gakpo",
+      "name": "Cody Gakpo",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/gakpo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/lnikpg1788551025.png"
+    },
+    {
+      "id": "lammens",
+      "name": "Senne Lammens",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/lammens.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/oeha4x1789119701.png"
+    },
+    {
+      "id": "de-ligt",
+      "name": "Matthijs de Ligt",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/de-ligt.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/tunblk1789119820.png"
+    },
+    {
+      "id": "lisandro",
+      "name": "Lisandro Martínez",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/lisandro.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/gfwp7z1789119870.png"
+    },
+    {
+      "id": "bruno-fernandes",
+      "name": "Bruno Fernandes",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/bruno-fernandes.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/utrk0y1789119923.png"
+    },
+    {
+      "id": "mbeumo",
+      "name": "Bryan Mbeumo",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mbeumo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ajz1961789120176.png"
+    },
+    {
+      "id": "cunha",
+      "name": "Matheus Cunha",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/cunha.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/i9s5nj1789119955.png"
+    },
+    {
+      "id": "sesko",
+      "name": "Benjamin Šeško",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/sesko.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/71xbb31789120433.png"
+    },
+    {
+      "id": "palmer",
+      "name": "Cole Palmer",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/palmer.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/q6nnho1787689956.png"
+    },
+    {
+      "id": "caicedo",
+      "name": "Moisés Caicedo",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/caicedo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/7bn8ym1787691033.png"
+    },
+    {
+      "id": "joao-pedro",
+      "name": "João Pedro",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/joao-pedro.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "pedro-neto",
+      "name": "Pedro Neto",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/pedro-neto.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/18k5961787691461.png"
+    },
+    {
+      "id": "emiliano-martinez",
+      "name": "Emiliano Martínez",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/emiliano-martinez.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/8434nm1793651449.png"
+    },
+    {
+      "id": "xavi-simons",
+      "name": "Xavi Simons",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/xavi-simons.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/rux5hi1789397105.png"
+    },
+    {
+      "id": "gallagher",
+      "name": "Conor Gallagher",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/gallagher.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/63dodn1789397197.png"
+    },
+    {
+      "id": "kulusevski",
+      "name": "Dejan Kulusevski",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/kulusevski.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/8gyvc51789397452.png"
+    },
+    {
+      "id": "kudus",
+      "name": "Mohammed Kudus",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/kudus.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ctfe0m1789397551.png"
+    },
+    {
+      "id": "solanke",
+      "name": "Dominic Solanke",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/solanke.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/0rhuef1789397465.png"
+    },
+    {
+      "id": "pope",
+      "name": "Nick Pope",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/pope.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/tf13g91789128149.png"
+    },
+    {
+      "id": "botman",
+      "name": "Sven Botman",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/botman.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/bss1so1789128236.png"
+    },
+    {
+      "id": "tonali",
+      "name": "Sandro Tonali",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/tonali.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/v6r6dh1789397617.png"
+    },
+    {
+      "id": "elanga",
+      "name": "Anthony Elanga",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/elanga.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/d3ico61789128529.png"
+    },
+    {
+      "id": "garnacho",
+      "name": "Alejandro Garnacho",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/garnacho.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/diaokn1788605013.png"
+    },
+    {
+      "id": "pau-torres",
+      "name": "Pau Torres",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/pau-torres.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/22c2mj1788604806.png"
+    },
+    {
+      "id": "kamara",
+      "name": "Boubacar Kamara",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/kamara.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ob3iqq1788604973.png"
+    },
+    {
+      "id": "nicolas-jackson",
+      "name": "Nicolas Jackson",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/nicolas-jackson.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/5mm5kn1788603996.png"
+    },
+    {
+      "id": "dimitrievski-valencia",
+      "name": "Stole Dimitrievski",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/dimitrievski-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/8eyt961762864188.png"
+    },
+    {
+      "id": "cristian-rivero",
+      "name": "Cristian Rivero",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/cristian-rivero.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/x93xlt1762865791.png"
+    },
+    {
+      "id": "kayne-van-oevelen",
+      "name": "Kayne van Oevelen",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/kayne-van-oevelen.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/tfd1ys1793976512.png"
+    },
+    {
+      "id": "copete-valencia",
+      "name": "José Manuel Arias Copete",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/copete-valencia.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "diakhaby-valencia",
+      "name": "Mouctar Diakhaby",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/diakhaby-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/arrhty1762864171.png"
+    },
+    {
+      "id": "cesar-tarrega",
+      "name": "César Tárrega",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/cesar-tarrega.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "justin-de-haas",
+      "name": "Justin de Haas",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/justin-de-haas.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ppyuud1793974833.png"
+    },
+    {
+      "id": "jose-gaya-valencia",
+      "name": "José Gayà",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/jose-gaya-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Real_Valladolid-Valencia_CF%2C_2019-05-18_%2831%29_%28better_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "dimitri-foulquier",
+      "name": "Dimitri Foulquier",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/dimitri-foulquier.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/nw6sp91762864222.png"
+    },
+    {
+      "id": "jesus-vazquez-valencia",
+      "name": "Jesús Vázquez",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/jesus-vazquez-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/nrqh6s1762865840.png"
+    },
+    {
+      "id": "arnau-martinez-valencia",
+      "name": "Arnau Martínez",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/arnau-martinez-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/01gfcq1762457247.png"
+    },
+    {
+      "id": "pablo-maffeo",
+      "name": "Pablo Maffeo",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/pablo-maffeo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/uqbnsq1793976807.png"
+    },
+    {
+      "id": "guido-rodriguez-valencia",
+      "name": "Guido Rodríguez",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/guido-rodriguez-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/zdyhb11775327264.png"
+    },
+    {
+      "id": "javi-guerra-valencia",
+      "name": "Javi Guerra",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/javi-guerra-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/thumb/olpkjf1534894916.jpg"
+    },
+    {
+      "id": "harvey-elliott-valencia",
+      "name": "Harvey Elliott",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/harvey-elliott-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/n1p7pz1793976690.png"
+    },
+    {
+      "id": "aliou-dieng",
+      "name": "Aliou Dieng",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/aliou-dieng.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ibpatk1793976623.png"
+    },
+    {
+      "id": "pepelu-valencia",
+      "name": "Pepelu",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/pepelu-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/znpxrg1762865990.png"
+    },
+    {
+      "id": "filip-ugrinic",
+      "name": "Filip Ugrinić",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/filip-ugrinic.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/fo0q5s1762865826.png"
+    },
+    {
+      "id": "ryunosuke-sato",
+      "name": "Ryūnosuke Satō",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/ryunosuke-sato.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/2ao41s1793977042.png"
+    },
+    {
+      "id": "umar-sadiq-valencia",
+      "name": "Umar Sadiq",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/umar-sadiq-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/bvh61q1793976889.png"
+    },
+    {
+      "id": "arnaut-danjuma",
+      "name": "Arnaut Danjuma",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/arnaut-danjuma.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/7ve1w71762864156.png"
+    },
+    {
+      "id": "hugo-duro-valencia",
+      "name": "Hugo Duro",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/hugo-duro-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/r9iuro1762864201.png"
+    },
+    {
+      "id": "luis-rioja",
+      "name": "Luis Rioja",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/luis-rioja.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/cpde4e1762865775.png"
+    },
+    {
+      "id": "dani-raba",
+      "name": "Dani Raba",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/dani-raba.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/7ui4gx1762864288.png"
+    },
+    {
+      "id": "diego-lopez-valencia",
+      "name": "Diego López",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/diego-lopez-valencia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/h0ki6y1679054841.png"
+    },
+    {
+      "id": "sergi-canos",
+      "name": "Sergi Canós",
+      "clubId": "valencia",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/sergi-canos.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/xg49s51725011557.png"
+    },
+    {
+      "id": "unai-simon-athletic",
+      "name": "Unai Simón",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/unai-simon-athletic.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/9wxyud1794950686.png"
+    },
+    {
+      "id": "alex-padilla-athletic",
+      "name": "Alex Padilla",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/alex-padilla-athletic.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/wke0hn1794950616.png"
+    },
+    {
+      "id": "dani-vivian",
+      "name": "Dani Vivian",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/dani-vivian.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/kti0541793388047.png"
+    },
+    {
+      "id": "aitor-paredes",
+      "name": "Aitor Paredes",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/aitor-paredes.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/4if0571793388000.png"
+    },
+    {
+      "id": "yeray-alvarez",
+      "name": "Yeray Álvarez",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/yeray-alvarez.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/x4vrt41793388615.png"
+    },
+    {
+      "id": "jesus-areso",
+      "name": "Jesús Areso",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/jesus-areso.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/7i1ym51793388658.png"
+    },
+    {
+      "id": "aymeric-laporte",
+      "name": "Aymeric Laporte",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/aymeric-laporte.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/xbi5721794950588.png"
+    },
+    {
+      "id": "hugo-rincon",
+      "name": "Hugo Rincón",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/hugo-rincon.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/3rkvu71793387676.png"
+    },
+    {
+      "id": "yuri-berchiche",
+      "name": "Yuri Berchiche",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/yuri-berchiche.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/5yf1n81793387886.png"
+    },
+    {
+      "id": "johaneko-louis-jean",
+      "name": "Johaneko Louis-Jean",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/johaneko-louis-jean.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/s6expl1793387558.png"
+    },
+    {
+      "id": "unai-egiluz",
+      "name": "Unai Egiluz",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/unai-egiluz.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/mk9cq71794950527.png"
+    },
+    {
+      "id": "benat-prados",
+      "name": "Beñat Prados",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/benat-prados.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/0sqnex1793388376.png"
+    },
+    {
+      "id": "inigo-ruiz-de-galarreta",
+      "name": "Iñigo Ruiz de Galarreta",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/inigo-ruiz-de-galarreta.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/9emon61793388124.png"
+    },
+    {
+      "id": "mikel-jauregizar",
+      "name": "Mikel Jauregizar",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mikel-jauregizar.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/3ufc291794950570.png"
+    },
+    {
+      "id": "benat-gerenabarrena",
+      "name": "Beñat Gerenabarrena",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/benat-gerenabarrena.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/u5usj71793387355.png"
+    },
+    {
+      "id": "oihan-sancet",
+      "name": "Oihan Sancet",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/oihan-sancet.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/578sgq1794950635.png"
+    },
+    {
+      "id": "alejandro-rego",
+      "name": "Alejandro Rego",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/alejandro-rego.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/t92i6n1793388503.png"
+    },
+    {
+      "id": "peio-canales-athletic",
+      "name": "Peio Canales",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/peio-canales-athletic.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/8ibg2n1793388241.png"
+    },
+    {
+      "id": "selton-sanchez",
+      "name": "Selton Sánchez",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/selton-sanchez.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "alex-berenguer-athletic",
+      "name": "Álex Berenguer",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/alex-berenguer-athletic.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/hve4md1793388207.png"
+    },
+    {
+      "id": "inaki-williams",
+      "name": "Iñaki Williams",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/inaki-williams.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/6d5fox1793387799.png"
+    },
+    {
+      "id": "nico-williams-athletic",
+      "name": "Nico Williams",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/nico-williams-athletic.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/bztz961793387738.png"
+    },
+    {
+      "id": "gorka-guruzeta",
+      "name": "Gorka Guruzeta",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/gorka-guruzeta.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/5i3qcs1794950552.png"
+    },
+    {
+      "id": "maroan-sannadi",
+      "name": "Maroan Sannadi",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/maroan-sannadi.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/vrahkc1793387931.png"
+    },
+    {
+      "id": "nico-serrano",
+      "name": "Nico Serrano",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/nico-serrano.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/f2efbo1794950657.png"
+    },
+    {
+      "id": "robert-navarro-athletic",
+      "name": "Robert Navarro",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/robert-navarro-athletic.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/7xmcas1793388573.png"
+    },
+    {
+      "id": "alvaro-djalo",
+      "name": "Álvaro Djaló",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/alvaro-djalo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/fbzciu1794950497.png"
+    },
+    {
+      "id": "christian-imga",
+      "name": "Christian Imga",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/christian-imga.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "txus-vizcay",
+      "name": "Txus Vizcay",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/txus-vizcay.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "aritz-conde",
+      "name": "Aritz Conde",
+      "clubId": "athletic-bilbao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/aritz-conde.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "courtois",
+      "name": "Thibaut Courtois",
+      "clubId": "real-madrid",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/courtois.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/w5p8eo1788111831.png"
+    },
+    {
+      "id": "militao",
+      "name": "Éder Militão",
+      "clubId": "real-madrid",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/militao.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/xo4fdb1788112164.png"
+    },
+    {
+      "id": "huijsen",
+      "name": "Dean Huijsen",
+      "clubId": "real-madrid",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/huijsen.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/8o5pj11788112604.png"
+    },
+    {
+      "id": "bellingham",
+      "name": "Jude Bellingham",
+      "clubId": "real-madrid",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/bellingham.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/7idg7x1788113677.png"
+    },
+    {
+      "id": "valverde",
+      "name": "Federico Valverde",
+      "clubId": "real-madrid",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/valverde.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/6rcajb1788113814.png"
+    },
+    {
+      "id": "tchouameni",
+      "name": "Aurélien Tchouaméni",
+      "clubId": "real-madrid",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/tchouameni.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/8ov2ro1788113887.png"
+    },
+    {
+      "id": "mbappe",
+      "name": "Kylian Mbappé",
+      "clubId": "real-madrid",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mbappe.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/cxrmkm1788114306.png"
+    },
+    {
+      "id": "vinicius",
+      "name": "Vinícius Júnior",
+      "clubId": "real-madrid",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/vinicius.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/z5o9zt1788114155.png"
+    },
+    {
+      "id": "rodrygo",
+      "name": "Rodrygo",
+      "clubId": "real-madrid",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/rodrygo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/0l7szu1788114374.png"
+    },
+    {
+      "id": "joan-garcia",
+      "name": "Joan García",
+      "clubId": "barcelona",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/joan-garcia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/236o4b1762289648.png"
+    },
+    {
+      "id": "kounde",
+      "name": "Jules Koundé",
+      "clubId": "barcelona",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/kounde.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/qea88i1726509803.png"
+    },
+    {
+      "id": "cubarsi",
+      "name": "Pau Cubarsí",
+      "clubId": "barcelona",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/cubarsi.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/tynei31768321729.png"
+    },
+    {
+      "id": "pedri",
+      "name": "Pedri",
+      "clubId": "barcelona",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/pedri.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Pedri_France_v_Spain_7.24.26-245.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "gavi",
+      "name": "Gavi",
+      "clubId": "barcelona",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/gavi.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "lamine-yamal",
+      "name": "Lamine Yamal",
+      "clubId": "barcelona",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/lamine-yamal.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/m9n4ja1761512633.png"
+    },
+    {
+      "id": "raphinha",
+      "name": "Raphinha",
+      "clubId": "barcelona",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/raphinha.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/w94spe1726510018.png"
+    },
+    {
+      "id": "chevalier",
+      "name": "Lucas Chevalier",
+      "clubId": "psg",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/chevalier.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/iju4501797105739.png"
+    },
+    {
+      "id": "hakimi",
+      "name": "Achraf Hakimi",
+      "clubId": "psg",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/hakimi.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/mzvwt61797105833.png"
+    },
+    {
+      "id": "marquinhos",
+      "name": "Marquinhos",
+      "clubId": "psg",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/marquinhos.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/jd618b1797105964.png"
+    },
+    {
+      "id": "pacho",
+      "name": "Willian Pacho",
+      "clubId": "psg",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/pacho.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/1d7mzt1797106160.png"
+    },
+    {
+      "id": "vitinha",
+      "name": "Vitinha",
+      "clubId": "psg",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/vitinha.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/y35v6i1797106324.png"
+    },
+    {
+      "id": "joao-neves",
+      "name": "João Neves",
+      "clubId": "psg",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/joao-neves.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/drkdt91797106141.png"
+    },
+    {
+      "id": "dembele",
+      "name": "Ousmane Dembélé",
+      "clubId": "psg",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/dembele.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/nmbaae1797105756.png"
+    },
+    {
+      "id": "kvaratskhelia",
+      "name": "Khvicha Kvaratskhelia",
+      "clubId": "psg",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/kvaratskhelia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/97co9i1797105862.png"
+    },
+    {
+      "id": "neuer",
+      "name": "Manuel Neuer",
+      "clubId": "bayern-munique",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/neuer.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/udq0so1756416089.png"
+    },
+    {
+      "id": "upamecano",
+      "name": "Dayot Upamecano",
+      "clubId": "bayern-munique",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/upamecano.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/a1hyfj1756416177.png"
+    },
+    {
+      "id": "tah",
+      "name": "Jonathan Tah",
+      "clubId": "bayern-munique",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/tah.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/y6c2pt1750491272.png"
+    },
+    {
+      "id": "kimmich",
+      "name": "Joshua Kimmich",
+      "clubId": "bayern-munique",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/kimmich.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/oqb7rg1756408859.png"
+    },
+    {
+      "id": "musiala",
+      "name": "Jamal Musiala",
+      "clubId": "bayern-munique",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/musiala.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/vbkv611756416067.png"
+    },
+    {
+      "id": "olise",
+      "name": "Michael Olise",
+      "clubId": "bayern-munique",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/olise.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/r4vx6b1756408807.png"
+    },
+    {
+      "id": "kane",
+      "name": "Harry Kane",
+      "clubId": "bayern-munique",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/kane.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/j4ouvd1756408895.png"
+    },
+    {
+      "id": "lautaro",
+      "name": "Lautaro Martínez",
+      "clubId": "inter-milao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/lautaro.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/73467l1795432698.png"
+    },
+    {
+      "id": "thuran",
+      "name": "Marcus Thuram",
+      "clubId": "inter-milao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/thuran.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/9oy50n1795434457.png"
+    },
+    {
+      "id": "bastoni",
+      "name": "Alessandro Bastoni",
+      "clubId": "inter-milao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/bastoni.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/sl0jw01795431904.png"
+    },
+    {
+      "id": "barella",
+      "name": "Nicolò Barella",
+      "clubId": "inter-milao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/barella.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/zgpndt1795431889.png"
+    },
+    {
+      "id": "calhanoglu",
+      "name": "Hakan Çalhanoğlu",
+      "clubId": "inter-milao",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/calhanoglu.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/hfqai91795431955.png"
+    },
+    {
+      "id": "eze",
+      "name": "Eberechi Eze",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/eze.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/15phjf1788606753.png"
+    },
+    {
+      "id": "hincapie",
+      "name": "Piero Hincapié",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/hincapie.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/yig4r51788606695.png"
+    },
+    {
+      "id": "timber",
+      "name": "Jurriën Timber",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/timber.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ksaqva1788606846.png"
+    },
+    {
+      "id": "calafiori",
+      "name": "Riccardo Calafiori",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/calafiori.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/sss0ke1788607029.png"
+    },
+    {
+      "id": "havertz",
+      "name": "Kai Havertz",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/havertz.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/irkeiw1788606984.png"
+    },
+    {
+      "id": "white",
+      "name": "Ben White",
+      "clubId": "arsenal",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/white.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Ben_White_2018.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "elliot-anderson",
+      "name": "Elliot Anderson",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/elliot-anderson.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/vyqnfz1787493776.png"
+    },
+    {
+      "id": "marc-guehi",
+      "name": "Marc Guéhi",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/marc-guehi.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/65yc071789117639.png"
+    },
+    {
+      "id": "ait-nouri",
+      "name": "Rayan Aït-Nouri",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/ait-nouri.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/99kf7g1789117069.png"
+    },
+    {
+      "id": "matheus-nunes",
+      "name": "Matheus Nunes",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/matheus-nunes.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/bgg2ph1789117682.png"
+    },
+    {
+      "id": "dalot",
+      "name": "Diogo Dalot",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/dalot.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ljpt7b1789119760.png"
+    },
+    {
+      "id": "mazraoui",
+      "name": "Noussair Mazraoui",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mazraoui.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/e0ud5w1789119792.png"
+    },
+    {
+      "id": "maguire",
+      "name": "Harry Maguire",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/maguire.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/56w2px1789119842.png"
+    },
+    {
+      "id": "mount",
+      "name": "Mason Mount",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mount.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/oeihjk1789119902.png"
+    },
+    {
+      "id": "rashford",
+      "name": "Marcus Rashford",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/rashford.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ucqzx51789120947.png"
+    },
+    {
+      "id": "zirkzee",
+      "name": "Joshua Zirkzee",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/zirkzee.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/a2hp3r1789119983.png"
+    },
+    {
+      "id": "amad",
+      "name": "Amad Diallo",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/amad.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/rg6wt01789120099.png"
+    },
+    {
+      "id": "mainoo",
+      "name": "Kobbie Mainoo",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mainoo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/cqc0oh1789120518.png"
+    },
+    {
+      "id": "yoro",
+      "name": "Leny Yoro",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/yoro.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/qy4qlx1789120067.png"
+    },
+    {
+      "id": "dorgu",
+      "name": "Patrick Dorgu",
+      "clubId": "manchester-united",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/dorgu.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/3nvnrs1789120036.png"
+    },
+    {
+      "id": "joelinton",
+      "name": "Joelinton",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/joelinton.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/fwbixl1789128318.png"
+    },
+    {
+      "id": "livramento",
+      "name": "Tino Livramento",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/livramento.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/oa8rla1789128171.png"
+    },
+    {
+      "id": "hall",
+      "name": "Lewis Hall",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/hall.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/g8qque1789128209.png"
+    },
+    {
+      "id": "mings",
+      "name": "Tyrone Mings",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mings.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/94p78d1788604759.png"
+    },
+    {
+      "id": "mcginn",
+      "name": "John McGinn",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mcginn.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/gu319m1788604952.png"
+    },
+    {
+      "id": "goretzka",
+      "name": "Leon Goretzka",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/goretzka.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/1wc39s1788605136.png"
+    },
+    {
+      "id": "tammy-abraham",
+      "name": "Tammy Abraham",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/tammy-abraham.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/9zk38v1788605230.png"
+    },
+    {
+      "id": "joao-gomes",
+      "name": "João Gomes",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/joao-gomes.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/hd9t561788605151.png"
+    },
+    {
+      "id": "mateo-kovacic",
+      "name": "Mateo Kovačić",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mateo-kovacic.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/7qa3481789117964.png"
+    },
+    {
+      "id": "vitor-reis",
+      "name": "Vitor Reis",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/vitor-reis.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/gjotv21789117839.png"
+    },
+    {
+      "id": "khusanov",
+      "name": "Abdukodir Khusanov",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/khusanov.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/fjiwvf1789117765.png"
+    },
+    {
+      "id": "rico-lewis",
+      "name": "Rico Lewis",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/rico-lewis.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ov5tp61789117724.png"
+    },
+    {
+      "id": "claudio-echeverri",
+      "name": "Claudio Echeverri",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/claudio-echeverri.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/jbdnk91756315963.png"
+    },
+    {
+      "id": "nico-oreilly",
+      "name": "Nico O’Reilly",
+      "clubId": "manchester-city",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/nico-oreilly.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/dn2jtw1789117992.png"
+    },
+    {
+      "id": "ronald-araujo",
+      "name": "Ronald Araújo",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/ronald-araujo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/zxp72a1788550464.png"
+    },
+    {
+      "id": "conor-bradley",
+      "name": "Conor Bradley",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/conor-bradley.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/rpjvit1788591636.png"
+    },
+    {
+      "id": "federico-chiesa",
+      "name": "Federico Chiesa",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/federico-chiesa.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/xzkvsm1788591958.png"
+    },
+    {
+      "id": "hugo-ekitike",
+      "name": "Hugo Ekitike",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/hugo-ekitike.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/m1pc981788592154.png"
+    },
+    {
+      "id": "wataru-endo",
+      "name": "Wataru Endo",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/wataru-endo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/11d2ua1788591892.png"
+    },
+    {
+      "id": "jeremie-frimpong",
+      "name": "Jeremie Frimpong",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/jeremie-frimpong.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/hrqx0f1788591926.png"
+    },
+    {
+      "id": "gravenberch",
+      "name": "Ryan Gravenberch",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/gravenberch.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/kc4x061788591818.png"
+    },
+    {
+      "id": "kerkez",
+      "name": "Milos Kerkez",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/kerkez.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/vybgyj1788551101.png"
+    },
+    {
+      "id": "mamardashvili",
+      "name": "Giorgi Mamardashvili",
+      "clubId": "liverpool",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/mamardashvili.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/3yoja81757088527.png"
+    },
+    {
+      "id": "fofana-chelsea",
+      "name": "Wesley Fofana",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/fofana-chelsea.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/thumb/ywk9gs1603656552.jpg"
+    },
+    {
+      "id": "malo-gusto",
+      "name": "Malo Gusto",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/malo-gusto.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/xa2unw1787690252.png"
+    },
+    {
+      "id": "reece-james",
+      "name": "Reece James",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/reece-james.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/mviteh1791989512.png"
+    },
+    {
+      "id": "romeo-lavia",
+      "name": "Romeo Lavia",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/romeo-lavia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/0eq73l1787690119.png"
+    },
+    {
+      "id": "estevao",
+      "name": "Estêvão",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/estevao.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/gfgv301787727867.png"
+    },
+    {
+      "id": "bynoe-gittens",
+      "name": "Jamie Bynoe-Gittens",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/bynoe-gittens.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "emegha",
+      "name": "Emmanuel Emegha",
+      "clubId": "chelsea",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/emegha.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/FC_RB_Salzburg_gegen_SK_Sturm_Graz%282023-05-21%29_35_%28Emanuel_Emegha%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "bentancur",
+      "name": "Rodrigo Bentancur",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/bentancur.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/u47um61789397682.png"
+    },
+    {
+      "id": "maddison",
+      "name": "James Maddison",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/maddison.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/sktr381789397763.png"
+    },
+    {
+      "id": "omar-marmoush",
+      "name": "Omar Marmoush",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/omar-marmoush.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/bwle6i1789396924.png"
+    },
+    {
+      "id": "savio",
+      "name": "Sávio",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/savio.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Savio_1.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "pedro-porro",
+      "name": "Pedro Porro",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/pedro-porro.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/4caxpl1789397806.png"
+    },
+    {
+      "id": "robertson",
+      "name": "Andrew Robertson",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/robertson.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/h06rpy1789397400.png"
+    },
+    {
+      "id": "van-de-ven",
+      "name": "Micky van de Ven",
+      "clubId": "tottenham",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/van-de-ven.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/l2p45j1789397537.png"
+    },
+    {
+      "id": "harvey-barnes",
+      "name": "Harvey Barnes",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/harvey-barnes.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/2p4qk91789128413.png"
+    },
+    {
+      "id": "dan-burn",
+      "name": "Dan Burn",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/dan-burn.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/61a41v1789128750.png"
+    },
+    {
+      "id": "schar",
+      "name": "Fabian Schär",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/schar.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/jkao5o1789128263.png"
+    },
+    {
+      "id": "yoane-wissa",
+      "name": "Yoane Wissa",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/yoane-wissa.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/y82eiw1789128342.png"
+    },
+    {
+      "id": "will-osula",
+      "name": "William Osula",
+      "clubId": "newcastle",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/will-osula.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/8zka3x1789128375.png"
+    },
+    {
+      "id": "zion-suzuki",
+      "name": "Zion Suzuki",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/zion-suzuki.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/mbeis41788604401.png"
+    },
+    {
+      "id": "matty-cash",
+      "name": "Matty Cash",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/matty-cash.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/68rr611788604519.png"
+    },
+    {
+      "id": "lindelof",
+      "name": "Victor Lindelöf",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/lindelof.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/dhs8cy1788604543.png"
+    },
+    {
+      "id": "ross-barkley",
+      "name": "Ross Barkley",
+      "clubId": "aston-villa",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/ross-barkley.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/44y93x1788604932.png"
+    },
+    {
+      "id": "kevin-viveros",
+      "name": "Kevin Viveros",
+      "clubId": "athletico-pr",
+      "source": "cbf-2026",
+      "asset": "/assets/players/kevin-viveros.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ab8t1o1767189400.png"
+    },
+    {
+      "id": "joao-cruz-athletico",
+      "name": "João Cruz",
+      "clubId": "athletico-pr",
+      "source": "cbf-2026",
+      "asset": "/assets/players/joao-cruz-athletico.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/z99bxj1767189142.png"
+    },
+    {
+      "id": "jadson-athletico",
+      "name": "Jadson",
+      "clubId": "athletico-pr",
+      "source": "cbf-2026",
+      "asset": "/assets/players/jadson-athletico.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/thumb/57ihrh1546371059.jpg"
+    },
+    {
+      "id": "ademir-bahia",
+      "name": "Ademir",
+      "clubId": "bahia",
+      "source": "cbf-2026",
+      "asset": "/assets/players/ademir-bahia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/1bn4911763831448.png"
+    },
+    {
+      "id": "luciano-juba",
+      "name": "Luciano Juba",
+      "clubId": "bahia",
+      "source": "cbf-2026",
+      "asset": "/assets/players/luciano-juba.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/b2gavi1763831644.png"
+    },
+    {
+      "id": "willian-jose-bahia",
+      "name": "Willian José",
+      "clubId": "bahia",
+      "source": "cbf-2026",
+      "asset": "/assets/players/willian-jose-bahia.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/tsp8bu1763831623.png"
+    },
+    {
+      "id": "erick-pulga",
+      "name": "Erick Pulga",
+      "clubId": "bahia",
+      "source": "cbf-2026",
+      "asset": "/assets/players/erick-pulga.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "bolasie-chape",
+      "name": "Yannick Bolasie",
+      "clubId": "chapecoense",
+      "source": "cbf-2026",
+      "asset": "/assets/players/bolasie-chape.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/s767ii1565038491.png"
+    },
+    {
+      "id": "bruno-pacheco",
+      "name": "Bruno Pacheco",
+      "clubId": "chapecoense",
+      "source": "cbf-2026",
+      "asset": "/assets/players/bruno-pacheco.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Sulamericana_CUP_2023_Semifinal_-_Corinthians_x_Fortaleza-CE_%2853554634711%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "camilo-chape",
+      "name": "Camilo",
+      "clubId": "chapecoense",
+      "source": "cbf-2026",
+      "asset": "/assets/players/camilo-chape.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "yago-felipe",
+      "name": "Yago Felipe",
+      "clubId": "chapecoense",
+      "source": "cbf-2026",
+      "asset": "/assets/players/yago-felipe.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/4sbejl1767621804.png"
+    },
+    {
+      "id": "kaio-jorge",
+      "name": "Kaio Jorge",
+      "clubId": "cruzeiro",
+      "source": "cbf-2026",
+      "asset": "/assets/players/kaio-jorge.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/m08mm51767455273.png"
+    },
+    {
+      "id": "lucas-silva-cruzeiro",
+      "name": "Lucas Silva",
+      "clubId": "cruzeiro",
+      "source": "cbf-2026",
+      "asset": "/assets/players/lucas-silva-cruzeiro.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/19pqii1767454565.png"
+    },
+    {
+      "id": "fabricio-bruno",
+      "name": "Fabrício Bruno",
+      "clubId": "cruzeiro",
+      "source": "cbf-2026",
+      "asset": "/assets/players/fabricio-bruno.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/cdnj3m1767454196.png"
+    },
+    {
+      "id": "wallisson-mirassol",
+      "name": "Wallisson",
+      "clubId": "mirassol",
+      "source": "cbf-2026",
+      "asset": "/assets/players/wallisson-mirassol.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ijbtpg1767350567.png"
+    },
+    {
+      "id": "shaylon",
+      "name": "Shaylon",
+      "clubId": "mirassol",
+      "source": "cbf-2026",
+      "asset": "/assets/players/shaylon.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Shaylon_atuando_pelo_S%C3%A3o_Paulo_em_2017_%2835660138772%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "ze-roberto-mirassol",
+      "name": "Zé Roberto",
+      "clubId": "mirassol",
+      "source": "cbf-2026",
+      "asset": "/assets/players/ze-roberto-mirassol.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/ZE_ROBERTO-PALMEIRAS_%2834911500643%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "reinaldo-mirassol",
+      "name": "Reinaldo",
+      "clubId": "mirassol",
+      "source": "cbf-2026",
+      "asset": "/assets/players/reinaldo-mirassol.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/r5ufqg1767624064.png"
+    },
+    {
+      "id": "alex-muralha",
+      "name": "Alex Muralha",
+      "clubId": "mirassol",
+      "source": "cbf-2026",
+      "asset": "/assets/players/alex-muralha.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/t6g2a51767625391.png"
+    },
+    {
+      "id": "cleiton-braga",
+      "name": "Cleiton",
+      "clubId": "red-bull-bragantino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/cleiton-braga.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "tiago-volpi-braga",
+      "name": "Tiago Volpi",
+      "clubId": "red-bull-bragantino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/tiago-volpi-braga.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/smdpv71767541044.png"
+    },
+    {
+      "id": "guzman-rodriguez",
+      "name": "Guzmán Rodríguez",
+      "clubId": "red-bull-bragantino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/guzman-rodriguez.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "alix-vinicius",
+      "name": "Alix Vinicius",
+      "clubId": "red-bull-bragantino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/alix-vinicius.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/bfvptz1767202341.png"
+    },
+    {
+      "id": "ignacio-sosa",
+      "name": "Ignacio Sosa",
+      "clubId": "red-bull-bragantino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/ignacio-sosa.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Uruguay_1_Italia_0_a_Italia_-_Uruguay_campe%C3%B3n_Mundial_Sub_20_2023_230611-4563-jikatu_%2852989626106%29_%28Ignacio_Sosa%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "eduardo-sasha",
+      "name": "Eduardo Sasha",
+      "clubId": "red-bull-bragantino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/eduardo-sasha.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ifjyhc1766835102.png"
+    },
+    {
+      "id": "isidro-pitta",
+      "name": "Isidro Pitta",
+      "clubId": "red-bull-bragantino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/isidro-pitta.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/e59bmw1766833724.png"
+    },
+    {
+      "id": "henry-mosquera",
+      "name": "Henry Mosquera",
+      "clubId": "red-bull-bragantino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/henry-mosquera.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/q5pcvt1767204294.png"
+    },
+    {
+      "id": "caca-vitoria",
+      "name": "Cacá",
+      "clubId": "vitoria",
+      "source": "cbf-2026",
+      "asset": "/assets/players/caca-vitoria.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "nacho-laquintana",
+      "name": "Nacho Laquintana",
+      "clubId": "vitoria",
+      "source": "cbf-2026",
+      "asset": "/assets/players/nacho-laquintana.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "osvaldo-vitoria",
+      "name": "Osvaldo",
+      "clubId": "vitoria",
+      "source": "cbf-2026",
+      "asset": "/assets/players/osvaldo-vitoria.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "jorginho-flamengo",
+      "name": "Jorginho",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/jorginho-flamengo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/fvtteu1750921284.png"
+    },
+    {
+      "id": "memphis-corinthians",
+      "name": "Memphis Depay",
+      "clubId": "corinthians",
+      "source": "cbf-2026",
+      "asset": "/assets/players/memphis-corinthians.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/b91tiy1767278210.png"
+    },
+    {
+      "id": "rossi",
+      "name": "Agustín Rossi",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/rossi.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/um7xb01750919100.png"
+    },
+    {
+      "id": "leo-pereira",
+      "name": "Léo Pereira",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/leo-pereira.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/cuvmse1750919246.png"
+    },
+    {
+      "id": "leo-ortiz",
+      "name": "Léo Ortiz",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/leo-ortiz.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ekw3vu1750919212.png"
+    },
+    {
+      "id": "pulgar",
+      "name": "Erick Pulgar",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/pulgar.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/h840ks1750919260.png"
+    },
+    {
+      "id": "arrascaeta",
+      "name": "Giorgian De Arrascaeta",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/arrascaeta.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/2p9j0d1750919894.png"
+    },
+    {
+      "id": "pedro-flamengo",
+      "name": "Pedro",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/pedro-flamengo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/1249qj1698231526.png"
+    },
+    {
+      "id": "samuel-lino",
+      "name": "Samuel Lino",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/samuel-lino.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/8cl2ir1767467376.png"
+    },
+    {
+      "id": "carlos-miguel",
+      "name": "Carlos Miguel",
+      "clubId": "palmeiras",
+      "source": "cbf-2026",
+      "asset": "/assets/players/carlos-miguel.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ltaryy1767690471.png"
+    },
+    {
+      "id": "gustavo-gomez",
+      "name": "Gustavo Gómez",
+      "clubId": "palmeiras",
+      "source": "cbf-2026",
+      "asset": "/assets/players/gustavo-gomez.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/ytrnlp1750412203.png"
+    },
+    {
+      "id": "murilo",
+      "name": "Murilo",
+      "clubId": "palmeiras",
+      "source": "cbf-2026",
+      "asset": "/assets/players/murilo.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "andreas-pereira",
+      "name": "Andreas Pereira",
+      "clubId": "palmeiras",
+      "source": "cbf-2026",
+      "asset": "/assets/players/andreas-pereira.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/0moxnx1767691272.png"
+    },
+    {
+      "id": "marlon-freitas",
+      "name": "Marlon Freitas",
+      "clubId": "palmeiras",
+      "source": "cbf-2026",
+      "asset": "/assets/players/marlon-freitas.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/fss4jy1769772528.png"
+    },
+    {
+      "id": "vitor-roque",
+      "name": "Vitor Roque",
+      "clubId": "palmeiras",
+      "source": "cbf-2026",
+      "asset": "/assets/players/vitor-roque.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/scy93v1750411536.png"
+    },
+    {
+      "id": "jhon-arias",
+      "name": "Jhon Arias",
+      "clubId": "palmeiras",
+      "source": "cbf-2026",
+      "asset": "/assets/players/jhon-arias.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/z3xhar1777628018.png"
+    },
+    {
+      "id": "neymar-santos",
+      "name": "Neymar Jr.",
+      "clubId": "santos",
+      "source": "cbf-2026",
+      "asset": "/assets/players/neymar-santos.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "matheus-pereira-cruzeiro",
+      "name": "Matheus Pereira",
+      "clubId": "cruzeiro",
+      "source": "cbf-2026",
+      "asset": "/assets/players/matheus-pereira-cruzeiro.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/5vcf831767454692.png"
+    },
+    {
+      "id": "gerson-cruzeiro",
+      "name": "Gerson",
+      "clubId": "cruzeiro",
+      "source": "cbf-2026",
+      "asset": "/assets/players/gerson-cruzeiro.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/6bq1pi1770029676.png"
+    },
+    {
+      "id": "braithwaite-gremio",
+      "name": "Martin Braithwaite",
+      "clubId": "gremio",
+      "source": "cbf-2026",
+      "asset": "/assets/players/braithwaite-gremio.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/rtp4oy1767546309.png"
+    },
+    {
+      "id": "hulk-fluminense",
+      "name": "Hulk",
+      "clubId": "fluminense",
+      "source": "cbf-2026",
+      "asset": "/assets/players/hulk-fluminense.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/jtmx7z1763755268.png"
+    },
+    {
+      "id": "gabigol-santos",
+      "name": "Gabriel Barbosa",
+      "clubId": "santos",
+      "source": "cbf-2026",
+      "asset": "/assets/players/gabigol-santos.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/yfna9l1767455650.png"
+    },
+    {
+      "id": "wesley-cruzeiro",
+      "name": "Wesley",
+      "clubId": "cruzeiro",
+      "source": "cbf-2026",
+      "asset": "/assets/players/wesley-cruzeiro.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "lucas-paqueta-flamengo",
+      "name": "Lucas Paquetá",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/lucas-paqueta-flamengo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/wz75kq1770378434.png"
+    },
+    {
+      "id": "sinisterra-cruzeiro",
+      "name": "Luis Sinisterra",
+      "clubId": "cruzeiro",
+      "source": "cbf-2026",
+      "asset": "/assets/players/sinisterra-cruzeiro.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/xusoqz1767454820.png"
+    },
+    {
+      "id": "paulinho-palmeiras",
+      "name": "Paulinho",
+      "clubId": "palmeiras",
+      "source": "cbf-2026",
+      "asset": "/assets/players/paulinho-palmeiras.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/lpga0c1684943642.png"
+    },
+    {
+      "id": "alex-sandro-flamengo",
+      "name": "Alex Sandro",
+      "clubId": "flamengo",
+      "source": "cbf-2026",
+      "asset": "/assets/players/alex-sandro-flamengo.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/e24f0a1750920769.png"
+    },
+    {
+      "id": "de-bruyne-napoli",
+      "name": "Kevin De Bruyne",
+      "clubId": "napoli",
+      "source": "official-squad-2026-27",
+      "asset": "/assets/players/de-bruyne-napoli.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/o4flia1764089447.png"
+    },
+    {
+      "id": "mikael-crb",
+      "name": "Mikael",
+      "clubId": "crb",
+      "source": "cbf-2026",
+      "asset": "/assets/players/mikael-crb.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "robson-novorizontino",
+      "name": "Robson",
+      "clubId": "novorizontino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/robson-novorizontino.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "romulo-novorizontino",
+      "name": "Rômulo",
+      "clubId": "novorizontino",
+      "source": "cbf-2026",
+      "asset": "/assets/players/romulo-novorizontino.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/thumb/9ygzav1546112273.jpg"
+    },
+    {
+      "id": "gustavo-coutinho",
+      "name": "Gustavo Coutinho",
+      "clubId": "atletico-go",
+      "source": "cbf-2026",
+      "asset": "/assets/players/gustavo-coutinho.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Sport_0X0_N%C3%A1utico_Pernambucano_BetNacional_2024_Final_%2853637051863%29_-_Gustavo_Coutinho.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "gabriel-operario",
+      "name": "Gabriel",
+      "clubId": "operario-pr",
+      "source": "cbf-2026",
+      "asset": "/assets/players/gabriel-operario.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "hygor-botafogo-sp",
+      "name": "Hygor",
+      "clubId": "botafogo-sp",
+      "source": "cbf-2026",
+      "asset": "/assets/players/hygor-botafogo-sp.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "italo-paysandu",
+      "name": "Ítalo Carvalho",
+      "clubId": "paysandu",
+      "source": "cbf-2026",
+      "asset": "/assets/players/italo-paysandu.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "schiappacasse",
+      "name": "Nicolás Schiappacasse",
+      "clubId": "paysandu",
+      "source": "cbf-2026",
+      "asset": "/assets/players/schiappacasse.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/xac9ag1612698626.png"
+    },
+    {
+      "id": "ronald-maringa",
+      "name": "Ronald Camarão",
+      "clubId": "maringa",
+      "source": "cbf-2026",
+      "asset": "/assets/players/ronald-maringa.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "getulio-inter-limeira",
+      "name": "Getúlio",
+      "clubId": "inter-limeira",
+      "source": "cbf-2026",
+      "asset": "/assets/players/getulio-inter-limeira.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "vitor-barreto",
+      "name": "Vitor Barreto",
+      "clubId": "ferroviaria",
+      "source": "cbf-2026",
+      "asset": "/assets/players/vitor-barreto.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/28-01-24_-_Comercial_x_Ferrovi%C3%A1ria_-_Paulist%C3%A3o_A2_03_-_Vitor_Barreto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "maranhao-ferroviaria",
+      "name": "Maranhão",
+      "clubId": "ferroviaria",
+      "source": "cbf-2026",
+      "asset": "/assets/players/maranhao-ferroviaria.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "galego-figueirense",
+      "name": "Galego",
+      "clubId": "figueirense",
+      "source": "cbf-2026",
+      "asset": "/assets/players/galego-figueirense.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "salatiel-caxias",
+      "name": "Salatiel",
+      "clubId": "caxias",
+      "source": "cbf-2026",
+      "asset": "/assets/players/salatiel-caxias.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "adrianinho-brusque",
+      "name": "Adrianinho",
+      "clubId": "brusque",
+      "source": "cbf-2026",
+      "asset": "/assets/players/adrianinho-brusque.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "marlyson-brusque",
+      "name": "Marlyson",
+      "clubId": "brusque",
+      "source": "cbf-2026",
+      "asset": "/assets/players/marlyson-brusque.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "matheus-lagoa-anapolis",
+      "name": "Matheus Lagoa",
+      "clubId": "anapolis",
+      "source": "cbf-2026",
+      "asset": "/assets/players/matheus-lagoa-anapolis.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "fernandinho-anapolis",
+      "name": "Fernandinho",
+      "clubId": "anapolis",
+      "source": "cbf-2026",
+      "asset": "/assets/players/fernandinho-anapolis.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "tete-barra",
+      "name": "Tete",
+      "clubId": "barra-sc",
+      "source": "cbf-2026",
+      "asset": "/assets/players/tete-barra.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "maikon-aquino-confianca",
+      "name": "Maikon Aquino",
+      "clubId": "confianca",
+      "source": "cbf-2026",
+      "asset": "/assets/players/maikon-aquino-confianca.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "garrati-floresta",
+      "name": "Garrati",
+      "clubId": "floresta",
+      "source": "cbf-2026",
+      "asset": "/assets/players/garrati-floresta.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "herbert-guarani",
+      "name": "Herbert",
+      "clubId": "guarani",
+      "source": "cbf-2026",
+      "asset": "/assets/players/herbert-guarani.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "joao-paulo-guarani",
+      "name": "João Paulo",
+      "clubId": "guarani",
+      "source": "cbf-2026",
+      "asset": "/assets/players/joao-paulo-guarani.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "andre-maranhao",
+      "name": "André",
+      "clubId": "maranhao",
+      "source": "cbf-2026",
+      "asset": "/assets/players/andre-maranhao.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "ygor-catatau-volta-redonda",
+      "name": "Ygor Catatau",
+      "clubId": "volta-redonda",
+      "source": "cbf-2026",
+      "asset": "/assets/players/ygor-catatau-volta-redonda.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "renan-gorni-ypiranga",
+      "name": "Renan Gorni",
+      "clubId": "ypiranga-rs",
+      "source": "cbf-2026",
+      "asset": "/assets/players/renan-gorni-ypiranga.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "nene-botafogo-pb",
+      "name": "Nene",
+      "clubId": "botafogo-pb",
+      "source": "cbf-2026",
+      "asset": "/assets/players/nene-botafogo-pb.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/71tq3m1713980428.png"
+    },
+    {
+      "id": "chrystian-sport",
+      "name": "Chrystian Barletta",
+      "clubId": "sport",
+      "source": "cbf-2026",
+      "asset": "/assets/players/chrystian-sport.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Santa_Cruz_1X0_Sport_Pernambucano_BetNacional_2025_%2854302495230%29_Barletta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "perotti-sport",
+      "name": "Pedro Perotti",
+      "clubId": "sport",
+      "source": "cbf-2026",
+      "asset": "/assets/players/perotti-sport.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/cutout/7q5ety1767208654.png"
+    },
+    {
+      "id": "bruno-santos-londrina",
+      "name": "Bruno Santos",
+      "clubId": "londrina",
+      "source": "cbf-2026",
+      "asset": "/assets/players/bruno-santos-londrina.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://r2.thesportsdb.com/images/media/player/thumb/m83d3z1527498530.jpg"
+    },
+    {
+      "id": "boschiilia-operario",
+      "name": "Gabriel Boschilia",
+      "clubId": "operario-pr",
+      "source": "cbf-2026",
+      "asset": "/assets/players/boschiilia-operario.png",
+      "imageStatus": "placeholder"
+    },
+    {
+      "id": "ronaldo-athletic",
+      "name": "Ronaldo Tavares",
+      "clubId": "athletic",
+      "source": "cbf-2026",
+      "asset": "/assets/players/ronaldo-athletic.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/240622_FC_%EC%84%9C%EC%9A%B8_vs_%EC%88%98%EC%9B%90_%28Ronaldo_Tavares%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "rai-juventude",
+      "name": "Raí",
+      "clubId": "juventude",
+      "source": "cbf-2026",
+      "asset": "/assets/players/rai-juventude.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Rai_em_2009_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "anselmo-ramon-goias",
+      "name": "Anselmo Ramon",
+      "clubId": "goias",
+      "source": "cbf-2026",
+      "asset": "/assets/players/anselmo-ramon-goias.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Anselmo_Ramon_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "id": "mauricio-morelli-botafogo-sp",
+      "name": "Everton Morelli",
+      "clubId": "botafogo-sp",
+      "source": "cbf-2026",
+      "asset": "/assets/players/mauricio-morelli-botafogo-sp.png",
+      "imageStatus": "real",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Guarani_0x2_Botafogo-SP_-_Campeonato_Paulista_-_07-02-2026_02_-_Morelli.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    }
+  ],
+  "updatedAt": "2026-12-20T23:55:21-0300",
+  "realPortraitCount": 260
+}
